@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img">
+  <rect width="1200" height="675" fill="#C9F1E3"/>
+  
+    <g opacity="0.11"><circle cx="820" cy="70" r="4" fill="#132C3D"/><circle cx="862" cy="70" r="4" fill="#132C3D"/><circle cx="904" cy="70" r="4" fill="#132C3D"/><circle cx="946" cy="70" r="4" fill="#132C3D"/><circle cx="988" cy="70" r="4" fill="#132C3D"/><circle cx="1030" cy="70" r="4" fill="#132C3D"/><circle cx="1072" cy="70" r="4" fill="#132C3D"/><circle cx="1114" cy="70" r="4" fill="#132C3D"/><circle cx="820" cy="112" r="4" fill="#132C3D"/><circle cx="862" cy="112" r="4" fill="#132C3D"/><circle cx="904" cy="112" r="4" fill="#132C3D"/><circle cx="946" cy="112" r="4" fill="#132C3D"/><circle cx="988" cy="112" r="4" fill="#132C3D"/><circle cx="1030" cy="112" r="4" fill="#132C3D"/><circle cx="1072" cy="112" r="4" fill="#132C3D"/><circle cx="1114" cy="112" r="4" fill="#132C3D"/><circle cx="820" cy="154" r="4" fill="#132C3D"/><circle cx="862" cy="154" r="4" fill="#132C3D"/><circle cx="904" cy="154" r="4" fill="#132C3D"/><circle cx="946" cy="154" r="4" fill="#132C3D"/><circle cx="988" cy="154" r="4" fill="#132C3D"/><circle cx="1030" cy="154" r="4" fill="#132C3D"/><circle cx="1072" cy="154" r="4" fill="#132C3D"/><circle cx="1114" cy="154" r="4" fill="#132C3D"/><circle cx="820" cy="196" r="4" fill="#132C3D"/><circle cx="862" cy="196" r="4" fill="#132C3D"/><circle cx="904" cy="196" r="4" fill="#132C3D"/><circle cx="946" cy="196" r="4" fill="#132C3D"/><circle cx="988" cy="196" r="4" fill="#132C3D"/><circle cx="1030" cy="196" r="4" fill="#132C3D"/><circle cx="1072" cy="196" r="4" fill="#132C3D"/><circle cx="1114" cy="196" r="4" fill="#132C3D"/><circle cx="820" cy="238" r="4" fill="#132C3D"/><circle cx="862" cy="238" r="4" fill="#132C3D"/><circle cx="904" cy="238" r="4" fill="#132C3D"/><circle cx="946" cy="238" r="4" fill="#132C3D"/><circle cx="988" cy="238" r="4" fill="#132C3D"/><circle cx="1030" cy="238" r="4" fill="#132C3D"/><circle cx="1072" cy="238" r="4" fill="#132C3D"/><circle cx="1114" cy="238" r="4" fill="#132C3D"/></g>
+    <circle cx="965" cy="405" r="245" fill="#2855D9" opacity="0.10"/>
+    <g transform="translate(910,260) scale(2.05)">
+    <path d="M3 3H55A42 42 0 0 1 55 87H44L20 101V87H3Z M19 22H73L64 38H54V68H37V38H19Z M64 60A8 8 0 1 0 80 60A8 8 0 1 0 64 60Z" fill="#2855D9" fill-rule="evenodd"/>
+    <circle cx="72" cy="60" r="8" fill="#FFBF35"/>
+  </g>
+    <g>
+    <rect x="72" y="66" width="338" height="48" rx="24" fill="#132C3D"/>
+    <text x="241" y="96.46000000000001" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="19" font-weight="400" letter-spacing="1.5" fill="#FFFFFF">TD CORE / ONLINE ONLY</text>
+  </g>
+    <text x="68" y="425" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="295" font-weight="700" letter-spacing="-10" fill="#132C3D">A1</text>
+    <rect x="72" y="476" width="520" height="68" rx="16" fill="#FFFFFF"/>
+    <text x="102" y="520" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#132C3D">Ich heiße … und ich wohne in …</text>
+    <text x="72" y="596" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="22" fill="#132C3D" opacity="0.82">12 WEEKS · 72H LIVE · 9H PRACTICE</text>
+    
+</svg>

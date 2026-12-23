@@ -1,0 +1,279 @@
+import { siteConfig } from '../data/site-config.js';
+import { courses } from '../data/courses.js';
+import { services } from '../data/services.js';
+import { articles } from '../data/articles.js';
+
+export function esc(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+export function localeHref(lang, subPath = '/') {
+  const prefix = lang === 'ar' ? '' : `/${lang}`;
+  const clean = subPath.startsWith('/') ? subPath : `/${subPath}`;
+  const normalized = clean === '/' ? '/' : (clean.endsWith('/') ? clean : `${clean}/`);
+  return `${prefix}${normalized}`;
+}
+
+export function renderLayout({ t, pageTitle, description, routePath = '/', bodyHtml, ogImage = '/assets/graphics/Conversation-01.png' }) {
+  const lang = t.lang;
+  const dir = t.dir;
+  const logoSrc = lang === 'ar' ? '/assets/logos/TD-ar-OnDark.svg' : '/assets/logos/TD-en-OnDark.svg';
+  const fullTitle = pageTitle ? `${pageTitle} | ${t.metaTitleSuffix}` : t.metaTitleSuffix;
+  const desc = description || t.metaDescription;
+  const homeUrl = localeHref(lang, '/');
+  const coursesUrl = localeHref(lang, '/courses/');
+  const aboutUrl = localeHref(lang, '/about/');
+  const contactUrl = localeHref(lang, '/contact/');
+  const articlesUrl = localeHref(lang, '/articles/');
+  const termsUrl = localeHref(lang, '/terms/');
+  const privacyUrl = localeHref(lang, '/privacy-policy/');
+
+  const base = siteConfig.brand.siteUrl ? siteConfig.brand.siteUrl.replace(/\/$/, '') : '';
+  const altLinks = ['ar', 'en', 'de']
+    .map((code) => `<link rel="alternate" hreflang="${code}" href="${esc(base + localeHref(code, routePath))}">`)
+    .join('\n  ');
+
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'EducationalOrganization',
+    name: lang === 'ar' ? 'Tech Deutsch | تيك دويتش' : 'Tech Deutsch',
+    description: desc,
+    areaServed: ['DE', 'SA', 'QA', 'IQ', 'SY', 'EG'],
+    availableLanguage: ['ar', 'en', 'de'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: t.courses.title,
+      itemListElement: courses.slice(0, 6).map((c) => ({
+        '@type': 'Course',
+        name: c[lang].title,
+        description: c[lang].summary,
+        courseMode: 'online',
+      })),
+    },
+  });
+
+  const serviceMenuItems = services
+    .map((s) => `<a href="${esc(localeHref(lang, `/services/${s.slug}/`))}">${esc(s[lang].title)}</a>`)
+    .join('');
+
+  const courseMenuItems = courses
+    .map((c) => `<a href="${esc(localeHref(lang, `/courses/${c.slug}/`))}">${esc(c[lang].title)}</a>`)
+    .join('');
+
+  const footerCourseLinks = courses
+    .map((c) => `<li><a href="${esc(localeHref(lang, `/courses/${c.slug}/`))}">${esc(c[lang].shortTitle)}</a></li>`)
+    .join('');
+
+  const footerServiceLinks = services
+    .map((s) => `<li><a href="${esc(localeHref(lang, `/services/${s.slug}/`))}">${esc(s[lang].shortTitle)}</a></li>`)
+    .join('');
+
+  const footerArticleLinks = articles
+    .slice(0, 5)
+    .map((a) => `<li><a href="${esc(localeHref(lang, `/articles/${a.slug}/`))}">${esc(a[lang].title)}</a></li>`)
+    .join('');
+
+  const socialGlyphs = {
+    telegram: 'TG',
+    instagram: 'IG',
+    facebook: 'FB',
+    youtube: 'YT',
+    tiktok: 'TT',
+    linkedin: 'IN',
+  };
+
+  const socialLinks = siteConfig.links.socials
+    .map(
+      (s) =>
+        `<a href="${esc(s.href)}" aria-label="${esc(s.label)}">${esc(socialGlyphs[s.id] || s.label.slice(0, 2))}</a>`
+    )
+    .join('');
+
+  const langSwitcherItems = [
+    { code: 'ar', label: 'العربية', short: 'AR' },
+    { code: 'en', label: 'English', short: 'EN' },
+    { code: 'de', label: 'Deutsch', short: 'DE' },
+  ]
+    .map(
+      (item) =>
+        `<a href="${esc(localeHref(item.code, routePath))}" hreflang="${item.code}"${
+          item.code === lang ? ' aria-current="true"' : ''
+        }><span>${esc(item.label)}</span><span class="td-mono">${item.short}</span></a>`
+    )
+    .join('');
+
+  return `<!doctype html>
+<html lang="${lang}" dir="${dir}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#132C3D">
+  <title>${esc(fullTitle)}</title>
+  <meta name="description" content="${esc(desc)}">
+  <meta property="og:title" content="${esc(fullTitle)}">
+  <meta property="og:description" content="${esc(desc)}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="${esc(base + ogImage)}">
+  ${altLinks}
+  <link rel="alternate" hreflang="x-default" href="${esc(base + localeHref('ar', routePath))}">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/logos/TD-App-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/logos/TD-App-180.png">
+  <script>try{if(localStorage.getItem('td-theme')==='dark')document.documentElement.classList.add('td-dark')}catch(e){}</script>
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="stylesheet" href="/assets/css/refine.css">
+  <script type="application/ld+json">${jsonLd}</script>
+</head>
+<body>
+  <a class="screen-reader-text skip-link" href="#main-content">${esc(t.skipLink)}</a>
+
+  <header class="td-header" data-site-header>
+    <div class="td-wide td-nav">
+      <a class="td-logo" href="${esc(homeUrl)}" aria-label="Tech Deutsch — ${esc(t.deliveryBadge)}">
+        <img src="${logoSrc}" alt="Tech Deutsch" width="186" height="36">
+      </a>
+
+      <nav class="td-menu" id="td-primary-nav" aria-label="Primary navigation">
+        <div class="td-nav-dropdown">
+          <a href="${esc(homeUrl)}#services" aria-haspopup="true">${esc(t.nav.services)} <span aria-hidden="true">⌄</span></a>
+          <div class="td-nav-submenu">${serviceMenuItems}</div>
+        </div>
+        <div class="td-nav-dropdown">
+          <a href="${esc(aboutUrl)}" aria-haspopup="true">${esc(t.nav.about)} <span aria-hidden="true">⌄</span></a>
+          <div class="td-nav-submenu">
+            <a href="${esc(aboutUrl)}">${esc(t.nav.about)}</a>
+            <a href="${esc(contactUrl)}">${esc(t.nav.contact)}</a>
+            <a href="${esc(articlesUrl)}">${esc(t.nav.articles)}</a>
+            <a href="${esc(termsUrl)}">${esc(t.nav.terms)}</a>
+            <a href="${esc(privacyUrl)}">${esc(t.nav.privacy)}</a>
+          </div>
+        </div>
+        <div class="td-nav-dropdown">
+          <a href="${esc(coursesUrl)}" aria-haspopup="true">${esc(t.nav.programs)} <span aria-hidden="true">⌄</span></a>
+          <div class="td-nav-submenu">${courseMenuItems}</div>
+        </div>
+        <a class="td-subscribe-link" href="#register">${esc(t.nav.subscribe)}</a>
+
+        <div class="td-mobile-actions">
+          <a class="td-m-login" href="${esc(siteConfig.links.portalLogin)}">${esc(t.nav.login)}</a>
+          <a class="td-m-register" href="#register">${esc(t.nav.register)}</a>
+        </div>
+      </nav>
+
+      <div class="td-nav-actions">
+        <label class="td-course-search" aria-label="${esc(t.nav.searchAria)}">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input type="search" data-course-search data-search-url="${esc(coursesUrl)}" placeholder="${esc(t.nav.searchPlaceholder)}" autocomplete="off">
+        </label>
+
+        <div class="td-language">
+          <button type="button" class="td-language__current" aria-expanded="false" aria-label="${esc(t.nav.switchLang)}">
+            <span>${esc(t.langCode)}</span>
+            <span aria-hidden="true">⌄</span>
+          </button>
+          <div class="td-language__list">${langSwitcherItems}</div>
+        </div>
+
+        <button type="button" class="td-theme-toggle" data-theme-toggle aria-label="${esc(t.nav.switchTheme)}" aria-pressed="false">◐</button>
+
+        <span class="td-nav-separator" aria-hidden="true"></span>
+        <a class="td-login-link" href="${esc(siteConfig.links.portalLogin)}">${esc(t.nav.login)}</a>
+        <a class="td-register-link" href="#register">${esc(t.nav.register)}</a>
+      </div>
+
+      <button type="button" class="td-mobile-toggle" aria-expanded="false" aria-controls="td-primary-nav" data-open-label="${esc(t.nav.openMenu)}" data-close-label="${esc(t.nav.closeMenu)}" aria-label="${esc(t.nav.openMenu)}">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+    ${bodyHtml}
+  </main>
+
+  <footer class="td-footer">
+    <div class="td-container td-footer-grid">
+      <div class="td-footer-brand">
+        <a href="${esc(homeUrl)}">
+          <img src="${logoSrc}" alt="Tech Deutsch" width="200" height="40">
+        </a>
+        <p>${esc(t.footer.tagline)}</p>
+        <div class="td-footer-social" role="group" aria-label="Social channels">
+          ${socialLinks}
+        </div>
+      </div>
+
+      <div>
+        <h2>${esc(t.footer.colCourses)}</h2>
+        <ul>${footerCourseLinks}</ul>
+      </div>
+
+      <div>
+        <h2>${esc(t.footer.colAbout)}</h2>
+        <ul>
+          <li><a href="${esc(aboutUrl)}">${esc(t.nav.about)}</a></li>
+          <li><a href="${esc(contactUrl)}">${esc(t.nav.contact)}</a></li>
+          <li><a href="${esc(termsUrl)}">${esc(t.nav.terms)}</a></li>
+          <li><a href="${esc(privacyUrl)}">${esc(t.nav.privacy)}</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>${esc(t.footer.colServices)}</h2>
+        <ul>${footerServiceLinks}</ul>
+      </div>
+
+      <div>
+        <h2>${esc(t.footer.colArticles)}</h2>
+        <ul>
+          <li><a href="${esc(articlesUrl)}">${esc(t.nav.articles)}</a></li>
+          ${footerArticleLinks}
+        </ul>
+      </div>
+
+      <div class="td-footer-newsletter">
+        <h2>${esc(t.footer.newsletterTitle)}</h2>
+        <p>${esc(t.footer.newsletterBody)}</p>
+        <form class="td-footer-form" data-td-newsletter>
+          <input type="email" name="email" required placeholder="${esc(t.footer.newsletterPlaceholder)}" aria-label="${esc(t.footer.newsletterPlaceholder)}">
+          <button type="submit">${esc(t.footer.newsletterSubmit)}</button>
+        </form>
+        <p class="td-newsletter-msg" data-newsletter-msg hidden role="status"></p>
+      </div>
+    </div>
+
+    <div class="td-footer-legal">
+      <a href="${esc(localeHref(lang, '/services/student-guide/'))}">${esc(t.footer.helpCenter)}</a>
+      <a href="${esc(privacyUrl)}">${esc(t.footer.privacy)}</a>
+      <a href="${esc(termsUrl)}">${esc(t.footer.terms)}</a>
+      <button type="button" data-open-consent>${esc(t.footer.cookieSettings)}</button>
+      <span>${esc(t.footer.copyright)}</span>
+    </div>
+    <div class="td-footer-bottom-strip">${esc(t.footer.bottomNote)}</div>
+  </footer>
+
+  <div class="td-consent" id="td-consent" role="dialog" aria-labelledby="td-consent-title" hidden>
+    <div>
+      <h3 id="td-consent-title">${esc(t.consent.title)}</h3>
+      <p>${esc(t.consent.body)} <a href="${esc(privacyUrl)}">${esc(t.consent.policy)}</a></p>
+    </div>
+    <div class="td-consent__actions">
+      <button type="button" class="td-consent__reject" data-consent="reject">${esc(t.consent.reject)}</button>
+      <button type="button" class="td-consent__accept" data-consent="accept">${esc(t.consent.accept)}</button>
+    </div>
+  </div>
+
+  <button type="button" class="td-scroll-top" aria-label="${esc(t.scrollTopAria)}">↑</button>
+
+  <script src="/assets/js/site.js" defer></script>
+  <script src="/assets/js/motion.js" defer></script>
+  <script src="/assets/js/consent.js" defer></script>
+</body>
+</html>
+`;
+}

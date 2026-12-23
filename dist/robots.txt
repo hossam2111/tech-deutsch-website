@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+# Update Sitemap URL once a verified domain is owned in src/data/site-config.js

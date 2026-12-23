@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img">
+  <rect width="1200" height="675" fill="#C9F1E3"/>
+  
+    <g opacity="0.12"><circle cx="840" cy="440" r="4" fill="#132C3D"/><circle cx="880" cy="440" r="4" fill="#132C3D"/><circle cx="920" cy="440" r="4" fill="#132C3D"/><circle cx="960" cy="440" r="4" fill="#132C3D"/><circle cx="1000" cy="440" r="4" fill="#132C3D"/><circle cx="1040" cy="440" r="4" fill="#132C3D"/><circle cx="1080" cy="440" r="4" fill="#132C3D"/><circle cx="1120" cy="440" r="4" fill="#132C3D"/><circle cx="840" cy="480" r="4" fill="#132C3D"/><circle cx="880" cy="480" r="4" fill="#132C3D"/><circle cx="920" cy="480" r="4" fill="#132C3D"/><circle cx="960" cy="480" r="4" fill="#132C3D"/><circle cx="1000" cy="480" r="4" fill="#132C3D"/><circle cx="1040" cy="480" r="4" fill="#132C3D"/><circle cx="1080" cy="480" r="4" fill="#132C3D"/><circle cx="1120" cy="480" r="4" fill="#132C3D"/><circle cx="840" cy="520" r="4" fill="#132C3D"/><circle cx="880" cy="520" r="4" fill="#132C3D"/><circle cx="920" cy="520" r="4" fill="#132C3D"/><circle cx="960" cy="520" r="4" fill="#132C3D"/><circle cx="1000" cy="520" r="4" fill="#132C3D"/><circle cx="1040" cy="520" r="4" fill="#132C3D"/><circle cx="1080" cy="520" r="4" fill="#132C3D"/><circle cx="1120" cy="520" r="4" fill="#132C3D"/><circle cx="840" cy="560" r="4" fill="#132C3D"/><circle cx="880" cy="560" r="4" fill="#132C3D"/><circle cx="920" cy="560" r="4" fill="#132C3D"/><circle cx="960" cy="560" r="4" fill="#132C3D"/><circle cx="1000" cy="560" r="4" fill="#132C3D"/><circle cx="1040" cy="560" r="4" fill="#132C3D"/><circle cx="1080" cy="560" r="4" fill="#132C3D"/><circle cx="1120" cy="560" r="4" fill="#132C3D"/></g>
+    <g>
+    <rect x="72" y="66" width="360" height="48" rx="24" fill="#132C3D"/>
+    <text x="252" y="96.46000000000001" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="19" font-weight="400" letter-spacing="1.5" fill="#FFFFFF">SERVICE / EXAM PREP</text>
+  </g>
+    <text x="72" y="268" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="82" font-weight="700" fill="#132C3D">Structured</text>
+    <text x="72" y="360" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="82" font-weight="700" fill="#2855D9">exam practice.</text>
+    <rect x="72" y="428" width="600" height="80" rx="20" fill="#FFFFFF"/>
+    <text x="108" y="479" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#132C3D">Goethe · Telc · ÖSD · Task Feedback</text>
+    <g transform="translate(910,200) scale(1.9)">
+    <path d="M3 3H55A42 42 0 0 1 55 87H44L20 101V87H3Z M19 22H73L64 38H54V68H37V38H19Z M64 60A8 8 0 1 0 80 60A8 8 0 1 0 64 60Z" fill="#132C3D" fill-rule="evenodd"/>
+    <circle cx="72" cy="60" r="8" fill="#FFBF35"/>
+  </g>
+    
+</svg>

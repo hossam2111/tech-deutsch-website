@@ -1,0 +1,113 @@
+/* ==========================================================================
+   Tech Deutsch 2.1 — Local Fonts & Design Tokens
+   WCAG 2.2 AA Contrast Verified (Brand Book p.14)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Noto Kufi Arabic';
+  src: url('../fonts/NotoKufiArabic-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Kufi Arabic';
+  src: url('../fonts/NotoKufiArabic-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans Arabic';
+  src: url('../fonts/NotoSansArabic-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Noto Sans Arabic';
+  src: url('../fonts/NotoSansArabic-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../fonts/DMSans_400Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Sans';
+  src: url('../fonts/DMSans_700Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'DM Mono';
+  src: url('../fonts/DMMono_400Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Brand Book 2.1 Official Palette */
+  --td-ink: #132C3D;
+  --td-ink-deep: #0B1B26;
+  --td-ink-soft: #1B3B52;
+  --td-signal: #2855D9;
+  --td-signal-dark: #1E44B5;
+  --td-amber: #FFBF35;
+  --td-amber-hover: #F2B01E;
+  --td-mint: #C9F1E3;
+  --td-paper: #F6F4EF;
+  --td-sky: #DFE7FF;
+  --td-white: #FFFFFF;
+  --td-muted: #345369;
+  --td-border: #C7D4DF;
+  --td-border-soft: rgba(19, 44, 61, 0.12);
+
+  /* Surface semantics (switchable in dark mode) */
+  --td-bg: #F6F4EF;
+  --td-surface: #FFFFFF;
+  --td-surface-alt: #FFFFFF;
+  --td-card-bg: #F6F4EF;
+  --td-text: #132C3D;
+  --td-text-muted: #345369;
+  --td-heading-accent: #2855D9;
+
+  /* Typography Stacks */
+  --td-font-head-ar: 'Noto Kufi Arabic', 'Noto Sans Arabic', Arial, sans-serif;
+  --td-font-body-ar: 'Noto Sans Arabic', 'DM Sans', Arial, sans-serif;
+  --td-font-latin: 'DM Sans', 'Segoe UI', Arial, sans-serif;
+  --td-font-mono: 'DM Mono', Consolas, 'Courier New', monospace;
+
+  /* Layout Metrics (reverse-engineered from DKW container cadence) */
+  --td-container: 1452px;
+  --td-wide: 1820px;
+  --td-shadow: 0 20px 60px rgba(19, 44, 61, 0.08);
+  --td-shadow-card: 0 10px 30px rgba(19, 44, 61, 0.06);
+  --td-shadow-strong: 0 22px 50px rgba(7, 20, 29, 0.36);
+  --td-radius-sm: 10px;
+  --td-radius-md: 16px;
+  --td-radius-lg: 24px;
+  --td-radius-xl: 28px;
+}
+
+/* Dark Theme — preserves TD Ink & WCAG AA+ contrast */
+html.td-dark {
+  --td-bg: #0B1923;
+  --td-surface: #102432;
+  --td-surface-alt: #132C3D;
+  --td-card-bg: #163246;
+  --td-text: #F6F4EF;
+  --td-text-muted: #C4D2DD;
+  --td-border: rgba(223, 231, 255, 0.18);
+  --td-border-soft: rgba(223, 231, 255, 0.12);
+  --td-heading-accent: #FFBF35;
+  --td-shadow: 0 20px 60px rgba(0, 0, 0, 0.32);
+  --td-shadow-card: 0 10px 28px rgba(0, 0, 0, 0.25);
+}

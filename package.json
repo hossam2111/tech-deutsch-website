@@ -1,0 +1,18 @@
+{
+  "name": "tech-deutsch-website",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tech Deutsch 2.1 multilingual website (AR / EN / DE) — Online Only",
+  "scripts": {
+    "extract-assets": "node scripts/extract-assets.mjs",
+    "generate-banners": "node scripts/generate-banners.mjs",
+    "build": "node scripts/build.mjs",
+    "serve": "node scripts/serve.mjs",
+    "verify": "node scripts/verify.mjs",
+    "all": "node scripts/extract-assets.mjs && node scripts/generate-banners.mjs && node scripts/build.mjs && node scripts/verify.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
