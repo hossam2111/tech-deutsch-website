@@ -49,7 +49,8 @@ Last build & verification: **2026-12-23 07:17 (v2.3.2)** — **90 static HTML pa
 ### Latest Updates (v2.3 → v2.3.2)
 - **v2.3 (`3a71e90`) & v2.3.1 (`34d0aa9`)**: Unslop editorial cards, Thmanyah RTL typography, Arabic footer strip font & BiDi tag fixes, zero overlaps.
 - **v2.3.1+ (`7ba7c7d`)**: Added "Other country" option with custom input in registration form.
-- **v2.3.2 (current)**: Fixed Arabic `statsAria` (`إنجازات وأرقام تيك دويتش منذ 2020`), cleaned `detailsTitle` across AR/EN/DE (removed stale "المقترحة / Planned / Geplante"), fixed `verify.mjs` summary count to dynamically print `90 pages`.
+- **v2.3.2 (`43e049d`)**: Fixed Arabic `statsAria` (`إنجازات وأرقام تيك دويتش منذ 2020`), cleaned `detailsTitle` across AR/EN/DE (removed stale "المقترحة / Planned / Geplante"), fixed `verify.mjs` summary count to dynamically print `90 pages`.
+- **v2.3.3 (current)**: Upgraded editorial vector illustrations on 4 flagship course banners (`core-c1`, `intensive-diploma` 4-step CEFR ladder, `nursing-b2` clinical cross & EKG pulse, `ausbildung-career` Bewerbung card); visually verified via headless Chrome CDP screenshots at `1440×900` and `390×844` (`0px` overflow, `0` broken images, `0` JS errors). Note: AI photo generation returned `503 MODEL_CAPACITY_EXHAUSTED`.
 
 ### Key Upgrades in v2.2
 - **Typography**: Integrated **Thmanyah (`Thmanyah Serif Display` + `Thmanyah Sans`)** OTF fonts for Arabic alongside `DM Sans` / `DM Mono` with `letter-spacing: 0` on Arabic and fluid `clamp()` sizing.

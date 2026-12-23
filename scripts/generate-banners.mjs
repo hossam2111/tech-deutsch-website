@@ -240,17 +240,30 @@ const banners = {
     675,
     C.inkDeep,
     `
-    <circle cx="1060" cy="130" r="260" fill="${C.signal}" opacity="0.22"/>
-    ${gridDots(800, 440, 8, 4, 42, C.mint, 0.14)}
+    <circle cx="1060" cy="130" r="270" fill="${C.signal}" opacity="0.24"/>
+    <circle cx="180" cy="610" r="220" fill="${C.mint}" opacity="0.08"/>
+    ${gridDots(780, 460, 8, 4, 42, C.mint, 0.14)}
     ${pill(72, 64, 210, 48, C.amber, C.ink, 'CEFR · C1', 20)}
     ${pill(298, 64, 224, 48, C.inkSoft, C.white, '84h · Hochschule', 18, 0.7)}
-    <text x="64" y="416" font-family="${SANS}" font-size="294" font-weight="700" letter-spacing="-10" fill="${C.white}">C1</text>
-    <rect x="590" y="218" width="538" height="92" rx="22" fill="${C.white}"/>
-    <circle cx="630" cy="264" r="9" fill="${C.signal}"/>
-    <text x="656" y="274" font-family="${SANS}" font-size="30" font-weight="700" fill="${C.ink}">Im Folgenden analysiere ich …</text>
-    ${waveform(604, 368, 1.0, C.amber, 0.98)}
-    ${bubbleMark(1024, 58, 0.92, C.mint)}
-    <text x="74" y="566" font-family="${MONO}" font-size="21" letter-spacing="1.2" fill="${C.mint}">Studium · Beruf · C1</text>
+    <text x="64" y="408" font-family="${SANS}" font-size="280" font-weight="700" letter-spacing="-10" fill="${C.white}">C1</text>
+    <!-- Academic lecture & essay visual card -->
+    <g transform="translate(560, 178)">
+      <rect width="568" height="248" rx="26" fill="${C.inkSoft}" stroke="${C.sky}" stroke-opacity="0.28" stroke-width="2"/>
+      <rect x="28" y="28" width="512" height="72" rx="16" fill="${C.white}"/>
+      <circle cx="64" cy="64" r="10" fill="${C.signal}"/>
+      <text x="90" y="73" font-family="${SANS}" font-size="27" font-weight="700" fill="${C.ink}">Im Folgenden analysiere ich …</text>
+      <rect x="28" y="122" width="246" height="96" rx="16" fill="${C.inkDeep}"/>
+      <text x="52" y="160" font-family="${MONO}" font-size="16" fill="${C.amber}">01 · THESE</text>
+      <rect x="52" y="178" width="188" height="10" rx="5" fill="${C.sky}" opacity="0.5"/>
+      <rect x="52" y="196" width="136" height="10" rx="5" fill="${C.mint}" opacity="0.7"/>
+      <rect x="294" y="122" width="246" height="96" rx="16" fill="${C.inkDeep}"/>
+      <text x="318" y="160" font-family="${MONO}" font-size="16" fill="${C.mint}">02 · FAZIT</text>
+      <rect x="318" y="178" width="188" height="10" rx="5" fill="${C.sky}" opacity="0.5"/>
+      <rect x="318" y="196" width="154" height="10" rx="5" fill="${C.amber}" opacity="0.8"/>
+    </g>
+    ${waveform(576, 464, 0.96, C.amber, 0.96)}
+    ${bubbleMark(1024, 58, 0.9, C.mint)}
+    <text x="74" y="566" font-family="${MONO}" font-size="21" letter-spacing="1.2" fill="${C.mint}">Studium · TestDaF · Beruf</text>
     `,
     'C1'
   ),
@@ -260,18 +273,22 @@ const banners = {
     675,
     C.signal,
     `
-    <path d="M0 490L1200 320V675H0Z" fill="${C.ink}" opacity="0.92"/>
-    ${gridDots(78, 520, 9, 3, 38, C.mint, 0.18)}
+    <path d="M0 470L1200 280V675H0Z" fill="${C.ink}" opacity="0.94"/>
+    ${gridDots(78, 520, 9, 3, 38, C.mint, 0.16)}
     ${pill(72, 64, 250, 48, C.amber, C.ink, 'A1 → B2 · 36w', 19, 0.8)}
     ${pill(338, 64, 186, 48, C.white, C.ink, '320h · Live', 18, 0.7)}
-    <text x="68" y="348" font-family="${SANS}" font-size="178" font-weight="700" letter-spacing="-6" fill="${C.white}">A1–B2</text>
-    <rect x="650" y="198" width="474" height="72" rx="18" fill="${C.white}"/>
-    <text x="684" y="244" font-family="${SANS}" font-size="28" font-weight="700" fill="${C.ink}">A1 · A2 · B1 · B2.1 · B2.2</text>
-    <rect x="650" y="294" width="474" height="72" rx="18" fill="${C.mint}"/>
-    <text x="684" y="340" font-family="${SANS}" font-size="28" font-weight="700" fill="${C.ink}">Vom ersten Satz bis B2</text>
-    ${waveform(660, 424, 0.95, C.amber, 1)}
-    ${bubbleMark(1024, 58, 0.9, C.white)}
-    <text x="74" y="592" font-family="${MONO}" font-size="21" letter-spacing="1.2" fill="${C.mint}">Intensiv · CEFR · A1–B2</text>
+    <text x="68" y="318" font-family="${SANS}" font-size="158" font-weight="700" letter-spacing="-6" fill="${C.white}">A1–B2</text>
+    <!-- 4-step ascending CEFR milestone ladder -->
+    <g transform="translate(590, 170)">
+      <line x1="60" y1="264" x2="490" y2="54" stroke="${C.amber}" stroke-width="5" stroke-dasharray="10 8" opacity="0.85"/>
+      <g transform="translate(12, 232)"><rect width="112" height="64" rx="16" fill="${C.white}"/><text x="56" y="42" text-anchor="middle" font-family="${SANS}" font-size="28" font-weight="700" fill="${C.ink}">A1</text></g>
+      <g transform="translate(148, 162)"><rect width="112" height="64" rx="16" fill="${C.sky}"/><text x="56" y="42" text-anchor="middle" font-family="${SANS}" font-size="28" font-weight="700" fill="${C.ink}">A2</text></g>
+      <g transform="translate(284, 92)"><rect width="112" height="64" rx="16" fill="${C.mint}"/><text x="56" y="42" text-anchor="middle" font-family="${SANS}" font-size="28" font-weight="700" fill="${C.ink}">B1</text></g>
+      <g transform="translate(420, 22)"><rect width="120" height="64" rx="16" fill="${C.amber}"/><text x="60" y="42" text-anchor="middle" font-family="${SANS}" font-size="28" font-weight="700" fill="${C.ink}">B2</text></g>
+    </g>
+    ${waveform(660, 496, 0.92, C.amber, 1)}
+    ${bubbleMark(1024, 58, 0.88, C.white)}
+    <text x="74" y="592" font-family="${MONO}" font-size="21" letter-spacing="1.2" fill="${C.mint}">9 Monate · CEFR · A1→B2</text>
     `,
     'A1-B2'
   ),
@@ -281,16 +298,23 @@ const banners = {
     675,
     C.mint,
     `
-    <path d="M810 -20H1220V695H710Z" fill="${C.ink}" opacity="0.06"/>
-    ${gridDots(74, 520, 9, 3, 38, C.ink, 0.14)}
+    <path d="M760 -20H1220V695H650Z" fill="${C.ink}" opacity="0.06"/>
+    ${gridDots(74, 520, 9, 3, 38, C.ink, 0.13)}
     ${pill(72, 64, 254, 48, C.ink, C.white, 'B2 · PFLEGE', 19, 1.1)}
     ${pill(342, 64, 178, 48, C.white, C.ink, '60h · Klinik', 18, 0.7)}
-    <text x="66" y="362" font-family="${SANS}" font-size="154" font-weight="700" letter-spacing="-5" fill="${C.ink}">Pflege</text>
-    ${bubbleShape(610, 212, 514, 114, C.white, 1)}
-    <text x="646" y="280" font-family="${SANS}" font-size="31" font-weight="700" fill="${C.ink}">Wie geht es Ihnen heute?</text>
-    ${bubbleShapeRight(648, 372, 476, 82, C.ink, 1)}
-    <text x="886" y="423" text-anchor="middle" font-family="${SANS}" font-size="26" font-weight="700" fill="${C.amber}">Übergabe · Anamnese · B2</text>
-    ${waveform(650, 502, 0.88, C.signal, 0.92)}
+    <!-- Clinical cross emblem + EKG pulse line -->
+    <g transform="translate(76, 176)">
+      <rect width="84" height="84" rx="22" fill="${C.signal}"/>
+      <rect x="35" y="18" width="14" height="48" rx="4" fill="${C.white}"/>
+      <rect x="18" y="35" width="48" height="14" rx="4" fill="${C.white}"/>
+    </g>
+    <text x="72" y="392" font-family="${SANS}" font-size="144" font-weight="700" letter-spacing="-5" fill="${C.ink}">Pflege</text>
+    <path d="M74 446 H220 L248 412 L276 476 L306 428 L330 446 H490" fill="none" stroke="${C.signal}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    ${bubbleShape(596, 198, 528, 114, C.white, 1)}
+    <text x="636" y="266" font-family="${SANS}" font-size="30" font-weight="700" fill="${C.ink}">Wie geht es Ihnen heute?</text>
+    ${bubbleShapeRight(636, 356, 488, 84, C.ink, 1)}
+    <text x="880" y="408" text-anchor="middle" font-family="${SANS}" font-size="25" font-weight="700" fill="${C.amber}">Übergabe · Anamnese · B2</text>
+    ${waveform(650, 492, 0.88, C.signal, 0.92)}
     ${bubbleMark(1024, 62, 0.9, C.ink)}
     `,
     'B2 Pflege'
@@ -301,16 +325,25 @@ const banners = {
     675,
     C.paper,
     `
-    <path d="M840 -20H1220V695H740Z" fill="${C.signal}" opacity="0.08"/>
+    <path d="M800 -20H1220V695H690Z" fill="${C.signal}" opacity="0.08"/>
     ${gridDots(74, 520, 9, 3, 38, C.signal, 0.14)}
     ${pill(72, 64, 266, 48, C.signal, C.white, 'B1–B2 · BERUF', 19, 1.0)}
     ${pill(354, 64, 198, 48, C.ink, C.white, '48h · Interview', 18, 0.6)}
-    <text x="66" y="346" font-family="${SANS}" font-size="146" font-weight="700" letter-spacing="-5" fill="${C.ink}">Ausbildung</text>
-    <rect x="614" y="394" width="512" height="84" rx="20" fill="${C.ink}"/>
-    <circle cx="654" cy="436" r="8" fill="${C.amber}"/>
-    <text x="680" y="446" font-family="${SANS}" font-size="28" font-weight="700" fill="${C.white}">Bewerbung · Vorstellungsgespräch</text>
-    ${waveform(74, 412, 1.02, C.signal, 0.92)}
-    ${bubbleMark(1024, 62, 0.92, C.ink)}
+    <text x="66" y="318" font-family="${SANS}" font-size="112" font-weight="700" letter-spacing="-4" fill="${C.ink}">Ausbildung</text>
+    <!-- Bewerbung / CV + Interview Card -->
+    <g transform="translate(658, 168)">
+      <rect width="470" height="290" rx="26" fill="${C.white}" stroke="${C.ink}" stroke-opacity="0.14" stroke-width="2"/>
+      <rect x="28" y="28" width="160" height="36" rx="18" fill="${C.sky}"/>
+      <text x="108" y="52" text-anchor="middle" font-family="${MONO}" font-size="15" fill="${C.signal}">BEWERBUNG</text>
+      ${checkBadge(422, 46, 18, C.mint, C.ink, 3)}
+      <text x="28" y="112" font-family="${SANS}" font-size="26" font-weight="700" fill="${C.ink}">1. Lebenslauf &amp; Profil</text>
+      <text x="28" y="162" font-family="${SANS}" font-size="26" font-weight="700" fill="${C.ink}">2. Anschreiben</text>
+      <rect x="28" y="196" width="414" height="66" rx="16" fill="${C.ink}"/>
+      <circle cx="60" cy="229" r="7" fill="${C.amber}"/>
+      <text x="82" y="238" font-family="${SANS}" font-size="23" font-weight="700" fill="${C.white}">3. Vorstellungsgespräch</text>
+    </g>
+    ${waveform(74, 386, 1.02, C.signal, 0.92)}
+    ${bubbleMark(1024, 62, 0.9, C.ink)}
     <text x="74" y="576" font-family="${MONO}" font-size="21" letter-spacing="1.1" fill="${C.ink}" opacity="0.82">Lebenslauf · Gespräch · Beruf</text>
     `,
     'Ausbildung'
