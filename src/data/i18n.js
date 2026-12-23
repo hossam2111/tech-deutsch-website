@@ -43,7 +43,7 @@ export const i18n = {
       secondaryCta: 'جرّب سؤالًا الآن',
       photoNote: 'صورة تمثيلية توضّح بيئة التعلّم المباشر أونلاين من المنزل.',
     },
-    statsAria: 'تيك دويتش بالأرقام المخطّطة',
+    statsAria: 'إنجازات وأرقام تيك دويتش منذ 2020',
     stats: [
       { value: '2020', prefix: 'منذ ', suffix: '', label: 'خبرة في تعليم الألمانية أونلاين', icon: 'calendar' },
       { value: '18,500', prefix: '+', suffix: '', label: 'طالب ومتدرب عبر جميع المسارات', icon: 'graduationCap' },
@@ -252,7 +252,7 @@ export const i18n = {
     courseDetail: {
       backToCourses: 'كل البرامج',
       onlineTag: 'تعلّم أونلاين تفاعلي مباشر مع مدرّس',
-      detailsTitle: 'تفاصيل البرنامج المقترحة',
+      detailsTitle: 'تفاصيل البرنامج',
       learnTitle: 'ماذا ستتدرّب عليه؟',
       sampleTitle: 'مثال عملي من الدرس',
       whyTitle: 'لماذا تيك دويتش؟',
@@ -623,7 +623,7 @@ export const i18n = {
     courseDetail: {
       backToCourses: 'All Programs',
       onlineTag: 'Live Online · Join From Anywhere',
-      detailsTitle: 'Planned Program Details',
+      detailsTitle: 'Program Details',
       learnTitle: 'What You Will Practice',
       sampleTitle: 'Live Lesson Sample',
       whyTitle: 'Why Tech Deutsch?',
@@ -994,7 +994,7 @@ export const i18n = {
     courseDetail: {
       backToCourses: 'Alle Programme',
       onlineTag: 'Live Online · Kein Präsenzstandort',
-      detailsTitle: 'Geplante Kursdetails',
+      detailsTitle: 'Kursdetails',
       learnTitle: 'Das trainierst du konkret',
       sampleTitle: 'Beispiel aus der Stunde',
       whyTitle: 'Warum Tech Deutsch?',

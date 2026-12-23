@@ -300,4 +300,4 @@ if (
 ) {
   process.exit(1);
 }
-console.log('VERIFICATION PASSED: 78 pages, 0 broken links, 0 broken fragments, 0 dead placeholders, 0 root-absolute refs, 0 policy violations, valid lang/dir & delivery badges, image budgets OK.');
+console.log(`VERIFICATION PASSED: ${files.length} pages, 0 broken links, 0 broken fragments, 0 dead placeholders, 0 root-absolute refs, 0 policy violations, valid lang/dir & delivery badges, image budgets OK.`);
