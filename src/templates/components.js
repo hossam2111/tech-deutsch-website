@@ -1,15 +1,17 @@
 import { siteConfig, configuredWhatsapp, configuredChannelHref } from '../data/site-config.js';
 import { courses } from '../data/courses.js';
 import { esc, localeHref } from './layout.js';
+import { icon } from './icons.js';
 
 export function renderStatsSection(t) {
   const statsHtml = t.stats
     .map(
       (s) => `<div class="td-stat">
-        <dt>${esc(s.label)}</dt>
+        ${s.icon ? `<span class="td-stat__icon" aria-hidden="true">${icon(s.icon, { size: 20 })}</span>` : ''}
         <dd>${s.prefix ? `<b>${esc(s.prefix)}</b>` : ''}<span data-count>${esc(s.value)}</span>${
           s.suffix ? `<small>${esc(s.suffix)}</small>` : ''
         }</dd>
+        <dt>${esc(s.label)}</dt>
       </div>`
     )
     .join('');
@@ -52,25 +54,40 @@ export function renderCourseCard(course, t) {
   const catBadge = c.categoryLabel
     ? `<span class="td-course-cat">${esc(c.categoryLabel)}</span>`
     : '';
+  const studentsLabel = lang === 'ar' ? 'متدرب' : lang === 'de' ? 'Lernende' : 'learners';
+  const hoursMeta = course.meta && course.meta.liveHours && /^\d+$/.test(String(course.meta.liveHours))
+    ? `<span class="td-course-pill-stat">${icon('clock', { size: 14 })}<span>${esc(course.meta.liveHours)}h</span></span>`
+    : '';
+  const ratingMeta = course.meta && course.meta.rating
+    ? `<span class="td-course-pill-stat td-course-pill-stat--star">${icon('star', { size: 13, filled: true })}<span>${esc(course.meta.rating)}</span></span>`
+    : '';
+  const studentsMeta = course.meta && course.meta.students
+    ? `<span class="td-course-pill-stat">${icon('users', { size: 14 })}<span>${esc(course.meta.students)} ${esc(studentsLabel)}</span></span>`
+    : '';
+  const dirArrow = lang === 'ar' ? icon('arrowLeft', { size: 16 }) : icon('arrowRight', { size: 16 });
   return `<article class="td-course-card" data-course-card data-category="${esc(course.category)}" data-search-text="${esc(searchText)}">
     <a class="td-course-image" href="${esc(url)}">
-      <img src="/assets/banners/${esc(course.banner)}" alt="${esc(c.title)}" width="1200" height="675" decoding="async">
+      <img src="/assets/banners/${esc(course.banner)}" alt="${esc(c.title)}" width="1200" height="675" decoding="async" loading="lazy">
     </a>
     <div class="td-course-copy">
       <div class="td-course-meta">
         <span class="td-course-code">${esc(course.code)}</span>
-        <span class="td-course-online">${esc(t.courses.deliveryLabel)}</span>
         ${catBadge}
+        ${ratingMeta}
       </div>
       <h3>${esc(c.title)}</h3>
       <p>${esc(c.summary)}</p>
+      <div class="td-course-proof">
+        ${studentsMeta}
+        ${hoursMeta}
+      </div>
       <div class="td-course-sample">
         <span class="td-de-line" lang="de" dir="ltr">${esc(course.sampleDe)}</span>
       </div>
     </div>
     <footer class="td-course-footer">
-      <a href="${esc(url)}">${esc(t.courses.learnMore)}<span class="screen-reader-text">: ${esc(c.title)}</span></a>
-      <button type="button" class="td-save-btn" data-save-course="${esc(course.slug)}" aria-label="${esc(t.courses.saveAria)}" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4.2L6 21V4a1 1 0 0 1 1-1z"/></svg></button>
+      <a href="${esc(url)}"><span>${esc(t.courses.learnMore)}</span>${dirArrow}<span class="screen-reader-text">: ${esc(c.title)}</span></a>
+      <button type="button" class="td-save-btn" data-save-course="${esc(course.slug)}" aria-label="${esc(t.courses.saveAria)}" aria-pressed="false">${icon('bookmark', { size: 18 })}</button>
     </footer>
   </article>`;
 }

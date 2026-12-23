@@ -10,6 +10,10 @@
   <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/courses/private-3/</loc></url>
   <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/courses/exam-prep/</loc></url>
   <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/courses/deutsch-im-alltag/</loc></url>
+  <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/courses/core-c1/</loc></url>
+  <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/courses/intensive-diploma/</loc></url>
+  <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/courses/nursing-b2/</loc></url>
+  <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/courses/ausbildung-career/</loc></url>
   <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/services/placement/</loc></url>
   <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/services/speaking-club/</loc></url>
   <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/services/exam-training/</loc></url>
@@ -36,6 +40,10 @@
   <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/en/courses/private-3/</loc></url>
   <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/en/courses/exam-prep/</loc></url>
   <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/en/courses/deutsch-im-alltag/</loc></url>
+  <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/en/courses/core-c1/</loc></url>
+  <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/en/courses/intensive-diploma/</loc></url>
+  <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/en/courses/nursing-b2/</loc></url>
+  <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/en/courses/ausbildung-career/</loc></url>
   <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/en/services/placement/</loc></url>
   <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/en/services/speaking-club/</loc></url>
   <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/en/services/exam-training/</loc></url>
@@ -62,6 +70,10 @@
   <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/de/courses/private-3/</loc></url>
   <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/de/courses/exam-prep/</loc></url>
   <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/de/courses/deutsch-im-alltag/</loc></url>
+  <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/de/courses/core-c1/</loc></url>
+  <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/de/courses/intensive-diploma/</loc></url>
+  <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/de/courses/nursing-b2/</loc></url>
+  <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/de/courses/ausbildung-career/</loc></url>
   <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/de/services/placement/</loc></url>
   <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/de/services/speaking-club/</loc></url>
   <url><loc>https://REPLACE-WITH-VERIFIED-DOMAIN.example/de/services/exam-training/</loc></url>

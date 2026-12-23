@@ -13,7 +13,7 @@ export const services = [
       title: 'تحديد المستوى واختيار المسار',
       shortTitle: 'تحديد المستوى',
       lead: 'أخبرنا بهدفك وآخر موقف حاولت فيه التكلّم بالألمانية لنقترح نقطة البداية الأقرب لك.',
-      intro: 'قبل الاشتراك، نساعدك على التمييز بين المسار العام (A1–B2)، نادي المحادثة المستقل، المجموعة الخاصة، أو التحضير للامتحان — كلها أونلاين فقط.',
+      intro: 'قبل الاشتراك، نساعدك على التمييز بين المسار العام (A1–B2)، نادي المحادثة المستقل، المجموعة الخاصة، أو التحضير للامتحان — كلها أونلاين مباشر.',
       whatTitle: 'ماذا تشمل مراجعة المستوى؟',
       whatItems: [
         'سؤال بسيط عن هدفك (دراسة، عمل، محادثة يومية، أو امتحان).',
@@ -24,7 +24,7 @@ export const services = [
       benefitsTitle: 'لماذا تبدأ بهذه الخطوة؟',
       benefitsItems: [
         'تجنّب الدخول في مستوى أسهل أو أصعب من حاجتك.',
-        'وضوح كامل حول نوع الدراسة (أونلاين فقط) وعدد الساعات.',
+        'وضوح كامل حول نوع الدراسة (أونلاين مباشر) وعدد الساعات.',
         'عدم دفع أي مبلغ قبل مراجعة العرض المكتوب والشروط.',
       ],
       highlight: 'مراجعة المستوى تهدف لتوجيهك للمسار المناسب ولا تُعدّ شهادة مستوى رسمية.',
@@ -33,7 +33,7 @@ export const services = [
       title: 'Level Check & Track Selection',
       shortTitle: 'Track Selection',
       lead: 'Share your goal and the last time you tried speaking German so we can suggest the closest starting point.',
-      intro: 'Before enrolling, we help you choose between TD Core (A1–B2), the standalone Speaking Lab, Private 3, or Exam Prep — all strictly online only.',
+      intro: 'Before enrolling, we help you choose between TD Core (A1–B2), the standalone Speaking Lab, Private 3, or Exam Prep — all live online.',
       whatTitle: 'What does the track check include?',
       whatItems: [
         'A brief look at your goal (study, work, everyday speaking, or exam).',
@@ -44,7 +44,7 @@ export const services = [
       benefitsTitle: 'Why start here?',
       benefitsItems: [
         'Avoid joining a cohort that is too easy or too steep.',
-        'Full clarity on online-only format, duration, and hours.',
+        'Full clarity on live online format, duration, and hours.',
         'No payment before receiving and reviewing written terms.',
       ],
       highlight: 'This placement check guides your course choice; it is not an official language certificate.',
@@ -53,7 +53,7 @@ export const services = [
       title: 'Einstufung & Kurswahl',
       shortTitle: 'Einstufung',
       lead: 'Nenne uns dein Ziel und dein letztes Sprachniveau — wir schlagen dir den passenden Einstieg vor.',
-      intro: 'Vor der Anmeldung helfen wir dir bei der Wahl zwischen TD Core (A1–B2), Speaking Lab, Private 3 oder Exam Prep — alles ausschließlich online.',
+      intro: 'Vor der Anmeldung helfen wir dir bei der Wahl zwischen TD Core (A1–B2), Speaking Lab, Private 3 oder Exam Prep — alles live online.',
       whatTitle: 'Was umfasst die Einschätzung?',
       whatItems: [
         'Kurzer Abgleich deines Ziels (Studium, Beruf, Alltag oder Prüfung).',
@@ -78,7 +78,7 @@ export const services = [
     ar: {
       title: 'نادي المحادثة الأسبوعي',
       shortTitle: 'نادي المحادثة',
-      lead: 'ممارسة أسبوعية مباشرة أونلاين فقط تركّز على الردّ الشفهي وإعادة المحاولة بعد ملاحظة واحدة واضحة.',
+      lead: 'ممارسة أسبوعية مباشرة أونلاين مباشر تركّز على الردّ الشفهي وإعادة المحاولة بعد ملاحظة واحدة واضحة.',
       intro: 'بدل الاستماع السلبي، نعرض موقفًا واقعيًا مثل تغيير موعد أو إبداء رأي، ثم يتكلّم الطالب ويستمع لتصحيح محدّد من المدرّس ويعيد الصياغة فورًا.',
       whatTitle: 'كيف تمرّ 20 دقيقة داخل الجلسة؟',
       whatItems: [
@@ -98,7 +98,7 @@ export const services = [
     en: {
       title: 'Weekly Speaking Lab',
       shortTitle: 'Speaking Lab',
-      lead: 'Live online-only sessions focused on speaking first, hearing one clear fix, and trying the sentence again.',
+      lead: 'Live live online sessions focused on speaking first, hearing one clear fix, and trying the sentence again.',
       intro: 'Instead of passive listening, we start from a real scenario like rescheduling an appointment. You reply, get targeted teacher feedback, and retry immediately.',
       whatTitle: 'Inside 20 minutes of a live session',
       whatItems: [
@@ -144,7 +144,7 @@ export const services = [
     ar: {
       title: 'التدريب على مهام الامتحانات',
       shortTitle: 'تدريب الامتحان',
-      lead: 'تدريب موجّه أونلاين فقط على شكل المهام في اختبارات اللغة المعترف بها دون حفظ قوالب جاهزة.',
+      lead: 'تدريب موجّه أونلاين مباشر على شكل المهام في اختبارات اللغة المعترف بها دون حفظ قوالب جاهزة.',
       intro: 'نراجع اسم الاختبار والمستوى والجزء الذي تحتاج تقويته (مثل المحادثة أو الكتابة)، ثم ننفّذ محاكاة واقعية للمهمة مع ملاحظات بشرية تفصيلية.',
       whatTitle: 'كيف ننظّم التدريب؟',
       whatItems: [
@@ -164,7 +164,7 @@ export const services = [
     en: {
       title: 'Exam Task Training',
       shortTitle: 'Exam Training',
-      lead: 'Targeted online-only coaching on recognized exam task formats — focused on your own voice, not memorized scripts.',
+      lead: 'Targeted live online coaching on recognized exam task formats — focused on your own voice, not memorized scripts.',
       intro: 'We confirm the exact exam name, level, and skill (speaking or writing), then run realistic task simulations with human teacher feedback.',
       whatTitle: 'How training is structured',
       whatItems: [

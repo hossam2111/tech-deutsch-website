@@ -191,7 +191,6 @@
   function syncThemeIcon() {
     if (!themeToggle) return;
     const dark = root.classList.contains('td-dark');
-    themeToggle.textContent = dark ? '☀' : '◐';
     themeToggle.setAttribute('aria-pressed', String(dark));
   }
   syncThemeIcon();

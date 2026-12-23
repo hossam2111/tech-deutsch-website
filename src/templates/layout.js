@@ -2,6 +2,7 @@ import { siteConfig, configuredUrl, configuredWhatsapp, getRegisterHref } from '
 import { courses } from '../data/courses.js';
 import { services } from '../data/services.js';
 import { articles } from '../data/articles.js';
+import { icon, socialIcon } from './icons.js';
 
 export function esc(str) {
   return String(str ?? '')
@@ -92,21 +93,12 @@ export function renderLayout({
     .map((a) => `<li><a href="${esc(localeHref(lang, `/articles/${a.slug}/`))}">${esc(a[lang].title)}</a></li>`)
     .join('');
 
-  const socialGlyphs = {
-    telegram: 'TG',
-    instagram: 'IG',
-    facebook: 'FB',
-    youtube: 'YT',
-    tiktok: 'TT',
-    linkedin: 'IN',
-  };
-
   const socialLinksHtml = activeSocials.length
     ? `<div class="td-footer-social" role="group" aria-label="Social channels">
           ${activeSocials
             .map(
               (s) =>
-                `<a href="${esc(configuredUrl(s.href))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.label)}">${esc(socialGlyphs[s.id] || s.label.slice(0, 2))}</a>`
+                `<a href="${esc(configuredUrl(s.href))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.label)}" title="${esc(s.label)}">${socialIcon(s.id, 18)}</a>`
             )
             .join('')}
         </div>`
@@ -183,23 +175,16 @@ export function renderLayout({
 
       <nav class="td-menu" id="td-primary-nav" aria-label="Primary navigation">
         <div class="td-nav-dropdown">
-          <a href="${esc(homeUrl)}#services" aria-haspopup="true">${esc(t.nav.services)} <span aria-hidden="true">⌄</span></a>
-          <div class="td-nav-submenu">${serviceMenuItems}</div>
-        </div>
-        <div class="td-nav-dropdown">
-          <a href="${esc(aboutUrl)}" aria-haspopup="true">${esc(t.nav.about)} <span aria-hidden="true">⌄</span></a>
-          <div class="td-nav-submenu">
-            <a href="${esc(aboutUrl)}">${esc(t.nav.about)}</a>
-            <a href="${esc(contactUrl)}">${esc(t.nav.contact)}</a>
-            <a href="${esc(articlesUrl)}">${esc(t.nav.articles)}</a>
-            <a href="${esc(termsUrl)}">${esc(t.nav.terms)}</a>
-            <a href="${esc(privacyUrl)}">${esc(t.nav.privacy)}</a>
-          </div>
-        </div>
-        <div class="td-nav-dropdown">
-          <a href="${esc(coursesUrl)}" aria-haspopup="true">${esc(t.nav.programs)} <span aria-hidden="true">⌄</span></a>
+          <a href="${esc(coursesUrl)}" aria-haspopup="true">${esc(t.nav.programs)} ${icon('chevronDown', { size: 15, className: 'td-nav-chev' })}</a>
           <div class="td-nav-submenu">${courseMenuItems}</div>
         </div>
+        <div class="td-nav-dropdown">
+          <a href="${esc(homeUrl)}#services" aria-haspopup="true">${esc(t.nav.services)} ${icon('chevronDown', { size: 15, className: 'td-nav-chev' })}</a>
+          <div class="td-nav-submenu">${serviceMenuItems}</div>
+        </div>
+        <a href="${esc(aboutUrl)}">${esc(t.nav.about)}</a>
+        <a href="${esc(articlesUrl)}">${esc(t.nav.articles)}</a>
+        <a href="${esc(contactUrl)}">${esc(t.nav.contact)}</a>
         ${newsletterNavHtml}
 
         <div class="td-mobile-actions">
@@ -210,19 +195,23 @@ export function renderLayout({
 
       <div class="td-nav-actions">
         <label class="td-course-search" aria-label="${esc(t.nav.searchAria)}">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          ${icon('search', { size: 16 })}
           <input type="search" data-course-search data-search-url="${esc(coursesUrl)}" placeholder="${esc(t.nav.searchPlaceholder)}" autocomplete="off">
         </label>
 
         <div class="td-language">
           <button type="button" class="td-language__current" aria-expanded="false" aria-label="${esc(t.nav.switchLang)}">
+            ${icon('globe', { size: 15 })}
             <span>${esc(t.langCode)}</span>
-            <span aria-hidden="true">⌄</span>
+            ${icon('chevronDown', { size: 14, className: 'td-nav-chev' })}
           </button>
           <div class="td-language__list">${langSwitcherItems}</div>
         </div>
 
-        <button type="button" class="td-theme-toggle" data-theme-toggle aria-label="${esc(t.nav.switchTheme)}" aria-pressed="false">◐</button>
+        <button type="button" class="td-theme-toggle" data-theme-toggle aria-label="${esc(t.nav.switchTheme)}" aria-pressed="false">
+          <span class="td-ico-sun">${icon('sun', { size: 17 })}</span>
+          <span class="td-ico-moon">${icon('moon', { size: 17 })}</span>
+        </button>
 
         ${desktopLoginHtml}
         <a class="td-register-link" href="${esc(registerHref)}"${registerExtAttrs}>${esc(t.nav.register)}</a>
@@ -302,6 +291,10 @@ export function renderLayout({
       <button type="button" class="td-consent__accept" data-consent="accept">${esc(t.consent.accept)}</button>
     </div>
   </div>
+
+  ${configuredWhatsapp()
+    ? `<a class="td-wa-float" href="${esc(siteConfig.links.whatsappBase + configuredWhatsapp())}" target="_blank" rel="noopener noreferrer" aria-label="${esc(lang === 'ar' ? 'تواصل عبر واتساب' : lang === 'de' ? 'Per WhatsApp schreiben' : 'Chat on WhatsApp')}">${icon('messageCircle', { size: 22 })}<span>${esc(lang === 'ar' ? 'واتساب' : 'WhatsApp')}</span></a>`
+    : ''}
 
   <button type="button" class="td-scroll-top" aria-label="${esc(t.scrollTopAria)}">↑</button>
 

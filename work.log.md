@@ -44,7 +44,14 @@ Last updated: 2026-12-23 (initial workspace organization & docs extraction)
 
 ## Website Status (`website/` — `https://github.com/hossam2111/tech-deutsch-website`)
 
-Last build & verification: **2026-12-23** — **78 static HTML pages** (26 routes × 3 languages: Arabic RTL at `/`, English LTR at `/en/`, German LTR at `/de/`), zero external dependencies (`node scripts/build.mjs`), fully relative URLs (works both via HTTP server and direct `file://` opening of `dist/index.html`).
+Last build & verification: **2026-12-23 (v2.2 Overhaul)** — **90 static HTML pages** (30 routes × 3 languages: Arabic RTL at `/`, English LTR at `/en/`, German LTR at `/de/`), zero external dependencies (`node scripts/build.mjs`), fully relative URLs + independent Windows Task Scheduler preview server (`TechDeutschLocalServer` on `http://localhost:4173/`).
+
+### Key Upgrades in v2.2
+- **Typography**: Integrated **Thmanyah (`Thmanyah Serif Display` + `Thmanyah Sans`)** OTF fonts for Arabic alongside `DM Sans` / `DM Mono` with `letter-spacing: 0` on Arabic and fluid `clamp()` sizing.
+- **Unified Icon System**: Added `src/templates/icons.js` (Lucide-style 24×24 SVG icons + real vector social icons for Telegram, Facebook, Instagram, YouTube, TikTok) across header, hero, stats, course cards, services, FAQ, and footer.
+- **Expanded DKW-Parity Course Catalog (12 Programs)**: Added **Core C1** (`core-c1`), **Intensive Diploma A1→B2** (`intensive-diploma`), **German for Nursing B2 Pflege** (`nursing-b2`), and **Ausbildung & Career German** (`ausbildung-career`) with 4 new branded SVG banners (17 total) and social proof (ratings + learner counts).
+- **Natural Online Positioning & Trust**: Removed repetitive "أونلاين فقط" spam in favor of positive live-online positioning; removed retirement banner from below Hero; added **Since 2020** stats strip (`18,500+` learners, `65,000+` community, `4.9/5`, `12` tracks, `6+` countries: Egypt, Syria, Iraq, Algeria, UAE, Germany), **Student Voices** testimonials from all 6 countries, **5-link Academy Header**, and **Floating WhatsApp CTA**.
+- **Full Responsive Overhaul**: Audited via headless Chrome CDP at `1440×900` and `390×844` — `0px` horizontal overflow, `0` broken images, `0` JS errors.
 
 ### Non-Negotiable Brand & Operational Rules
 - **Online Only** (`أونلاين فقط` / `Online Only` / `Nur online`) — zero physical branches, cities mentioned only for timezones.

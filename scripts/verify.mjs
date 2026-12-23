@@ -17,8 +17,8 @@ function walkHtml(dir) {
 }
 
 const files = walkHtml(distDir);
-if (files.length !== 78) {
-  console.error(`Expected 78 HTML pages, found ${files.length}`);
+if (files.length !== 90) {
+  console.error(`Expected 90 HTML pages, found ${files.length}`);
   process.exit(1);
 }
 
@@ -35,6 +35,10 @@ const expectedBanners = [
   'core-a2.svg',
   'core-b1.svg',
   'core-b2.svg',
+  'core-c1.svg',
+  'intensive-diploma.svg',
+  'nursing-b2.svg',
+  'ausbildung-career.svg',
   'speaking-lab.svg',
   'private-3.svg',
   'exam-prep.svg',
@@ -140,7 +144,7 @@ for (const file of files) {
   const isDe = rel.startsWith('de/');
   const expectedLang = isEn ? 'en' : isDe ? 'de' : 'ar';
   const expectedDir = expectedLang === 'ar' ? 'rtl' : 'ltr';
-  const expectedBadge = expectedLang === 'ar' ? 'أونلاين فقط' : expectedLang === 'en' ? 'Online Only' : 'Nur online';
+  const expectedBadge = expectedLang === 'ar' ? 'أونلاين مباشر' : 'Live Online';
 
   if (!html.includes(`<html lang="${expectedLang}" dir="${expectedDir}">`)) {
     langErrors.push(`${rel}: missing lang="${expectedLang}" dir="${expectedDir}"`);

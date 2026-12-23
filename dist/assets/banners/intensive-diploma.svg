@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img">
+  <title>A1-B2</title>
+  <rect width="1200" height="675" fill="#2855D9"/>
+  
+    <path d="M0 490L1200 320V675H0Z" fill="#132C3D" opacity="0.92"/>
+    <g opacity="0.18"><circle cx="78" cy="520" r="4" fill="#C9F1E3"/><circle cx="116" cy="520" r="4" fill="#C9F1E3"/><circle cx="154" cy="520" r="4" fill="#C9F1E3"/><circle cx="192" cy="520" r="4" fill="#C9F1E3"/><circle cx="230" cy="520" r="4" fill="#C9F1E3"/><circle cx="268" cy="520" r="4" fill="#C9F1E3"/><circle cx="306" cy="520" r="4" fill="#C9F1E3"/><circle cx="344" cy="520" r="4" fill="#C9F1E3"/><circle cx="382" cy="520" r="4" fill="#C9F1E3"/><circle cx="78" cy="558" r="4" fill="#C9F1E3"/><circle cx="116" cy="558" r="4" fill="#C9F1E3"/><circle cx="154" cy="558" r="4" fill="#C9F1E3"/><circle cx="192" cy="558" r="4" fill="#C9F1E3"/><circle cx="230" cy="558" r="4" fill="#C9F1E3"/><circle cx="268" cy="558" r="4" fill="#C9F1E3"/><circle cx="306" cy="558" r="4" fill="#C9F1E3"/><circle cx="344" cy="558" r="4" fill="#C9F1E3"/><circle cx="382" cy="558" r="4" fill="#C9F1E3"/><circle cx="78" cy="596" r="4" fill="#C9F1E3"/><circle cx="116" cy="596" r="4" fill="#C9F1E3"/><circle cx="154" cy="596" r="4" fill="#C9F1E3"/><circle cx="192" cy="596" r="4" fill="#C9F1E3"/><circle cx="230" cy="596" r="4" fill="#C9F1E3"/><circle cx="268" cy="596" r="4" fill="#C9F1E3"/><circle cx="306" cy="596" r="4" fill="#C9F1E3"/><circle cx="344" cy="596" r="4" fill="#C9F1E3"/><circle cx="382" cy="596" r="4" fill="#C9F1E3"/></g>
+    <g>
+    <rect x="72" y="64" width="250" height="48" rx="24" fill="#FFBF35"/>
+    <text x="197" y="94.46000000000001" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="19" font-weight="400" letter-spacing="0.8" fill="#132C3D">A1 → B2 · 36w</text>
+  </g>
+    <g>
+    <rect x="338" y="64" width="186" height="48" rx="24" fill="#FFFFFF"/>
+    <text x="431" y="94.12" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="400" letter-spacing="0.7" fill="#132C3D">320h · Live</text>
+  </g>
+    <text x="68" y="348" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="178" font-weight="700" letter-spacing="-6" fill="#FFFFFF">A1–B2</text>
+    <rect x="650" y="198" width="474" height="72" rx="18" fill="#FFFFFF"/>
+    <text x="684" y="244" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700" fill="#132C3D">A1 · A2 · B1 · B2.1 · B2.2</text>
+    <rect x="650" y="294" width="474" height="72" rx="18" fill="#C9F1E3"/>
+    <text x="684" y="340" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700" fill="#132C3D">Vom ersten Satz bis B2</text>
+    <g transform="translate(660,424) scale(0.95)" opacity="1"><rect x="0" y="37.5" width="11.5" height="27" rx="5.75" fill="#FFBF35"/><rect x="24" y="31" width="11.5" height="40" rx="5.75" fill="#FFBF35"/><rect x="48" y="16" width="11.5" height="70" rx="5.75" fill="#FFBF35"/><rect x="72" y="29.5" width="11.5" height="43" rx="5.75" fill="#FFBF35"/><rect x="96" y="1" width="11.5" height="100" rx="5.75" fill="#FFBF35"/><rect x="120" y="11.5" width="11.5" height="79" rx="5.75" fill="#FFBF35"/><rect x="144" y="26" width="11.5" height="50" rx="5.75" fill="#FFBF35"/><rect x="168" y="36.5" width="11.5" height="29" rx="5.75" fill="#FFBF35"/><rect x="192" y="23.5" width="11.5" height="55" rx="5.75" fill="#FFBF35"/><rect x="216" y="8" width="11.5" height="86" rx="5.75" fill="#FFBF35"/><rect x="240" y="22" width="11.5" height="58" rx="5.75" fill="#FFBF35"/><rect x="264" y="34" width="11.5" height="34" rx="5.75" fill="#FFBF35"/><rect x="288" y="42.5" width="11.5" height="17" rx="5.75" fill="#FFBF35"/></g>
+    <g transform="translate(1024,58) scale(0.9)">
+    <path d="M3 3H55A42 42 0 0 1 55 87H44L20 101V87H3Z M19 22H73L64 38H54V68H37V38H19Z M64 60A8 8 0 1 0 80 60A8 8 0 1 0 64 60Z" fill="#FFFFFF" fill-rule="evenodd"/>
+    <circle cx="72" cy="60" r="8" fill="#FFBF35"/>
+  </g>
+    <text x="74" y="592" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="21" letter-spacing="1.2" fill="#C9F1E3">Intensiv · CEFR · A1–B2</text>
+    
+</svg>

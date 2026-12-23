@@ -1,6 +1,7 @@
 import { courses } from '../data/courses.js';
 import { services } from '../data/services.js';
 import { esc, localeHref, renderLayout } from './layout.js';
+import { icon, serviceIconName } from './icons.js';
 import {
   renderStatsSection,
   renderWhySection,
@@ -45,22 +46,23 @@ export function renderHomePage(t) {
     .join('');
   const courseCards = courses.map((c) => renderCourseCard(c, t)).join('') + `
     <article class="td-course-card td-course-card--cta" data-placement-card>
-      <span class="td-delivery-pill">${esc(t.deliveryBadge)}</span>
+      <span class="td-delivery-pill">${icon('compass', { size: 15 })} ${esc(lang === 'ar' ? 'توجيه مجاني للمستوى' : lang === 'de' ? 'Kostenlose Einstufung' : 'Free Level Guidance')}</span>
       <h3>${esc(lang === 'ar' ? 'هل تحار من أين تبدأ؟' : lang === 'de' ? 'Unsicher beim Einstieg?' : 'Not sure where to start?')}</h3>
-      <p>${esc(lang === 'ar' ? 'أخبرنا بهدفك وآخر شيء درسته، وسنقترح المسار الأنسب لك أونلاين فقط قبل أي تسجيل.' : lang === 'de' ? 'Nenne dein Ziel und dein letztes Niveau — wir schlagen dir das passende Online-Modul vor.' : 'Share your goal and last level — we will suggest your closest online-only track before enrollment.')}</p>
+      <p>${esc(lang === 'ar' ? 'أخبرنا بهدفك وآخر مستوى درسته، وسنقترح المسار الأنسب لك قبل أي تسجيل.' : lang === 'de' ? 'Nenne dein Ziel und dein letztes Niveau — wir schlagen dir das passende Modul vor.' : 'Share your goal and last level — we will suggest your closest track before enrollment.')}</p>
       <a class="td-btn td-btn--amber" href="${esc(localeHref(lang, '/services/placement/'))}">${esc(lang === 'ar' ? 'تحديد المستوى' : lang === 'de' ? 'Einstufung ansehen' : 'Check Your Level')}</a>
     </article>`;
 
-  // Section 7: 5-col Services Row
+  // Section 7: 5-col Services Row with unified Lucide icons
   const serviceItems = services
     .map((s) => {
       const url = localeHref(lang, `/services/${s.slug}/`);
+      const dirArrow = lang === 'ar' ? icon('arrowLeft', { size: 15 }) : icon('arrowRight', { size: 15 });
       return `<article class="td-service-item">
         <div class="td-service-icon" aria-hidden="true">
-          <img src="/assets/graphics/${esc(s.icon)}" alt="" width="58" height="58">
+          ${icon(serviceIconName(s.slug), { size: 28 })}
         </div>
         <h3>${esc(s[lang].title)}</h3>
-        <a href="${esc(url)}">${esc(t.services.learnMore)}<span class="screen-reader-text">: ${esc(s[lang].title)}</span></a>
+        <a href="${esc(url)}"><span>${esc(t.services.learnMore)}</span>${dirArrow}<span class="screen-reader-text">: ${esc(s[lang].title)}</span></a>
       </article>`;
     })
     .join('');
@@ -78,13 +80,13 @@ export function renderHomePage(t) {
     )
     .join('');
 
-  // Section 9: 2-Column FAQ Accordion
+  // Section 9: 2-Column FAQ Accordion with Lucide chevron
   const half = Math.ceil(t.faq.items.length / 2);
   const faqCol = (list) =>
     `<div class="td-faq-column">${list
       .map(
         (item) => `<details>
-          <summary>${esc(item.q)}<i aria-hidden="true">⌄</i></summary>
+          <summary><span>${esc(item.q)}</span><i class="td-faq-chev" aria-hidden="true">${icon('chevronDown', { size: 18 })}</i></summary>
           <p>${esc(item.a)}</p>
         </details>`
       )
@@ -96,8 +98,8 @@ export function renderHomePage(t) {
       <div class="td-container td-hero__grid">
         <div class="td-hero__copy">
           <div class="td-hero__eyebrow-row">
-            <span class="td-delivery-pill">${esc(t.deliveryBadge)}</span>
-            <span class="td-hero__eyebrow">${esc(t.hero.eyebrow)}</span>
+            <span class="td-delivery-pill">${icon('radio', { size: 14 })} ${esc(t.deliveryBadge)}</span>
+            <span class="td-hero__eyebrow">${esc(lang === 'ar' ? 'منذ 2020 · مصر · سوريا · العراق · الجزائر · الإمارات · ألمانيا' : lang === 'de' ? 'Seit 2020 · 6+ Länder · Live Online' : 'Since 2020 · 6+ Countries · Live Online')}</span>
           </div>
           <h1>${esc(t.hero.title)}</h1>
           <p class="td-hero__subtitle">${esc(t.hero.subtitle)}</p>
@@ -125,14 +127,7 @@ export function renderHomePage(t) {
       </div>
     </section>
 
-    <!-- Official Retirement Notice (Brand Book p.24) -->
-    <div class="td-notice-bar" role="note">
-      <div class="td-container">
-        <p>${esc(t.noticeBanner)}</p>
-      </div>
-    </div>
-
-    <!-- Section 2: Stats -->
+    <!-- Section 2: Stats & Achievements (Since 2020) -->
     ${renderStatsSection(t)}
 
     <!-- Section 3: Standards & Timezones -->
@@ -211,6 +206,37 @@ export function renderHomePage(t) {
         ${renderMiniPromptWidget(t)}
       </div>
     </section>
+
+    <!-- Section 8.5: Student Voices from 6 Countries -->
+    ${(() => {
+      const items = t.testimonials ? t.testimonials.items : [];
+      if (!items.length) return '';
+      const cards = items
+        .map(
+          (item) => `<article class="td-testimonial-card">
+            <div class="td-testimonial-stars" aria-label="5/5">${icon('star', { size: 15, filled: true })}${icon('star', { size: 15, filled: true })}${icon('star', { size: 15, filled: true })}${icon('star', { size: 15, filled: true })}${icon('star', { size: 15, filled: true })}</div>
+            <p class="td-testimonial-quote">«${esc(item.quote)}»</p>
+            <footer class="td-testimonial-meta">
+              <div>
+                <strong>${esc(item.name)}</strong>
+                <span>${icon('mapPin', { size: 13 })} ${esc(item.country)}</span>
+              </div>
+              <span class="td-testimonial-track">${esc(item.track)}</span>
+            </footer>
+          </article>`
+        )
+        .join('');
+      return `<section class="td-testimonials" id="testimonials">
+        <div class="td-container">
+          <div class="td-testimonials__head">
+            <span class="td-eyebrow-pill">${esc(t.testimonials.eyebrow)}</span>
+            <h2>${esc(t.testimonials.title)}</h2>
+            <p>${esc(t.testimonials.subtitle)}</p>
+          </div>
+          <div class="td-testimonials-grid">${cards}</div>
+        </div>
+      </section>`;
+    })()}
 
     <!-- Section 9: FAQ -->
     <section class="td-faq">

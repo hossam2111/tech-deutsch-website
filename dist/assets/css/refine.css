@@ -530,3 +530,549 @@ html[dir='rtl'] .td-hero__bubble-chip {
     bottom: auto;
   }
 }
+
+
+/* ==========================================================================
+   Tech Deutsch 2.2 — Thmanyah Typography, Lucide Icons & Full Responsive Overhaul
+   ========================================================================== */
+
+/* 1. Arabic Editorial Typography (Thmanyah Serif Display + Thmanyah Sans) */
+html[lang='ar'],
+html[lang='ar'] body {
+  font-family: var(--td-font-body-ar);
+  line-height: 1.75;
+  letter-spacing: 0;
+  text-rendering: optimizeLegibility;
+}
+
+html[lang='ar'] h1,
+html[lang='ar'] h2,
+html[lang='ar'] .td-hero h1 {
+  font-family: var(--td-font-head-ar);
+  letter-spacing: 0 !important;
+  line-height: 1.24;
+  font-weight: 900;
+}
+
+html[lang='ar'] h3,
+html[lang='ar'] h4,
+html[lang='ar'] .td-btn,
+html[lang='ar'] .td-filter-pill,
+html[lang='ar'] .td-nav a,
+html[lang='ar'] .td-delivery-pill {
+  font-family: var(--td-font-body-ar);
+  letter-spacing: 0 !important;
+}
+
+/* 2. Unified Lucide SVG Icon Styling */
+.td-ico {
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.td-nav-dropdown > a,
+.td-language__current,
+.td-delivery-pill,
+.td-course-footer a,
+.td-service-item a,
+.td-course-pill-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.td-nav-chev {
+  opacity: 0.78;
+  transition: transform 0.2s ease;
+}
+
+.td-nav-dropdown:hover .td-nav-chev,
+.td-nav-dropdown:focus-within .td-nav-chev,
+.td-language.is-open .td-nav-chev {
+  transform: rotate(180deg);
+}
+
+/* Theme toggle Sun / Moon swap */
+.td-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.td-theme-toggle .td-ico-sun {
+  display: none;
+}
+.td-theme-toggle .td-ico-moon {
+  display: inline-flex;
+}
+html.td-dark .td-theme-toggle .td-ico-sun {
+  display: inline-flex;
+  color: var(--td-amber);
+}
+html.td-dark .td-theme-toggle .td-ico-moon {
+  display: none;
+}
+
+/* FAQ Accordion Chevron */
+.td-faq details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.td-faq details summary .td-faq-chev {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--td-sky);
+  color: var(--td-signal);
+  flex-shrink: 0;
+  transition: transform 0.24s ease, background 0.2s ease;
+}
+html.td-dark .td-faq details summary .td-faq-chev {
+  background: rgba(255, 191, 53, 0.14);
+  color: var(--td-amber);
+}
+.td-faq details[open] summary .td-faq-chev {
+  transform: rotate(180deg);
+}
+
+/* Service Icon Badges */
+.td-service-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background: var(--td-sky);
+  color: var(--td-signal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease;
+}
+.td-service-item:hover .td-service-icon {
+  background: var(--td-signal);
+  color: var(--td-white);
+  transform: translateY(-3px);
+}
+html.td-dark .td-service-icon {
+  background: rgba(255, 191, 53, 0.14);
+  color: var(--td-amber);
+}
+html.td-dark .td-service-item:hover .td-service-icon {
+  background: var(--td-amber);
+  color: var(--td-ink-deep);
+}
+
+/* Footer Social Vector Icons */
+.td-footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+
+/* 3. Stats & Achievements Section (Since 2020) */
+.td-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+.td-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 20px 14px;
+  border-radius: 18px;
+  background: var(--td-surface);
+  border: 1px solid var(--td-border-soft);
+  box-shadow: var(--td-shadow-card);
+}
+.td-stat__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--td-sky);
+  color: var(--td-signal);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+html.td-dark .td-stat__icon {
+  background: rgba(255, 191, 53, 0.14);
+  color: var(--td-amber);
+}
+.td-stat dd {
+  margin: 0;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--td-text);
+}
+.td-stat dt {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--td-text-muted);
+}
+
+/* 4. Course Card Social Proof & Clean Metadata */
+.td-course-proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 12px;
+}
+.td-course-pill-stat {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--td-text-muted);
+  background: var(--td-bg);
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--td-border-soft);
+}
+.td-course-pill-stat--star {
+  color: var(--td-ink);
+  background: rgba(255, 191, 53, 0.22);
+  border-color: rgba(255, 191, 53, 0.5);
+}
+.td-course-pill-stat--star .td-ico {
+  color: #D99200;
+}
+html.td-dark .td-course-pill-stat--star {
+  color: var(--td-amber);
+  background: rgba(255, 191, 53, 0.15);
+}
+
+/* 5. Bulletproof Responsive Layout System (Desktop -> Tablet -> Mobile) */
+html,
+body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+.td-container {
+  width: min(var(--td-container), calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.td-course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.td-service-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* Tablet Landscape (<= 1120px) */
+@media (max-width: 1120px) {
+  .td-stat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .td-course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .td-service-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .td-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Tablet Portrait & Large Phones (<= 900px) */
+@media (max-width: 900px) {
+  .td-hero__grid,
+  .td-about-grid,
+  .td-register-grid,
+  .td-prompt-widget,
+  .td-course-intro-grid,
+  .td-course-visual-section,
+  .td-course-visual-section--reverse,
+  .td-course-why-brand,
+  .td-service-intro-row,
+  .td-service-detail-row,
+  .td-service-benefits-brand,
+  .td-about-story__grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 28px !important;
+  }
+  .td-hero {
+    padding-block: 48px 56px;
+  }
+  .td-hero h1 {
+    font-size: clamp(2rem, 7vw, 3rem);
+  }
+  .td-hero__frame-wrap {
+    max-width: 420px;
+    margin-inline: auto;
+  }
+  .td-experience-grid,
+  .td-faq-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 18px;
+  }
+  .td-courses-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .td-footer-grid,
+  .td-footer-grid--compact {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 28px;
+  }
+}
+
+/* Mobile (<= 640px) */
+@media (max-width: 640px) {
+  .td-container {
+    width: calc(100% - 24px);
+  }
+  .td-stat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .td-stat {
+    padding: 16px 10px;
+  }
+  .td-course-grid,
+  .td-why-grid,
+  .td-form-row {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 16px;
+  }
+  .td-service-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .td-hero__eyebrow-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .td-hero__cta-row,
+  .td-register-copy__btns,
+  .td-course-contact-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .td-hero__cta-row .td-btn,
+  .td-register-copy__btns .td-btn,
+  .td-course-contact-buttons .td-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+  .td-filter-pills {
+    gap: 8px;
+  }
+  .td-filter-pill {
+    font-size: 0.84rem;
+    padding: 8px 14px;
+    min-height: 40px;
+  }
+  .td-courses-panel {
+    padding: 24px 16px;
+    border-radius: 20px;
+  }
+  .td-register-card {
+    padding: 24px 18px;
+  }
+  .td-spec-table th,
+  .td-spec-table td {
+    display: block;
+    width: 100%;
+    padding: 8px 12px;
+  }
+  .td-spec-table th {
+    padding-bottom: 2px;
+    font-size: 0.82rem;
+    opacity: 0.8;
+  }
+  .td-footer-grid,
+  .td-footer-grid--compact {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+/* Small Phones (<= 380px) */
+@media (max-width: 380px) {
+  .td-service-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .td-stat dd {
+    font-size: 1.25rem;
+  }
+}
+
+
+/* 6. Student Testimonials Section (6 Countries Since 2020) */
+.td-testimonials {
+  padding-block: 72px;
+  background: var(--td-bg);
+}
+.td-testimonials__head {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 40px;
+}
+.td-testimonials__head h2 {
+  margin: 12px 0 10px;
+}
+.td-testimonials__head p {
+  margin: 0;
+  color: var(--td-text-muted);
+}
+.td-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.td-testimonial-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 20px;
+  background: var(--td-surface);
+  border: 1px solid var(--td-border-soft);
+  box-shadow: var(--td-shadow-card);
+}
+.td-testimonial-stars {
+  display: inline-flex;
+  gap: 3px;
+  color: #E59B00;
+}
+.td-testimonial-quote {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.75;
+  color: var(--td-text);
+  flex: 1;
+}
+.td-testimonial-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--td-border-soft);
+}
+.td-testimonial-meta strong {
+  display: block;
+  font-size: 0.94rem;
+  color: var(--td-text);
+}
+.td-testimonial-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--td-text-muted);
+}
+.td-testimonial-track {
+  font-size: 0.76rem !important;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--td-sky);
+  color: var(--td-signal) !important;
+  white-space: nowrap;
+}
+html.td-dark .td-testimonial-track {
+  background: rgba(255, 191, 53, 0.16);
+  color: var(--td-amber) !important;
+}
+
+/* 7. Floating WhatsApp CTA (Non-overlapping on Desktop & Mobile) */
+.td-wa-float {
+  position: fixed;
+  bottom: 22px;
+  inset-inline-start: 22px;
+  z-index: 940;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: #1B8755;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  box-shadow: 0 10px 28px rgba(19, 44, 61, 0.28);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+.td-wa-float:hover {
+  background: #156E45;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(19, 44, 61, 0.36);
+}
+.td-wa-float:focus-visible {
+  outline: 3px solid var(--td-amber);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1120px) {
+  .td-testimonials-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .td-testimonials {
+    padding-block: 48px;
+  }
+  .td-testimonials-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .td-wa-float {
+    bottom: 16px;
+    inset-inline-start: 14px;
+    padding: 11px;
+    width: 48px;
+    height: 48px;
+    justify-content: center;
+  }
+  .td-wa-float span {
+    display: none;
+  }
+}
+
+
+/* 8. Visual Audit Polish: Mobile Hero Order & Solid Consent Card */
+.td-consent {
+  background: var(--td-surface) !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 18px 48px rgba(11, 27, 38, 0.24) !important;
+}
+@media (max-width: 900px) {
+  .td-hero__copy {
+    order: 1 !important;
+  }
+  .td-hero__visual {
+    order: 2 !important;
+  }
+}

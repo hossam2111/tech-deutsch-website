@@ -235,6 +235,87 @@ const banners = {
     'B2'
   ),
 
+  'core-c1.svg': svgWrap(
+    1200,
+    675,
+    C.inkDeep,
+    `
+    <circle cx="1060" cy="130" r="260" fill="${C.signal}" opacity="0.22"/>
+    ${gridDots(800, 440, 8, 4, 42, C.mint, 0.14)}
+    ${pill(72, 64, 210, 48, C.amber, C.ink, 'CEFR · C1', 20)}
+    ${pill(298, 64, 224, 48, C.inkSoft, C.white, '84h · Hochschule', 18, 0.7)}
+    <text x="64" y="416" font-family="${SANS}" font-size="294" font-weight="700" letter-spacing="-10" fill="${C.white}">C1</text>
+    <rect x="590" y="218" width="538" height="92" rx="22" fill="${C.white}"/>
+    <circle cx="630" cy="264" r="9" fill="${C.signal}"/>
+    <text x="656" y="274" font-family="${SANS}" font-size="30" font-weight="700" fill="${C.ink}">Im Folgenden analysiere ich …</text>
+    ${waveform(604, 368, 1.0, C.amber, 0.98)}
+    ${bubbleMark(1024, 58, 0.92, C.mint)}
+    <text x="74" y="566" font-family="${MONO}" font-size="21" letter-spacing="1.2" fill="${C.mint}">Studium · Beruf · C1</text>
+    `,
+    'C1'
+  ),
+
+  'intensive-diploma.svg': svgWrap(
+    1200,
+    675,
+    C.signal,
+    `
+    <path d="M0 490L1200 320V675H0Z" fill="${C.ink}" opacity="0.92"/>
+    ${gridDots(78, 520, 9, 3, 38, C.mint, 0.18)}
+    ${pill(72, 64, 250, 48, C.amber, C.ink, 'A1 → B2 · 36w', 19, 0.8)}
+    ${pill(338, 64, 186, 48, C.white, C.ink, '320h · Live', 18, 0.7)}
+    <text x="68" y="348" font-family="${SANS}" font-size="178" font-weight="700" letter-spacing="-6" fill="${C.white}">A1–B2</text>
+    <rect x="650" y="198" width="474" height="72" rx="18" fill="${C.white}"/>
+    <text x="684" y="244" font-family="${SANS}" font-size="28" font-weight="700" fill="${C.ink}">A1 · A2 · B1 · B2.1 · B2.2</text>
+    <rect x="650" y="294" width="474" height="72" rx="18" fill="${C.mint}"/>
+    <text x="684" y="340" font-family="${SANS}" font-size="28" font-weight="700" fill="${C.ink}">Vom ersten Satz bis B2</text>
+    ${waveform(660, 424, 0.95, C.amber, 1)}
+    ${bubbleMark(1024, 58, 0.9, C.white)}
+    <text x="74" y="592" font-family="${MONO}" font-size="21" letter-spacing="1.2" fill="${C.mint}">Intensiv · CEFR · A1–B2</text>
+    `,
+    'A1-B2'
+  ),
+
+  'nursing-b2.svg': svgWrap(
+    1200,
+    675,
+    C.mint,
+    `
+    <path d="M810 -20H1220V695H710Z" fill="${C.ink}" opacity="0.06"/>
+    ${gridDots(74, 520, 9, 3, 38, C.ink, 0.14)}
+    ${pill(72, 64, 254, 48, C.ink, C.white, 'B2 · PFLEGE', 19, 1.1)}
+    ${pill(342, 64, 178, 48, C.white, C.ink, '60h · Klinik', 18, 0.7)}
+    <text x="66" y="362" font-family="${SANS}" font-size="154" font-weight="700" letter-spacing="-5" fill="${C.ink}">Pflege</text>
+    ${bubbleShape(610, 212, 514, 114, C.white, 1)}
+    <text x="646" y="280" font-family="${SANS}" font-size="31" font-weight="700" fill="${C.ink}">Wie geht es Ihnen heute?</text>
+    ${bubbleShapeRight(648, 372, 476, 82, C.ink, 1)}
+    <text x="886" y="423" text-anchor="middle" font-family="${SANS}" font-size="26" font-weight="700" fill="${C.amber}">Übergabe · Anamnese · B2</text>
+    ${waveform(650, 502, 0.88, C.signal, 0.92)}
+    ${bubbleMark(1024, 62, 0.9, C.ink)}
+    `,
+    'B2 Pflege'
+  ),
+
+  'ausbildung-career.svg': svgWrap(
+    1200,
+    675,
+    C.paper,
+    `
+    <path d="M840 -20H1220V695H740Z" fill="${C.signal}" opacity="0.08"/>
+    ${gridDots(74, 520, 9, 3, 38, C.signal, 0.14)}
+    ${pill(72, 64, 266, 48, C.signal, C.white, 'B1–B2 · BERUF', 19, 1.0)}
+    ${pill(354, 64, 198, 48, C.ink, C.white, '48h · Interview', 18, 0.6)}
+    <text x="66" y="346" font-family="${SANS}" font-size="146" font-weight="700" letter-spacing="-5" fill="${C.ink}">Ausbildung</text>
+    <rect x="614" y="394" width="512" height="84" rx="20" fill="${C.ink}"/>
+    <circle cx="654" cy="436" r="8" fill="${C.amber}"/>
+    <text x="680" y="446" font-family="${SANS}" font-size="28" font-weight="700" fill="${C.white}">Bewerbung · Vorstellungsgespräch</text>
+    ${waveform(74, 412, 1.02, C.signal, 0.92)}
+    ${bubbleMark(1024, 62, 0.92, C.ink)}
+    <text x="74" y="576" font-family="${MONO}" font-size="21" letter-spacing="1.1" fill="${C.ink}" opacity="0.82">Lebenslauf · Gespräch · Beruf</text>
+    `,
+    'Ausbildung'
+  ),
+
   'speaking-lab.svg': svgWrap(
     1200,
     675,

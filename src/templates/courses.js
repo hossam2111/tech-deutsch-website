@@ -1,6 +1,7 @@
 import { courses } from '../data/courses.js';
 import { services } from '../data/services.js';
 import { esc, localeHref, renderLayout } from './layout.js';
+import { icon, serviceIconName } from './icons.js';
 import { renderWhySection, renderCourseCard, renderRegisterSection } from './components.js';
 
 export function renderCoursesPage(t) {
@@ -14,14 +15,15 @@ export function renderCoursesPage(t) {
 
   const courseCards = courses.map((c) => renderCourseCard(c, t)).join('');
 
+  const dirArrow = lang === 'ar' ? icon('arrowLeft', { size: 15 }) : icon('arrowRight', { size: 15 });
   const serviceItems = services
     .map(
       (s) => `<article class="td-service-item">
         <div class="td-service-icon" aria-hidden="true">
-          <img src="/assets/graphics/${esc(s.icon)}" alt="" width="58" height="58">
+          ${icon(serviceIconName(s.slug), { size: 28 })}
         </div>
         <h3>${esc(s[lang].title)}</h3>
-        <a href="${esc(localeHref(lang, `/services/${s.slug}/`))}">${esc(t.services.learnMore)}</a>
+        <a href="${esc(localeHref(lang, `/services/${s.slug}/`))}"><span>${esc(t.services.learnMore)}</span>${dirArrow}</a>
       </article>`
     )
     .join('');

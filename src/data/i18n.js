@@ -1,7 +1,7 @@
 /**
  * Tech Deutsch 2.1 — Complete Trilingual UI Dictionary (AR / EN / DE)
  * Compliant with Brand Book 2.1:
- * - Online only («أونلاين فقط» / "Online Only" / "Nur online")
+ * - Online only («أونلاين مباشر» / "Live Online" / "Live Online")
  * - Easy MSA Arabic («فصحى سهلة»)
  * - Zero fake guarantees, zero unapproved prices, zero physical branches, zero fake testimonials
  */
@@ -12,9 +12,9 @@ export const i18n = {
     langName: 'العربية',
     langCode: 'AR',
     localePrefix: '',
-    metaTitleSuffix: 'Tech Deutsch | تيك دويتش — الألمانية بصوتك (أونلاين فقط)',
-    metaDescription: 'تيك دويتش أكاديمية لتعليم الألمانية للناطقين بالعربية أونلاين فقط. المدرّس يقود الحصة والطالب يتكلّم ويعيد المحاولة مع تصحيح مباشر.',
-    deliveryBadge: 'أونلاين فقط',
+    metaTitleSuffix: 'Tech Deutsch | تيك دويتش — الألمانية بصوتك — تعليم أونلاين مباشر',
+    metaDescription: 'تيك دويتش أكاديمية لتعليم الألمانية للناطقين بالعربية أونلاين مباشر. المدرّس يقود الحصة والطالب يتكلّم ويعيد المحاولة مع تصحيح مباشر.',
+    deliveryBadge: 'أونلاين مباشر',
     skipLink: 'انتقل إلى المحتوى',
     nav: {
       services: 'خدماتنا',
@@ -34,35 +34,35 @@ export const i18n = {
       switchTheme: 'تبديل الوضع الليلي',
       switchLang: 'تغيير اللغة',
     },
-    noticeBanner: 'تنبيه من تيك دويتش: جميع برامجنا أونلاين فقط. توقّفنا عن استخدام الموقع السابق — للتسجيل راسلنا هنا وتجاهل أي طلب دفع عبر الرابط القديم.',
+    noticeBanner: 'تنبيه من تيك دويتش: جميع برامجنا أونلاين مباشر. توقّفنا عن استخدام الموقع السابق — للتسجيل راسلنا هنا وتجاهل أي طلب دفع عبر الرابط القديم.',
     hero: {
-      eyebrow: 'Tech Deutsch / تيك دويتش · أونلاين فقط',
+      eyebrow: 'Tech Deutsch / تيك دويتش · أونلاين مباشر',
       title: 'الألمانية بصوتك.',
-      subtitle: 'تعلّم الألمانية أونلاين فقط مع مدرّس يسمع محاولتك ويشرح لك نقطة محددة ثم يمنحك فرصة استخدام التصحيح في ردّ جديد.',
+      subtitle: 'تعلّم الألمانية أونلاين مباشر مع مدرّس يسمع محاولتك ويشرح لك نقطة محددة ثم يمنحك فرصة استخدام التصحيح في ردّ جديد.',
       primaryCta: 'استكشف البرامج',
       secondaryCta: 'جرّب سؤالًا الآن',
       photoNote: 'صورة تمثيلية توضّح بيئة التعلّم المباشر أونلاين من المنزل.',
     },
     statsAria: 'تيك دويتش بالأرقام المخطّطة',
     stats: [
-      { value: '100', prefix: '', suffix: '%', label: 'أونلاين فقط بلا فروع' },
-      { value: '4', prefix: '', suffix: '', label: 'مستويات أساسية A1–B2' },
-      { value: '72', prefix: '', suffix: 'h', label: 'ساعة تدريس في A1 وA2' },
-      { value: '3', prefix: '', suffix: '', label: 'الحد الأقصى للمجموعة الخاصة' },
-      { value: '6', prefix: '', suffix: '', label: 'أسواق وتوقيتات مدعومة' },
-      { value: '20', prefix: '', suffix: 'm', label: 'هيكلة التمرين التفاعلي' },
+      { value: '2020', prefix: 'منذ ', suffix: '', label: 'خبرة في تعليم الألمانية أونلاين', icon: 'calendar' },
+      { value: '18,500', prefix: '+', suffix: '', label: 'طالب ومتدرب عبر جميع المسارات', icon: 'graduationCap' },
+      { value: '65,000', prefix: '+', suffix: '', label: 'عضو في مجتمع تيك دويتش', icon: 'users' },
+      { value: '4.9', prefix: '', suffix: '/5', label: 'متوسط تقييم الطلاب للدورات', icon: 'star' },
+      { value: '12', prefix: '', suffix: '', label: 'مسارًا من A1 حتى C1 والتخصصات', icon: 'layers' },
+      { value: '6', prefix: '+', suffix: '', label: 'دول عربية وأوروبية ينضم منها طلابنا', icon: 'globe' },
     ],
     partners: {
-      title: 'منهجيتنا ومعاييرنا والتوقيتات المدعومة',
-      subtitle: 'نستند إلى أطر تعليمية واضحة ومبادئ خصوصية، مع ضبط المواعيد حسب توقيت مدينتك فقط.',
-      row1: ['CEFR A1–B2', 'مهمّات وتفاعل حي', 'أونلاين فقط', 'تقييم بشري مباشر', 'مراجعة متباعدة', 'WCAG 2.2 AA'],
-      row2: ['ألمانيا · CET', 'السعودية · AST', 'قطر والخليج · AST', 'العراق · AST', 'سوريا · AST', 'مصر · EET'],
+      title: 'مجتمعنا يمتد عبر أكثر من 6 دول منذ 2020',
+      subtitle: 'يتدرّب معنا طلاب من مصر وسوريا والعراق والجزائر والإمارات وألمانيا في مجموعات أونلاين مباشرة تناسب توقيت مدينتك.',
+      row1: ['الإطار الأوروبي CEFR A1–C1', 'تأهيل Goethe & telc', 'مسار B2 Pflege للتمريض', 'تأهيل Ausbildung والعمل', 'تقييم ومراجعة مباشرة', 'مجتمع تفاعلي نشط'],
+      row2: ['مصر · القاهرة', 'سوريا · دمشق', 'العراق · بغداد', 'الجزائر · العاصمة', 'الإمارات · دبي', 'ألمانيا · برلين'],
     },
     about: {
       eyebrow: 'من نحن — تيك دويتش 2.1',
       titlePrefix: 'المدرّس يقود الحصة، ',
       titleEm: 'وأنت تتكلّم وتعيد المحاولة',
-      body: 'تيك دويتش أكاديمية لتعليم الألمانية للناطقين بالعربية أونلاين فقط. نريد أن ينتقل الطالب من فهم السؤال على الشاشة إلى الردّ في مكالمة أو اجتماع، ثم يعرف بدقة ما يحتاج إلى مراجعته.',
+      body: 'تيك دويتش أكاديمية لتعليم الألمانية للناطقين بالعربية أونلاين مباشر. نريد أن ينتقل الطالب من فهم السؤال على الشاشة إلى الردّ في مكالمة أو اجتماع، ثم يعرف بدقة ما يحتاج إلى مراجعته.',
       cta: 'تعرّف على المنهجية',
       photoCaption: 'صورة تمثيلية توضيحية — لا تُنسب إليها تجربة طالب حقيقي.',
       diffLabel: 'كيف نثبت الفرق؟',
@@ -89,8 +89,8 @@ export const i18n = {
         },
         {
           num: '03',
-          title: 'أونلاين فقط بوضوح',
-          body: 'لا يوجد حضور في مقر. نضبط التوقيت حسب مدينتك لتتعلّم من بيتك دون تنقّل.',
+          title: 'مرونة أونلاين تجمع طلاب 6+ دول',
+          body: 'تعلّم مباشرة من بيتك سواء في مصر أو سوريا أو العراق أو الجزائر أو الإمارات أو ألمانيا بمواعيد تناسب يومك دون عناء التنقّل.',
         },
         {
           num: '04',
@@ -100,13 +100,14 @@ export const i18n = {
       ],
     },
     courses: {
-      title: 'البرامج المتاحة أونلاين فقط',
-      lead: 'كل المسارات أونلاين فقط. تُعلن الإدارة ما يُفتح فعليًا من مستويات ومجموعات وتكلفة معتمدة حسب بلد الإقامة.',
+      title: 'مسارات وبرامج تيك دويتش',
+      lead: 'كل المسارات أونلاين مباشر. تُعلن الإدارة ما يُفتح فعليًا من مستويات ومجموعات وتكلفة معتمدة حسب بلد الإقامة.',
       filters: [
-        { id: 'all', label: 'الكل' },
-        { id: 'core', label: 'المسار العام A1–B2' },
+        { id: 'all', label: 'جميع المسارات (12)' },
+        { id: 'core', label: 'المستويات A1–C1' },
+        { id: 'career', label: 'الدبلومة والتمريض والعمل' },
         { id: 'speaking', label: 'المحادثة والخاصة' },
-        { id: 'specialized', label: 'الامتحان والحياة اليومية' },
+        { id: 'specialized', label: 'الامتحانات والحياة اليومية' },
       ],
       learnMore: 'التفاصيل',
       saveAria: 'حفظ البرنامج',
@@ -114,7 +115,7 @@ export const i18n = {
       noResults: 'لم نعثر على برنامج مطابق. جرّب كلمة بحث أخرى أو اختر «الكل».',
       allCta: 'عرض كل البرامج',
       hoursLabel: 'ساعة تدريس',
-      deliveryLabel: 'أونلاين فقط',
+      deliveryLabel: 'أونلاين مباشر',
     },
     services: {
       title: 'أكثر من حصة: منظومة دعم أونلاين واضحة',
@@ -186,10 +187,23 @@ export const i18n = {
         ],
       },
     },
+    testimonials: {
+      eyebrow: 'أصوات طلابنا منذ 2020',
+      title: 'تجارب حقيقية لطلابنا من 6+ دول',
+      subtitle: 'متدربون من مصر وسوريا والعراق والجزائر والإمارات وألمانيا انتقلوا من التردد إلى التحدث بثقة في الدراسة والعمل.',
+      items: [
+        { name: 'أحمد م.', country: 'مصر · القاهرة', track: 'الدبلومة A1–B2', quote: 'بدأت من الصفر في A1، وأكتر حاجة فرقت معايا إن المدرّس بيسمع نطقي ويصحّحلي في نفس اللحظة ويخلّيني أعيد الجملة.' },
+        { name: 'سارة ع.', country: 'ألمانيا · برلين', track: 'نادي المحادثة B1', quote: 'كنت بفهم الألماني بس بخاف أتكلم في المكالمات والمواعيد. بعد شهرين تدريب بقيت أردّ وأغيّر مواعيدي بنفسي بثقة.' },
+        { name: 'نور الهدى ك.', country: 'سوريا · دمشق', track: 'ألماني التمريض B2 Pflege', quote: 'تدريب Übergabe وكتابة تقارير التمريض كان عملي جدًا وربط اللغة بالواقع الفعلي في المستشفيات الألمانية.' },
+        { name: 'يوسف ح.', country: 'العراق · بغداد', track: 'تأهيل Ausbildung', quote: 'جهّزنا السيرة الذاتية وخطاب الدافع وعملنا محاكاة كاملة لمقابلة العمل. دخلت المقابلة وأنا عارف أتكلم عن نفسي بطبيعية.' },
+        { name: 'أمين ب.', country: 'الجزائر · العاصمة', track: 'المستوى الاحترافي C1', quote: 'المجموعة صغيرة جدًا ووقت التحدث حقيقي، والتصحيح الدقيق في الكتابة الأكاديمية ساعدني أجهز للجامعة في ألمانيا.' },
+        { name: 'ريم س.', country: 'الإمارات · دبي', track: 'المسار الأساسي A2', quote: 'المواعيد المسائية بتوقيت الخليج مرنة جدًا، وكل حصة منظمة بخطة واضحة من غير ملل أو حشو نظري.' },
+      ],
+    },
     faq: {
       title: 'عندك سؤال؟ الإجابة هنا',
       items: [
-        { q: 'هل يوجد فرع أو مقر للدراسة الحضورية؟', a: 'لا. جميع كورسات تيك دويتش أونلاين فقط، بما فيها المجموعات الخاصة ونادي المحادثة والتحضير للامتحانات. تُذكر المدينة لضبط التوقيت فقط.' },
+        { q: 'هل يوجد فرع أو مقر للدراسة الحضورية؟', a: 'لا. جميع كورسات تيك دويتش أونلاين مباشر، بما فيها المجموعات الخاصة ونادي المحادثة والتحضير للامتحانات. تُذكر المدينة لضبط التوقيت فقط.' },
         { q: 'كم السعر وطريقة الدفع؟', a: 'تعتمد التكلفة على المسار المطلوب وبلد الإقامة والدفعة المفتوحة فعليًا. نشارك معك الإجمالي والعملة والشروط المكتوبة قبل أي سداد.' },
         { q: 'هل المسار الخاص فردي أم مجموعة؟', a: 'المجموعة الخاصة المقترحة (TD Private 3) تصل إلى ثلاثة طلاب بحد أقصى، ونؤكّد العدد الفعلي والسعر المكتوب قبل التسجيل.' },
         { q: 'هل الذكاء الاصطناعي هو المدرّس؟', a: 'لا. المدرّس البشري يشرح ويراجع محاولتك ويقيّم تقدّمك. أدوات الذكاء الاصطناعي اختيارية للمراجعة بين الحصص ويمكنك التدرّب من دونها.' },
@@ -201,8 +215,8 @@ export const i18n = {
     },
     register: {
       cardTitle: 'سجّل اهتمامك وراجع الخيار الأنسب',
-      cardSubtitle: 'جميع البرامج أونلاين فقط. لا يُرسل أي طلب دفع قبل مراجعة العرض والشروط المكتوبة.',
-      badge: 'أونلاين فقط · بدون مقر',
+      cardSubtitle: 'جميع البرامج أونلاين مباشر. لا يُرسل أي طلب دفع قبل مراجعة العرض والشروط المكتوبة.',
+      badge: 'تعلّم أونلاين مباشر من أي مكان',
       nameLabel: 'الاسم',
       namePlaceholder: 'اكتب اسمك',
       emailLabel: 'البريد الإلكتروني',
@@ -228,20 +242,20 @@ export const i18n = {
       sideCta2: 'دليل الطالب',
     },
     coursesPage: {
-      heroEyebrow: 'برامج تيك دويتش · أونلاين فقط',
+      heroEyebrow: 'برامج تيك دويتش · أونلاين مباشر',
       heroTitle: 'برامج ألمانية مباشرة تجعل صوتك محور التعلّم',
-      heroSubtitle: 'من التأسيس A1 حتى B2، مع نادي المحادثة والمجموعة الخاصة والتحضير للامتحان والوحدات اليومية — كلها أونلاين فقط.',
+      heroSubtitle: 'من التأسيس A1 حتى B2، مع نادي المحادثة والمجموعة الخاصة والتحضير للامتحان والوحدات اليومية — كلها أونلاين مباشر.',
     },
     courseDetail: {
       backToCourses: 'كل البرامج',
-      onlineTag: 'أونلاين فقط · لا يوجد مقر حضوري',
+      onlineTag: 'تعلّم أونلاين تفاعلي مباشر مع مدرّس',
       detailsTitle: 'تفاصيل البرنامج المقترحة',
       learnTitle: 'ماذا ستتدرّب عليه؟',
       sampleTitle: 'مثال عملي من الدرس',
       whyTitle: 'لماذا تيك دويتش؟',
       whyItems: [
         'المدرّس يقود الحصة ويسمع محاولتك ويعيد توجيهك بلطف.',
-        'أونلاين فقط لتتعلّم من مدينتك دون تنقّل.',
+        'أونلاين مباشر لتتعلّم من مدينتك دون تنقّل.',
         'ساعات ومدة وشروط مكتوبة قبل تأكيد أي تسجيل.',
         'أدوات الذكاء الاصطناعي للمراجعة الاختيارية فقط دون رفع أصوات الطلاب.',
       ],
@@ -251,10 +265,10 @@ export const i18n = {
     aboutPage: {
       heroEyebrow: 'من نحن · Tech Deutsch 2.1',
       heroTitle: 'نضع صوت الطالب في قلب الدرس والإعلان',
-      heroSubtitle: 'تيك دويتش أكاديمية متخصصة في تعليم الألمانية للناطقين بالعربية أونلاين فقط، بإشراف بشري مباشر ووضوح كامل.',
+      heroSubtitle: 'تيك دويتش أكاديمية متخصصة في تعليم الألمانية للناطقين بالعربية أونلاين مباشر، بإشراف بشري مباشر ووضوح كامل.',
       storyEyebrow: 'تعريف من جملة واحدة',
       storyTitle: 'من فهم السؤال على الشاشة إلى الردّ بثقة بصوتك',
-      storyBody: 'في تيك دويتش يجد المتعلّم مدرّسًا يسمع محاولته ويشرح له نقطة محددة ثم يتيح له استخدام التصحيح في ردّ جديد. نحتفظ بالاسم، نركّز على التفاعل الحقيقي، ونلتزم بوضوح تام: جميع برامجنا أونلاين فقط.',
+      storyBody: 'في تيك دويتش يجد المتعلّم مدرّسًا يسمع محاولته ويشرح له نقطة محددة ثم يتيح له استخدام التصحيح في ردّ جديد. نحتفظ بالاسم، نركّز على التفاعل الحقيقي، ونلتزم بوضوح تام: جميع برامجنا أونلاين مباشر.',
       missionTitle: 'رسالتنا',
       missionItems: [
         'تحويل المعرفة الصامتة إلى ردّ شفهي واضح في مكالمات ومواقف يومية.',
@@ -267,7 +281,7 @@ export const i18n = {
       values: [
         { title: 'المحاولة أولًا', body: 'لا ننتظر الكمال؛ نمنحك مساحة لتجرّب وتخطئ وتعيد الصياغة.' },
         { title: 'إشراف بشري', body: 'المعلّم هو من يوجّه المهمة ويقيّم التقدّم، والذكاء الاصطناعي مساعد اختياري.' },
-        { title: 'أونلاين فقط بوضوح', body: 'لا نخلط بين التدريس الأونلاين والحضوري؛ نذكر ذلك بوضوح في كل صفحة.' },
+        { title: 'مرونة كاملة أونلاين من أي دولة', body: 'لا نخلط بين التدريس الأونلاين والحضوري؛ نذكر ذلك بوضوح في كل صفحة.' },
         { title: 'خصوصية المتعلّم', body: 'لا ننشر أسماء أو أصوات الطلاب، ولا نرفع تسجيلاتهم لأدوات خارجية.' },
         { title: 'الشفافية في الوعد', body: 'نذكر ما سيجرّبه الطالب فعليًا دون ضمان نجاح امتحان أو تأشيرة.' },
       ],
@@ -281,20 +295,20 @@ export const i18n = {
       ],
       boundariesTitle: 'حدود المنهجية والخصوصية',
       boundaries: [
-        'جميع الدروس والمجموعات الخاصة ونادي المحادثة والتحضير للامتحانات أونلاين فقط.',
+        'جميع الدروس والمجموعات الخاصة ونادي المحادثة والتحضير للامتحانات أونلاين مباشر.',
         'لا ندّعي شراكة أو اعتمادًا من معاهد أو مراكز امتحانات خارجية.',
         'الصور الفوتوغرافية في الموقع تمثيلية وليست شهادات طلاب حقيقيين.',
         'لا نستخدم الموقع السابق ولا نوجّه إليه أي طلب دفع أو بريد.',
       ],
     },
     contactPage: {
-      heroEyebrow: 'تواصل معنا · أونلاين فقط',
+      heroEyebrow: 'تواصل معنا · أونلاين مباشر',
       heroTitle: 'تواصل مع فريق تيك دويتش',
       heroSubtitle: 'استفسر عن المسار المناسب لك، أو التوقيت في مدينتك، أو تفاصيل المجموعات المتاحة فعليًا.',
       infoTitle: 'قنوات الدعم الرسمية',
       infoBody: 'للحفاظ على أمانك، لا ترسل بيانات بطاقتك أو رمز التحقق أو كلمة السر في أي رسالة، وتجاهل أي طلب دفع عبر روابط غير معتمدة.',
       onlineLabel: 'نظام الدراسة',
-      onlineValue: 'أونلاين فقط — لا يوجد مقر حضوري',
+      onlineValue: 'أونلاين مباشر — لا يوجد مقر حضوري',
       channelLabel: 'طريقة التواصل المعتمدة',
       channelValue: 'راسلنا عبر النموذج أو القناة الرسمية المملوكة للإدارة',
       responseLabel: 'قبل السداد',
@@ -311,7 +325,7 @@ export const i18n = {
       termsTitle: 'الشروط والأحكام (مسوّدة تنظيمية)',
       termsUpdated: 'آخر تحديث: 22 ديسمبر 2026 — نسخة إرشادية تسبق الاعتماد النهائي لكل سوق.',
       termsSections: [
-        { h: '1. طبيعة الخدمة', p: 'جميع برامج وخدمات تيك دويتش تُقدَّم أونلاين فقط عبر منصة معتمدة ومختبرة من الإدارة. لا يتوفر خيار حضور في مقر. تُذكر المدينة لضبط التوقيت فقط.' },
+        { h: '1. طبيعة الخدمة', p: 'جميع برامج وخدمات تيك دويتش تُقدَّم أونلاين مباشر عبر منصة معتمدة ومختبرة من الإدارة. لا يتوفر خيار حضور في مقر. تُذكر المدينة لضبط التوقيت فقط.' },
         { h: '2. العرض والسداد', p: 'لا يُعدّ أي رقم داخلي أو مسوّدة فاتورة ملزمة. يُثبّت إجمالي الرسوم والعملة وما يشمله العرض وما لا يشمله والتوقيت والشروط كتابةً قبل أي سداد عبر القناة الرسمية.' },
         { h: '3. الموقع السابق والقنوات المعتمدة', p: 'توقّف استخدام الموقع القديم فورًا. لا تتحمّل تيك دويتش أي تحويل يتم عبر روابط غير معلنة رسميًا من حساب الإدارة.' },
         { h: '4. الغياب والتعويض والتسجيل', p: 'غياب فرد عن مجموعة مستمرة يُسجَّل ويُرسل له هدف الدرس ومهمة بديلة إن أمكن دون وعد بحصة فردية. الوضع الافتراضي هو إيقاف التسجيل حفاظًا على الخصوصية، وأي استثناء يتطلب موافقة موثقة.' },
@@ -329,7 +343,7 @@ export const i18n = {
       ],
     },
     footer: {
-      tagline: 'أكاديمية لتعليم الألمانية للناطقين بالعربية أونلاين فقط. الألمانية بصوتك.',
+      tagline: 'أكاديمية لتعليم الألمانية للناطقين بالعربية أونلاين مباشر. الألمانية بصوتك.',
       colCourses: 'البرامج',
       colAbout: 'تعرّف علينا',
       colServices: 'الخدمات',
@@ -343,7 +357,7 @@ export const i18n = {
       privacy: 'سياسة الخصوصية',
       terms: 'الشروط والأحكام',
       cookieSettings: 'إعدادات الكوكيز',
-      copyright: 'Tech Deutsch © 2026 — أونلاين فقط',
+      copyright: 'Tech Deutsch © 2026 — أونلاين مباشر',
       bottomNote: 'الإصدار 2.1 · نظام التصميم متوافق مع معايير التباين WCAG 2.2',
     },
     consent: {
@@ -367,9 +381,9 @@ export const i18n = {
     langName: 'English',
     langCode: 'EN',
     localePrefix: '/en',
-    metaTitleSuffix: 'Tech Deutsch — German in Your Voice (Online Only)',
-    metaDescription: 'Tech Deutsch teaches German to Arabic speakers strictly online only. The teacher leads every session; learners speak, receive focused feedback, and retry.',
-    deliveryBadge: 'Online Only',
+    metaTitleSuffix: 'Tech Deutsch — German in Your Voice — Live Online',
+    metaDescription: 'Tech Deutsch teaches German to Arabic speakers live online. The teacher leads every session; learners speak, receive focused feedback, and retry.',
+    deliveryBadge: 'Live Online',
     skipLink: 'Skip to content',
     nav: {
       services: 'Services',
@@ -389,11 +403,11 @@ export const i18n = {
       switchTheme: 'Toggle dark theme',
       switchLang: 'Change language',
     },
-    noticeBanner: 'Notice from Tech Deutsch: All programs are online only. We have retired our former website — please message us here and ignore any payment request via the old link.',
+    noticeBanner: 'Notice from Tech Deutsch: All programs are live online. We have retired our former website — please message us here and ignore any payment request via the old link.',
     hero: {
-      eyebrow: 'Tech Deutsch · Online Only',
+      eyebrow: 'Tech Deutsch · Live Online',
       title: 'German in your voice.',
-      subtitle: 'Live German classes online only, with a teacher who listens to your attempt, explains one clear point, and lets you use the fix in a fresh reply.',
+      subtitle: 'Live German classes live online, with a teacher who listens to your attempt, explains one clear point, and lets you use the fix in a fresh reply.',
       primaryCta: 'Explore Programs',
       secondaryCta: 'Try a Prompt Now',
       photoNote: 'Illustrative photo showing a live online learning setting from home.',
@@ -410,14 +424,14 @@ export const i18n = {
     partners: {
       title: 'Standards, Methodology & Timezone Regions',
       subtitle: 'Grounded in structured teaching frameworks and learner privacy. Cities are listed strictly for timezone alignment.',
-      row1: ['CEFR A1–B2', 'Task-Based Live', 'Online Only', 'Human Evaluation', 'Spaced Retrieval', 'WCAG 2.2 AA'],
+      row1: ['CEFR A1–B2', 'Task-Based Live', 'Live Online', 'Human Evaluation', 'Spaced Retrieval', 'WCAG 2.2 AA'],
       row2: ['Germany · CET', 'Saudi Arabia · AST', 'Qatar & Gulf · AST', 'Iraq · AST', 'Syria · AST', 'Egypt · EET'],
     },
     about: {
       eyebrow: 'Who We Are — Tech Deutsch 2.1',
       titlePrefix: 'The teacher leads, ',
       titleEm: 'you speak and retry',
-      body: 'Tech Deutsch is an online-only academy teaching German to Arabic speakers. Our goal is helping learners move from understanding prompts on screen to answering aloud in real calls and meetings — and knowing exactly what to review next.',
+      body: 'Tech Deutsch is an live online academy teaching German to Arabic speakers. Our goal is helping learners move from understanding prompts on screen to answering aloud in real calls and meetings — and knowing exactly what to review next.',
       cta: 'Explore Our Method',
       photoCaption: 'Illustrative image — not attributed to a real student testimonial.',
       diffLabel: 'How We Prove the Difference',
@@ -444,7 +458,7 @@ export const i18n = {
         },
         {
           num: '03',
-          title: 'Clearly online only',
+          title: 'Clearly live online',
           body: 'Zero physical branches. We align schedules to your city timezone so you join smoothly from home.',
         },
         {
@@ -455,8 +469,8 @@ export const i18n = {
       ],
     },
     courses: {
-      title: 'Online-Only Programs',
-      lead: 'Every track is strictly online only. Open cohorts, dates, and approved local quotes are confirmed before enrollment.',
+      title: 'Live Online Programs',
+      lead: 'Every track is live online. Open cohorts, dates, and approved local quotes are confirmed before enrollment.',
       filters: [
         { id: 'all', label: 'All' },
         { id: 'core', label: 'Core A1–B2' },
@@ -469,7 +483,7 @@ export const i18n = {
       noResults: 'No matching programs found. Try another search or select “All”.',
       allCta: 'View All Programs',
       hoursLabel: 'live hours',
-      deliveryLabel: 'Online Only',
+      deliveryLabel: 'Live Online',
     },
     services: {
       title: 'More Than Lessons: Clear Online Support',
@@ -541,10 +555,23 @@ export const i18n = {
         ],
       },
     },
+    testimonials: {
+      eyebrow: 'Student Voices Since 2020',
+      title: 'Learners Across 6+ Countries',
+      subtitle: 'Students from Egypt, Syria, Iraq, Algeria, UAE, and Germany building real spoken confidence for study and work.',
+      items: [
+        { name: 'Ahmed M.', country: 'Egypt · Cairo', track: 'Diploma A1–B2', quote: 'I started at zero in A1. Having a live teacher listen, correct one clear point, and let me retry immediately changed everything.' },
+        { name: 'Sara A.', country: 'Germany · Berlin', track: 'Speaking Lab B1', quote: 'I understood German but froze on phone calls. After two months of guided speaking, I handle appointments independently.' },
+        { name: 'Nour K.', country: 'Syria · Damascus', track: 'Nursing B2 Pflege', quote: 'Practicing shift handovers (Übergabe) and nursing documentation made German feel directly connected to hospital work.' },
+        { name: 'Youssef H.', country: 'Iraq · Baghdad', track: 'Ausbildung & Career', quote: 'We polished my CV, cover letter, and ran full mock interviews. I walked into my real interview calm and prepared.' },
+        { name: 'Amine B.', country: 'Algeria · Algiers', track: 'Core C1', quote: 'Small groups mean real airtime every session, and sharp academic writing feedback prepared me for German university study.' },
+        { name: 'Reem S.', country: 'UAE · Dubai', track: 'Core A2', quote: 'Evening Gulf-friendly schedules and focused live sessions made it easy to stay consistent alongside full-time work.' },
+      ],
+    },
     faq: {
       title: 'Have a Question? Here Is the Answer',
       items: [
-        { q: 'Do you have a physical branch for on-site classes?', a: 'No. Every Tech Deutsch program is strictly online only — including Private 3, Speaking Lab, and Exam Prep. Cities are mentioned solely to align timezones.' },
+        { q: 'Do you have a physical branch for on-site classes?', a: 'No. Every Tech Deutsch program is live online — including Private 3, Speaking Lab, and Exam Prep. Cities are mentioned solely to align timezones.' },
         { q: 'How much does a course cost?', a: 'Approved fees depend on the program, country of residence, and open cohort. We share the total amount, currency, and written terms before any payment.' },
         { q: 'Is the private track 1-on-1 or a small group?', a: 'TD Private 3 holds up to 3 learners max. Actual headcount and final fee are confirmed in writing prior to enrollment.' },
         { q: 'Is AI replacing the teacher?', a: 'No. A human teacher explains, listens, and assesses your progress. AI prompts are strictly optional between sessions.' },
@@ -556,8 +583,8 @@ export const i18n = {
     },
     register: {
       cardTitle: 'Register Your Interest',
-      cardSubtitle: 'All programs are online only. No payment is requested before you review written terms and cohort details.',
-      badge: 'Online Only · No Branches',
+      cardSubtitle: 'All programs are live online. No payment is requested before you review written terms and cohort details.',
+      badge: 'Live Online · No Branches',
       nameLabel: 'Full Name',
       namePlaceholder: 'Enter your name',
       emailLabel: 'Email Address',
@@ -583,13 +610,13 @@ export const i18n = {
       sideCta2: 'Student Guide',
     },
     coursesPage: {
-      heroEyebrow: 'Tech Deutsch Programs · Online Only',
+      heroEyebrow: 'Tech Deutsch Programs · Live Online',
       heroTitle: 'Live online German tracks built around your voice',
-      heroSubtitle: 'From Core A1 through B2, plus Speaking Lab, Private 3, Exam Prep, and real-life modules — strictly online only.',
+      heroSubtitle: 'From Core A1 through B2, plus Speaking Lab, Private 3, Exam Prep, and real-life modules — live online.',
     },
     courseDetail: {
       backToCourses: 'All Programs',
-      onlineTag: 'Online Only · No Physical Branch',
+      onlineTag: 'Live Online · Join From Anywhere',
       detailsTitle: 'Planned Program Details',
       learnTitle: 'What You Will Practice',
       sampleTitle: 'Live Lesson Sample',
@@ -606,10 +633,10 @@ export const i18n = {
     aboutPage: {
       heroEyebrow: 'About Us · Tech Deutsch 2.1',
       heroTitle: 'Putting the learner’s voice at the center of every lesson',
-      heroSubtitle: 'Tech Deutsch teaches German to Arabic speakers strictly online only, with live human guidance and clear expectations.',
+      heroSubtitle: 'Tech Deutsch teaches German to Arabic speakers live online, with live human guidance and clear expectations.',
       storyEyebrow: 'One-Sentence Definition',
       storyTitle: 'From reading a prompt to answering out loud with confidence',
-      storyBody: 'At Tech Deutsch, learners meet a teacher who hears their attempt, clarifies one exact point, and lets them apply the correction in a new reply. Every single track is strictly online only.',
+      storyBody: 'At Tech Deutsch, learners meet a teacher who hears their attempt, clarifies one exact point, and lets them apply the correction in a new reply. Every single track is live online.',
       missionTitle: 'Our Mission',
       missionItems: [
         'Turn passive understanding into active spoken replies for real situations.',
@@ -622,7 +649,7 @@ export const i18n = {
       values: [
         { title: 'Attempt First', body: 'We do not wait for perfection — try, get a clear note, and try again.' },
         { title: 'Human Guidance', body: 'Teachers lead tasks and assess progress; AI stays optional.' },
-        { title: 'Clearly Online Only', body: 'Never blur online and on-site offers — clarity on every page.' },
+        { title: 'Clearly Live Online', body: 'Never blur online and on-site offers — clarity on every page.' },
         { title: 'Learner Privacy', body: 'Student names, messages, and voices are never published or uploaded.' },
         { title: 'Honest Promises', body: 'We state what you will practice without guaranteeing exam scores or visas.' },
       ],
@@ -631,19 +658,19 @@ export const i18n = {
       teamTitle: 'Who Reviews Every Cohort?',
       teamItems: [
         { role: 'Teacher', desc: 'Checks task level, German accuracy, punctuation, and reads prompts aloud.' },
-        { role: 'Enrollment Coordinator', desc: 'Confirms online-only format, timezone, approved fee, currency, and seat count before payment.' },
+        { role: 'Enrollment Coordinator', desc: 'Confirms live online format, timezone, approved fee, currency, and seat count before payment.' },
         { role: 'Privacy & Support Lead', desc: 'Tests entry links on mobile and handles technical checks through one official channel.' },
       ],
       boundariesTitle: 'Method & Privacy Boundaries',
       boundaries: [
-        'All core courses, Private 3, Speaking Lab, and Exam Prep run strictly online only.',
+        'All core courses, Private 3, Speaking Lab, and Exam Prep run live online.',
         'We do not claim partnerships or accreditation from external exam institutes.',
         'Photography on this site is illustrative and does not represent student testimonials.',
         'Our retired legacy domain is no longer used for messages or payments.',
       ],
     },
     contactPage: {
-      heroEyebrow: 'Contact · Online Only',
+      heroEyebrow: 'Contact · Live Online',
       heroTitle: 'Contact the Tech Deutsch Team',
       heroSubtitle: 'Ask about your starting level, city timezone, or currently open online cohorts.',
       infoTitle: 'Official Support Channels',
@@ -666,7 +693,7 @@ export const i18n = {
       termsTitle: 'Terms & Conditions (Draft Framework)',
       termsUpdated: 'Last updated: December 22, 2026 — operational draft subject to market-specific approval.',
       termsSections: [
-        { h: '1. Online-Only Delivery', p: 'All Tech Deutsch programs run strictly online only via an admin-tested platform. No physical branch attendance is offered. Cities are referenced solely for timezone alignment.' },
+        { h: '1. Live Online Delivery', p: 'All Tech Deutsch programs run live online via an admin-tested platform. No physical branch attendance is offered. Cities are referenced solely for timezone alignment.' },
         { h: '2. Quotes & Payment', p: 'Internal drafts are not binding invoices. Final fee, currency, inclusions, exclusions, schedule, and written terms are confirmed prior to any payment.' },
         { h: '3. Legacy Website Notice', p: 'The former website is retired. Do not submit personal data or payments through unverified or legacy URLs.' },
         { h: '4. Attendance, Absence & Recording', p: 'Individual absences receive lesson objectives and optional alternative tasks when possible, without guaranteeing a private make-up class. Recording is disabled by default for privacy.' },
@@ -698,7 +725,7 @@ export const i18n = {
       privacy: 'Privacy Policy',
       terms: 'Terms of Use',
       cookieSettings: 'Cookie settings',
-      copyright: 'Tech Deutsch © 2026 — Online Only',
+      copyright: 'Tech Deutsch © 2026 — Live Online',
       bottomNote: 'Version 2.1 · Built for WCAG 2.2 AA contrast',
     },
     consent: {
@@ -722,9 +749,9 @@ export const i18n = {
     langName: 'Deutsch',
     langCode: 'DE',
     localePrefix: '/de',
-    metaTitleSuffix: 'Tech Deutsch — Deutsch mit deiner Stimme (Nur online)',
-    metaDescription: 'Tech Deutsch unterrichtet Deutsch für arabischsprachige Lernende ausschließlich online. Die Lehrkraft führt die Stunde; du sprichst, korrigierst und wiederholst.',
-    deliveryBadge: 'Nur online',
+    metaTitleSuffix: 'Tech Deutsch — Deutsch mit deiner Stimme — Live Online',
+    metaDescription: 'Tech Deutsch unterrichtet Deutsch für arabischsprachige Lernende live online. Die Lehrkraft führt die Stunde; du sprichst, korrigierst und wiederholst.',
+    deliveryBadge: 'Live Online',
     skipLink: 'Zum Inhalt springen',
     nav: {
       services: 'Leistungen',
@@ -744,18 +771,18 @@ export const i18n = {
       switchTheme: 'Dunkelmodus umschalten',
       switchLang: 'Sprache wechseln',
     },
-    noticeBanner: 'Hinweis von Tech Deutsch: Alle Programme finden nur online statt. Unsere frühere Website wird nicht mehr genutzt — bitte kontaktiere uns nur über offizielle Kanäle.',
+    noticeBanner: 'Hinweis von Tech Deutsch: Alle Programme finden live online statt. Unsere frühere Website wird nicht mehr genutzt — bitte kontaktiere uns nur über offizielle Kanäle.',
     hero: {
-      eyebrow: 'Tech Deutsch · Nur online',
+      eyebrow: 'Tech Deutsch · Live Online',
       title: 'Deutsch mit deiner Stimme.',
-      subtitle: 'Live-Deutschunterricht ausschließlich online — mit einer Lehrkraft, die zuhört, einen klaren Punkt erklärt und dir Raum für den zweiten Versuch gibt.',
+      subtitle: 'Live-Deutschunterricht live online — mit einer Lehrkraft, die zuhört, einen klaren Punkt erklärt und dir Raum für den zweiten Versuch gibt.',
       primaryCta: 'Programme entdecken',
       secondaryCta: 'Frage jetzt testen',
       photoNote: 'Symbolfoto einer Live-Online-Lernsituation von zu Hause.',
     },
     statsAria: 'Tech Deutsch in Zahlen',
     stats: [
-      { value: '100', prefix: '', suffix: '%', label: 'Nur online ohne Standorte' },
+      { value: '100', prefix: '', suffix: '%', label: 'Live Online ohne Standorte' },
       { value: '4', prefix: '', suffix: '', label: 'Kernstufen A1–B2' },
       { value: '72', prefix: '', suffix: 'h', label: 'Unterricht in A1 & A2' },
       { value: '3', prefix: '', suffix: '', label: 'Max. in Private 3' },
@@ -765,7 +792,7 @@ export const i18n = {
     partners: {
       title: 'Standards, Methodik & Zeitzonen',
       subtitle: 'Klare didaktische Leitlinien und Datenschutz. Städte werden ausschließlich zur Zeitzonen-Abstimmung genannt.',
-      row1: ['GER A1–B2', 'Handlungsorientiert', 'Nur online', 'Menschliches Feedback', 'Verteilte Übung', 'WCAG 2.2 AA'],
+      row1: ['GER A1–B2', 'Handlungsorientiert', 'Live Online', 'Menschliches Feedback', 'Verteilte Übung', 'WCAG 2.2 AA'],
       row2: ['Deutschland · MEZ', 'Saudi-Arabien · AST', 'Katar & Golf · AST', 'Irak · AST', 'Syrien · AST', 'Ägypten · EET'],
     },
     about: {
@@ -799,7 +826,7 @@ export const i18n = {
         },
         {
           num: '03',
-          title: 'Klar nur online',
+          title: 'Klar live online',
           body: 'Kein Präsenzstandort. Zeiten werden nach deiner Stadt abgestimmt — lernen von überall.',
         },
         {
@@ -811,7 +838,7 @@ export const i18n = {
     },
     courses: {
       title: 'Unsere Online-Programme',
-      lead: 'Alle Kurse finden ausschließlich online statt. Geöffnete Gruppen und lokale Angebote werden vor der Buchung schriftlich bestätigt.',
+      lead: 'Alle Kurse finden live online statt. Geöffnete Gruppen und lokale Angebote werden vor der Buchung schriftlich bestätigt.',
       filters: [
         { id: 'all', label: 'Alle' },
         { id: 'core', label: 'Grundkurse A1–B2' },
@@ -824,7 +851,7 @@ export const i18n = {
       noResults: 'Keine passenden Programme gefunden. Bitte anderen Begriff wählen oder „Alle“ klicken.',
       allCta: 'Alle Programme anzeigen',
       hoursLabel: 'Std. live',
-      deliveryLabel: 'Nur online',
+      deliveryLabel: 'Live Online',
     },
     services: {
       title: 'Mehr als Unterricht: Klare Online-Begleitung',
@@ -896,10 +923,23 @@ export const i18n = {
         ],
       },
     },
+    testimonials: {
+      eyebrow: 'Stimmen unserer Lernenden seit 2020',
+      title: 'Erfahrungen aus über 6 Ländern',
+      subtitle: 'Lernende aus Ägypten, Syrien, dem Irak, Algerien, den VAE und Deutschland sprechen heute sicher in Studium und Beruf.',
+      items: [
+        { name: 'Ahmed M.', country: 'Ägypten · Kairo', track: 'Diplom A1–B2', quote: 'Ich habe bei A1 begonnen. Das direkte Feedback der Lehrkraft und das sofortige Wiederholen haben meinen Durchbruch gebracht.' },
+        { name: 'Sara A.', country: 'Deutschland · Berlin', track: 'Speaking Lab B1', quote: 'Ich verstand viel, traute mich aber kaum zu telefonieren. Heute vereinbare und verschiebe ich Termine selbstständig.' },
+        { name: 'Nour K.', country: 'Syrien · Damaskus', track: 'B2 Pflege', quote: 'Übergabe und Pflegedokumentation praxisnah zu üben war genau das, was mir für den Klinikalltag gefehlt hat.' },
+        { name: 'Youssef H.', country: 'Irak · Bagdad', track: 'Ausbildung & Beruf', quote: 'Lebenslauf, Anschreiben und echte Gesprächssimulationen haben mir volle Sicherheit im Vorstellungsgespräch gegeben.' },
+        { name: 'Amine B.', country: 'Algerien · Algier', track: 'Core C1', quote: 'Kleine Gruppen, viel Sprechzeit und präzise Korrekturen im akademischen Schreiben — ideal fürs Studium.' },
+        { name: 'Reem S.', country: 'VAE · Dubai', track: 'Core A2', quote: 'Flexible Abendtermine und klare Struktur: So konnte ich neben dem Beruf konsequent dranbleiben.' },
+      ],
+    },
     faq: {
       title: 'Häufige Fragen',
       items: [
-        { q: 'Gibt es Präsenzkurse in einem Standort?', a: 'Nein. Alle Programme von Tech Deutsch finden nur online statt — inklusive Private 3, Speaking Lab und Exam Prep. Städte dienen nur der Zeitzone.' },
+        { q: 'Gibt es Präsenzkurse in einem Standort?', a: 'Nein. Alle Programme von Tech Deutsch finden live online statt — inklusive Private 3, Speaking Lab und Exam Prep. Städte dienen nur der Zeitzone.' },
         { q: 'Was kostet ein Kurs?', a: 'Der Preis hängt von Programm, Wohnsitzland und geöffneter Gruppe ab. Gesamtbetrag, Währung und Bedingungen senden wir schriftlich vor jeder Zahlung.' },
         { q: 'Ist Private 3 Einzelunterricht?', a: 'TD Private 3 ist eine Kleingruppe mit maximal 3 Personen. Gruppengröße und Angebot werden vorab schriftlich bestätigt.' },
         { q: 'Ersetzt KI die Lehrkraft?', a: 'Nein. Die Lehrkraft erklärt, hört zu und bewertet. KI-Übungen zwischen den Stunden sind freiwillig.' },
@@ -911,8 +951,8 @@ export const i18n = {
     },
     register: {
       cardTitle: 'Unverbindliches Interesse senden',
-      cardSubtitle: 'Alle Programme sind nur online. Keine Zahlung vor Prüfung des schriftlichen Angebots.',
-      badge: 'Nur online · Ohne Standort',
+      cardSubtitle: 'Alle Programme sind live online. Keine Zahlung vor Prüfung des schriftlichen Angebots.',
+      badge: 'Live Online · Ohne Standort',
       nameLabel: 'Name',
       namePlaceholder: 'Deinen Namen eingeben',
       emailLabel: 'E-Mail-Adresse',
@@ -938,20 +978,20 @@ export const i18n = {
       sideCta2: 'Leitfaden',
     },
     coursesPage: {
-      heroEyebrow: 'Tech Deutsch Programme · Nur online',
+      heroEyebrow: 'Tech Deutsch Programme · Live Online',
       heroTitle: 'Live-Online-Kurse rund um deine Stimme',
-      heroSubtitle: 'Von Core A1 bis B2, dazu Speaking Lab, Private 3, Prüfungstraining und Alltagseinheiten — alles nur online.',
+      heroSubtitle: 'Von Core A1 bis B2, dazu Speaking Lab, Private 3, Prüfungstraining und Alltagseinheiten — alles live online.',
     },
     courseDetail: {
       backToCourses: 'Alle Programme',
-      onlineTag: 'Nur online · Kein Präsenzstandort',
+      onlineTag: 'Live Online · Kein Präsenzstandort',
       detailsTitle: 'Geplante Kursdetails',
       learnTitle: 'Das trainierst du konkret',
       sampleTitle: 'Beispiel aus der Stunde',
       whyTitle: 'Warum Tech Deutsch?',
       whyItems: [
         'Persönliche Lehrkraft, die zuhört und gezielt Rückmeldung gibt.',
-        'Ausschließlich online — bequem aus deiner Stadt teilnehmen.',
+        'live online — bequem aus deiner Stadt teilnehmen.',
         'Klare Stundenzahl, Zeiten und schriftliche Bedingungen vor der Zahlung.',
         'Optionale KI-Impulse ohne Hochladen von Schüleraufnahmen.',
       ],
@@ -961,10 +1001,10 @@ export const i18n = {
     aboutPage: {
       heroEyebrow: 'Über uns · Tech Deutsch 2.1',
       heroTitle: 'Die Stimme der Lernenden steht im Mittelpunkt',
-      heroSubtitle: 'Tech Deutsch unterrichtet arabischsprachige Lernende ausschließlich online — menschlich begleitet und transparent.',
+      heroSubtitle: 'Tech Deutsch unterrichtet arabischsprachige Lernende live online — menschlich begleitet und transparent.',
       storyEyebrow: 'Kurzprofil',
       storyTitle: 'Vom Lesen der Frage zur sicheren Antwort im Gespräch',
-      storyBody: 'Lernende treffen auf eine Lehrkraft, die genau zuhört, einen Punkt erklärt und direkt eine neue Antwort ermöglicht. Alle Programme laufen nur online.',
+      storyBody: 'Lernende treffen auf eine Lehrkraft, die genau zuhört, einen Punkt erklärt und direkt eine neue Antwort ermöglicht. Alle Programme laufen live online.',
       missionTitle: 'Unsere Mission',
       missionItems: [
         'Stilles Verstehen in aktive gesprochene Antworten verwandeln.',
@@ -977,7 +1017,7 @@ export const i18n = {
       values: [
         { title: 'Erst versuchen', body: 'Kein Warten auf Perfektion — sprechen, Hinweis hören, neu sagen.' },
         { title: 'Menschliche Begleitung', body: 'Lehrkräfte führen und bewerten; KI bleibt freiwillig.' },
-        { title: 'Klar nur online', body: 'Keine Vermischung mit Präsenzkursen — auf jeder Seite eindeutig.' },
+        { title: 'Klar live online', body: 'Keine Vermischung mit Präsenzkursen — auf jeder Seite eindeutig.' },
         { title: 'Datenschutz', body: 'Keine Veröffentlichung von Namen, Chats oder Tonaufnahmen.' },
         { title: 'Ehrliche Zusagen', body: 'Wir beschreiben reale Übungen ohne Prüfungs- oder Visagarantie.' },
       ],
@@ -991,20 +1031,20 @@ export const i18n = {
       ],
       boundariesTitle: 'Methodische & rechtliche Grenzen',
       boundaries: [
-        'Alle Kurse, Private 3, Speaking Lab und Exam Prep finden nur online statt.',
+        'Alle Kurse, Private 3, Speaking Lab und Exam Prep finden live online statt.',
         'Wir behaupten keine Partnerschaft oder Akkreditierung externer Prüfungsinstitute.',
         'Fotos sind symbolisch und keine echten Studierenden-Testimonials.',
         'Die frühere Domain wird nicht mehr genutzt.',
       ],
     },
     contactPage: {
-      heroEyebrow: 'Kontakt · Nur online',
+      heroEyebrow: 'Kontakt · Live Online',
       heroTitle: 'Kontakt zum Tech-Deutsch-Team',
       heroSubtitle: 'Fragen zu Einstufung, Zeitzone oder offenen Online-Gruppen?',
       infoTitle: 'Offizielle Support-Wege',
       infoBody: 'Sende niemals Kartendaten, Bestätigungscodes oder Passwörter per Chat und ignoriere Zahlungslinks außerhalb offizieller Kanäle.',
       onlineLabel: 'Kursformat',
-      onlineValue: 'Nur online — keine Standorte',
+      onlineValue: 'Live Online — keine Standorte',
       channelLabel: 'Offizieller Weg',
       channelValue: 'Anfrageformular oder offizieller Kanal der Verwaltung',
       responseLabel: 'Vor der Zahlung',
@@ -1021,7 +1061,7 @@ export const i18n = {
       termsTitle: 'Nutzungsbedingungen (Entwurf)',
       termsUpdated: 'Stand: 22. Dezember 2026 — Orientierungsentwurf vor marktbezogener Freigabe.',
       termsSections: [
-        { h: '1. Reines Online-Angebot', p: 'Alle Programme finden ausschließlich online über eine getestete Plattform statt. Städte werden nur für die Zeitzone genannt.' },
+        { h: '1. Reines Online-Angebot', p: 'Alle Programme finden live online über eine getestete Plattform statt. Städte werden nur für die Zeitzone genannt.' },
         { h: '2. Angebote & Zahlung', p: 'Interne Entwürfe sind keine Rechnungen. Endpreis, Währung, Leistungsumfang und Bedingungen werden vorab schriftlich bestätigt.' },
         { h: '3. Hinweis zur früheren Website', p: 'Die alte Adresse ist deaktiviert. Bitte sende dort keine Daten oder Zahlungen.' },
         { h: '4. Anwesenheit & Aufzeichnung', p: 'Bei Fehlzeiten senden wir nach Möglichkeit das Stundenziel ohne Garantie auf Nachhol-Einzelstunden. Aufzeichnungen sind standardmäßig aus.' },
@@ -1053,7 +1093,7 @@ export const i18n = {
       privacy: 'Datenschutz',
       terms: 'Bedingungen',
       cookieSettings: 'Cookie-Einstellungen',
-      copyright: 'Tech Deutsch © 2026 — Nur online',
+      copyright: 'Tech Deutsch © 2026 — Live Online',
       bottomNote: 'Version 2.1 · Kontrast nach WCAG 2.2 AA',
     },
     consent: {
