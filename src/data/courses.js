@@ -545,7 +545,7 @@ export const courses = [
       shortTitle: 'Exam Prep',
       categoryLabel: 'Specialized',
       summary: 'We confirm exam name, level, and target skill, then practice task format and review your attempts. Official exams are outside the program.',
-      intro: 'An live online skill module scheduled after placement review (12-hour reference module; 16 hours quoted separately). We train task structure and independent answers — without claiming accreditation or guaranteeing exam scores.',
+      intro: 'A live online skill module scheduled after placement review (12-hour reference module; 16 hours quoted separately). We train task structure and independent answers — without claiming accreditation or guaranteeing exam scores.',
       details: [
         { label: 'Delivery', value: 'Live online (after placement check)' },
         { label: 'Reference unit', value: '12 hours (16h quoted separately)' },

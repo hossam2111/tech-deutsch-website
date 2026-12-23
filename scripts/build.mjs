@@ -124,10 +124,9 @@ ${sitemapEntries}
 `;
 fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
 
-const robotsTxt = `User-agent: *
-Allow: /
-# Update Sitemap URL once a verified domain is owned in src/data/site-config.js
-`;
+const robotsTxt = siteConfig.brand.siteUrl
+  ? `User-agent: *\nAllow: /\nSitemap: ${baseUrl}/sitemap.xml\n`
+  : `User-agent: *\nAllow: /\n# Update Sitemap URL once a verified domain is owned in src/data/site-config.js\n`;
 fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
 fs.writeFileSync(path.join(distDir, '.nojekyll'), '', 'utf8');
 

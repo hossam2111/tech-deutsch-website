@@ -11,16 +11,18 @@ export function renderContactPage(t) {
   const tgHref = configuredUrl(siteConfig.links.telegramChannel);
   const activeSocials = (siteConfig.links.socials || []).filter((s) => Boolean(configuredUrl(s.href)));
 
+  const waLabelPrefix = lang === 'ar' ? 'واتساب:' : 'WhatsApp:';
+  const tgLabelPrefix = lang === 'ar' ? 'تيليجرام:' : 'Telegram:';
   const channelParts = [];
   if (waHref) {
     channelParts.push(
-      `<a href="${esc(waHref)}" target="_blank" rel="noopener noreferrer">WhatsApp: <span dir="ltr">${esc(phoneDisplay)}</span></a>`
+      `<a href="${esc(waHref)}" target="_blank" rel="noopener noreferrer">${esc(waLabelPrefix)} <bdi dir="ltr">${esc(phoneDisplay)}</bdi></a>`
     );
   }
   if (tgHref) {
     const tgLabel = tgHref.replace(/^https?:\/\/t\.me\//i, '@');
     channelParts.push(
-      `<a href="${esc(tgHref)}" target="_blank" rel="noopener noreferrer">Telegram: <span dir="ltr">${esc(tgLabel)}</span></a>`
+      `<a href="${esc(tgHref)}" target="_blank" rel="noopener noreferrer">${esc(tgLabelPrefix)} <bdi dir="ltr">${esc(tgLabel)}</bdi></a>`
     );
   }
   const channelDdHtml = channelParts.length

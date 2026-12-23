@@ -123,7 +123,8 @@ export function renderMiniPromptWidget(t) {
 export function renderRegisterFormCard(t, { selectedSlug = '', solo = false } = {}) {
   const lang = t.lang;
   const r = t.register;
-  const countryOpts = siteConfig.regions
+  const countryList = siteConfig.formCountries || siteConfig.regions;
+  const countryOpts = countryList
     .map((reg) => `<option value="${esc(reg[lang].name)} (${esc(reg.tz)})">${esc(reg[lang].name)} — ${esc(reg.tz)}</option>`)
     .join('');
 

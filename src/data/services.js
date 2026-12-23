@@ -98,7 +98,7 @@ export const services = [
     en: {
       title: 'Weekly Speaking Lab',
       shortTitle: 'Speaking Lab',
-      lead: 'Live live online sessions focused on speaking first, hearing one clear fix, and trying the sentence again.',
+      lead: 'Live online sessions focused on speaking first, hearing one clear fix, and trying the sentence again.',
       intro: 'Instead of passive listening, we start from a real scenario like rescheduling an appointment. You reply, get targeted teacher feedback, and retry immediately.',
       whatTitle: 'Inside 20 minutes of a live session',
       whatItems: [

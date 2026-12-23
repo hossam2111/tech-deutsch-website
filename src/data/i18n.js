@@ -267,7 +267,7 @@ export const i18n = {
     },
     aboutPage: {
       heroEyebrow: 'من نحن · Tech Deutsch 2.1',
-      heroTitle: 'نضع صوت الطالب في قلب الدرس والإعلان',
+      heroTitle: 'نضع صوت الطالب في قلب الدرس',
       heroSubtitle: 'تيك دويتش أكاديمية متخصصة في تعليم الألمانية للناطقين بالعربية أونلاين مباشر، بإشراف بشري مباشر ووضوح كامل.',
       storyEyebrow: 'تعريف من جملة واحدة',
       storyTitle: 'من فهم السؤال على الشاشة إلى الردّ بثقة بصوتك',
@@ -434,7 +434,7 @@ export const i18n = {
       eyebrow: 'Who We Are — Tech Deutsch 2.1',
       titlePrefix: 'The teacher leads, ',
       titleEm: 'you speak and retry',
-      body: 'Tech Deutsch is an live online academy teaching German to Arabic speakers. Our goal is helping learners move from understanding prompts on screen to answering aloud in real calls and meetings — and knowing exactly what to review next.',
+      body: 'Tech Deutsch is a live online academy teaching German to Arabic speakers. Our goal is helping learners move from understanding prompts on screen to answering aloud in real calls and meetings — and knowing exactly what to review next.',
       cta: 'Explore Our Method',
       photoCaption: 'Illustrative image — not attributed to a real student testimonial.',
       diffLabel: 'How We Prove the Difference',
@@ -756,7 +756,7 @@ export const i18n = {
     langCode: 'DE',
     localePrefix: '/de',
     metaTitleSuffix: 'Tech Deutsch — Deutsch mit deiner Stimme — Live Online',
-    metaDescription: 'Tech Deutsch unterrichtet Deutsch für arabischsprachige Lernende live online. Die Lehrkraft führt die Stunde; du sprichst, korrigierst und wiederholst.',
+    metaDescription: 'Tech Deutsch unterrichtet Deutsch für arabischsprachige Lernende live online. Die Lehrkraft führt die Stunde; du sprichst, hörst die Korrektur und wiederholst.',
     deliveryBadge: 'Live Online',
     skipLink: 'Zum Inhalt springen',
     nav: {
@@ -781,7 +781,7 @@ export const i18n = {
     hero: {
       eyebrow: 'Tech Deutsch · Live Online',
       title: 'Deutsch mit deiner Stimme.',
-      subtitle: 'Live-Deutschunterricht live online — mit einer Lehrkraft, die zuhört, einen klaren Punkt erklärt und dir Raum für den zweiten Versuch gibt.',
+      subtitle: 'Live-Deutschunterricht online — mit einer Lehrkraft, die zuhört, einen klaren Punkt erklärt und dir Raum für den zweiten Versuch gibt.',
       primaryCta: 'Programme entdecken',
       secondaryCta: 'Frage jetzt testen',
       photoNote: 'Symbolfoto einer Live-Online-Lernsituation von zu Hause.',

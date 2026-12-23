@@ -15,8 +15,8 @@ export const siteConfig = {
     year: 2026,
     defaultLang: 'ar',
     languages: ['ar', 'en', 'de'],
-    // Leave siteUrl empty for relative-safe canonicals until a verified new domain is owned.
-    siteUrl: '',
+    // Update to your custom domain once owned; currently pointing to GitHub Pages.
+    siteUrl: 'https://hossam2111.github.io/tech-deutsch-website',
   },
   // Verified admin-owned official channels.
   // Empty strings and '#register' placeholders are automatically hidden by configuredUrl().
@@ -82,6 +82,17 @@ export const siteConfig = {
       en: { name: 'Germany & Europe', note: 'Schedules aligned with Central European time, focusing on calls and daily life.' },
       de: { name: 'Deutschland & Europa', note: 'Zeiten nach MEZ/MESZ mit Fokus auf Telefonate, Beruf und Alltag.' },
     },
+  ],
+  // Countries selectable in the registration form (includes Saudi Arabia & Qatar explicitly)
+  formCountries: [
+    { id: 'eg', tz: 'EET / EEST', ar: { name: 'مصر' }, en: { name: 'Egypt' }, de: { name: 'Ägypten' } },
+    { id: 'sa', tz: 'AST (UTC+3)', ar: { name: 'السعودية' }, en: { name: 'Saudi Arabia' }, de: { name: 'Saudi-Arabien' } },
+    { id: 'qa', tz: 'AST (UTC+3)', ar: { name: 'قطر' }, en: { name: 'Qatar' }, de: { name: 'Katar' } },
+    { id: 'ae', tz: 'GST (UTC+4)', ar: { name: 'الإمارات والخليج' }, en: { name: 'UAE & Gulf' }, de: { name: 'VAE & Golfregion' } },
+    { id: 'sy', tz: 'AST (UTC+3)', ar: { name: 'سوريا' }, en: { name: 'Syria' }, de: { name: 'Syrien' } },
+    { id: 'iq', tz: 'AST (UTC+3)', ar: { name: 'العراق' }, en: { name: 'Iraq' }, de: { name: 'Irak' } },
+    { id: 'dz', tz: 'CET (UTC+1)', ar: { name: 'الجزائر' }, en: { name: 'Algeria' }, de: { name: 'Algerien' } },
+    { id: 'de', tz: 'CET / CEST', ar: { name: 'ألمانيا وأوروبا' }, en: { name: 'Germany & Europe' }, de: { name: 'Deutschland & Europa' } },
   ],
 };
 

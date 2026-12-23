@@ -1361,10 +1361,18 @@ html.td-dark .td-testimonial-track {
 .td-consent {
   max-width: 760px;
   padding: 16px 22px;
+  border: 1px solid var(--td-border);
+  border-top: 4px solid var(--td-signal);
   border-radius: 14px;
   background: var(--td-surface) !important;
   backdrop-filter: none !important;
-  box-shadow: 0 14px 40px rgba(11, 27, 38, 0.22) !important;
+  box-shadow: 0 18px 44px rgba(11, 27, 38, 0.26) !important;
+}
+
+html.td-dark .td-consent {
+  background: var(--td-surface-elevated) !important;
+  border-color: var(--td-border);
+  border-top-color: var(--td-amber);
 }
 
 .td-wa-float {
