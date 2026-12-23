@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="680" viewBox="0 0 800 680" role="img">
+  <title>CEFR A1–B2</title>
+  <rect width="800" height="680" fill="#DFE7FF"/>
+  
+    <circle cx="716" cy="590" r="180" fill="#2855D9" opacity="0.09"/>
+    <g opacity="0.14"><circle cx="56" cy="56" r="4" fill="#2855D9"/><circle cx="94" cy="56" r="4" fill="#2855D9"/><circle cx="132" cy="56" r="4" fill="#2855D9"/><circle cx="170" cy="56" r="4" fill="#2855D9"/><circle cx="208" cy="56" r="4" fill="#2855D9"/><circle cx="246" cy="56" r="4" fill="#2855D9"/><circle cx="284" cy="56" r="4" fill="#2855D9"/><circle cx="322" cy="56" r="4" fill="#2855D9"/><circle cx="56" cy="94" r="4" fill="#2855D9"/><circle cx="94" cy="94" r="4" fill="#2855D9"/><circle cx="132" cy="94" r="4" fill="#2855D9"/><circle cx="170" cy="94" r="4" fill="#2855D9"/><circle cx="208" cy="94" r="4" fill="#2855D9"/><circle cx="246" cy="94" r="4" fill="#2855D9"/><circle cx="284" cy="94" r="4" fill="#2855D9"/><circle cx="322" cy="94" r="4" fill="#2855D9"/><circle cx="56" cy="132" r="4" fill="#2855D9"/><circle cx="94" cy="132" r="4" fill="#2855D9"/><circle cx="132" cy="132" r="4" fill="#2855D9"/><circle cx="170" cy="132" r="4" fill="#2855D9"/><circle cx="208" cy="132" r="4" fill="#2855D9"/><circle cx="246" cy="132" r="4" fill="#2855D9"/><circle cx="284" cy="132" r="4" fill="#2855D9"/><circle cx="322" cy="132" r="4" fill="#2855D9"/></g>
+
+    <!-- Top card: CEFR progression ladder -->
+    <g transform="translate(56, 56)">
+      <rect x="8" y="10" width="688" height="248" rx="28" fill="#132C3D" opacity="0.08"/>
+      <rect width="688" height="248" rx="28" fill="#FFFFFF"/>
+      <g>
+    <rect x="32" y="26" width="178" height="38" rx="19" fill="#132C3D"/>
+    <text x="121" y="50.1" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="15" font-weight="400" letter-spacing="1.2" fill="#FFFFFF">CEFR A1–B2</text>
+  </g>
+      <g>
+    <rect x="496" y="26" width="160" height="38" rx="19" fill="#C9F1E3"/>
+    <text x="576" y="50.1" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="15" font-weight="400" letter-spacing="1" fill="#132C3D">B2.1 · B2.2</text>
+  </g>
+
+      <!-- Ascending step bars -->
+      <rect x="44" y="162" width="132" height="54" rx="14" fill="#C9F1E3"/>
+      <text x="110" y="198" text-anchor="middle" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700" fill="#132C3D">A1</text>
+
+      <rect x="200" y="138" width="132" height="78" rx="14" fill="#DFE7FF"/>
+      <text x="266" y="186" text-anchor="middle" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700" fill="#132C3D">A2</text>
+
+      <rect x="356" y="110" width="132" height="106" rx="14" fill="#2855D9"/>
+      <text x="422" y="172" text-anchor="middle" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">B1</text>
+
+      <rect x="512" y="84" width="132" height="132" rx="14" fill="#132C3D"/>
+      <text x="578" y="158" text-anchor="middle" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700" fill="#FFBF35">B2</text>
+    </g>
+
+    <!-- Middle card: CET / EET / UTC -->
+    <g transform="translate(56, 338)">
+      <rect width="688" height="178" rx="28" fill="#132C3D"/>
+      <g>
+    <circle cx="66" cy="89" r="28" fill="none" stroke="#C9F1E3" stroke-width="4"/>
+    <path d="M66 73.32V89L77.76 96.28" fill="none" stroke="#FFBF35" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+      <text x="116" y="72" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="16" letter-spacing="1.2" fill="#C9F1E3">CET · EET · UTC</text>
+      <text x="116" y="108" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">72h · 84h · 2× 48h</text>
+      <g transform="translate(432,48) scale(0.72)" opacity="1"><rect x="0" y="37.5" width="11.5" height="27" rx="5.75" fill="#FFBF35"/><rect x="24" y="31" width="11.5" height="40" rx="5.75" fill="#FFBF35"/><rect x="48" y="16" width="11.5" height="70" rx="5.75" fill="#FFBF35"/><rect x="72" y="29.5" width="11.5" height="43" rx="5.75" fill="#FFBF35"/><rect x="96" y="1" width="11.5" height="100" rx="5.75" fill="#FFBF35"/><rect x="120" y="11.5" width="11.5" height="79" rx="5.75" fill="#FFBF35"/><rect x="144" y="26" width="11.5" height="50" rx="5.75" fill="#FFBF35"/><rect x="168" y="36.5" width="11.5" height="29" rx="5.75" fill="#FFBF35"/><rect x="192" y="23.5" width="11.5" height="55" rx="5.75" fill="#FFBF35"/><rect x="216" y="8" width="11.5" height="86" rx="5.75" fill="#FFBF35"/><rect x="240" y="22" width="11.5" height="58" rx="5.75" fill="#FFBF35"/><rect x="264" y="34" width="11.5" height="34" rx="5.75" fill="#FFBF35"/><rect x="288" y="42.5" width="11.5" height="17" rx="5.75" fill="#FFBF35"/></g>
+      <text x="116" y="142" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="15" fill="#DFE7FF" opacity="0.9">1:1 · 03 MAX · Fokus</text>
+    </g>
+
+    <!-- Bottom cadence chips + bubbleMark -->
+    <g transform="translate(56, 548)">
+      <rect x="0" y="0" width="176" height="76" rx="20" fill="#FFFFFF"/>
+      <text x="26" y="31" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#2855D9">01</text>
+      <text x="26" y="59" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" fill="#132C3D">Wort</text>
+
+      <rect x="196" y="0" width="176" height="76" rx="20" fill="#C9F1E3"/>
+      <text x="222" y="31" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#132C3D">02</text>
+      <text x="222" y="59" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" fill="#132C3D">Satz</text>
+
+      <rect x="392" y="0" width="188" height="76" rx="20" fill="#FFBF35"/>
+      <text x="418" y="31" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#132C3D">03</text>
+      <text x="418" y="59" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" fill="#132C3D">Dialog</text>
+
+      <g transform="translate(604,-4) scale(0.78)">
+    <path d="M3 3H55A42 42 0 0 1 55 87H44L20 101V87H3Z M19 22H73L64 38H54V68H37V38H19Z M64 60A8 8 0 1 0 80 60A8 8 0 1 0 64 60Z" fill="#2855D9" fill-rule="evenodd"/>
+    <circle cx="72" cy="60" r="8" fill="#FFBF35"/>
+  </g>
+    </g>
+    
+</svg>

@@ -1,6 +1,23 @@
-import { siteConfig } from '../data/site-config.js';
+import { siteConfig, configuredWhatsapp, configuredChannelHref } from '../data/site-config.js';
 import { courses } from '../data/courses.js';
 import { esc, localeHref } from './layout.js';
+
+export function renderStatsSection(t) {
+  const statsHtml = t.stats
+    .map(
+      (s) => `<div class="td-stat">
+        <dt>${esc(s.label)}</dt>
+        <dd>${s.prefix ? `<b>${esc(s.prefix)}</b>` : ''}<span data-count>${esc(s.value)}</span>${
+          s.suffix ? `<small>${esc(s.suffix)}</small>` : ''
+        }</dd>
+      </div>`
+    )
+    .join('');
+
+  return `<section class="td-stats" aria-label="${esc(t.statsAria)}">
+    <dl class="td-container td-stat-grid">${statsHtml}</dl>
+  </section>`;
+}
 
 export function renderWhySection(t) {
   const cards = t.why.cards
@@ -32,6 +49,9 @@ export function renderCourseCard(course, t) {
   const c = course[lang];
   const url = localeHref(lang, `/courses/${course.slug}/`);
   const searchText = `${course.code} ${c.title} ${c.summary} ${c.categoryLabel} ${course.sampleDe}`;
+  const catBadge = c.categoryLabel
+    ? `<span class="td-course-cat">${esc(c.categoryLabel)}</span>`
+    : '';
   return `<article class="td-course-card" data-course-card data-category="${esc(course.category)}" data-search-text="${esc(searchText)}">
     <a class="td-course-image" href="${esc(url)}">
       <img src="/assets/banners/${esc(course.banner)}" alt="${esc(c.title)}" width="1200" height="675" decoding="async">
@@ -40,6 +60,7 @@ export function renderCourseCard(course, t) {
       <div class="td-course-meta">
         <span class="td-course-code">${esc(course.code)}</span>
         <span class="td-course-online">${esc(t.courses.deliveryLabel)}</span>
+        ${catBadge}
       </div>
       <h3>${esc(c.title)}</h3>
       <p>${esc(c.summary)}</p>
@@ -49,7 +70,7 @@ export function renderCourseCard(course, t) {
     </div>
     <footer class="td-course-footer">
       <a href="${esc(url)}">${esc(t.courses.learnMore)}<span class="screen-reader-text">: ${esc(c.title)}</span></a>
-      <button type="button" class="td-save-btn" data-save-course="${esc(course.slug)}" aria-label="${esc(t.courses.saveAria)}" aria-pressed="false">♡</button>
+      <button type="button" class="td-save-btn" data-save-course="${esc(course.slug)}" aria-label="${esc(t.courses.saveAria)}" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M7 3h10a1 1 0 0 1 1 1v17l-6-4.2L6 21V4a1 1 0 0 1 1-1z"/></svg></button>
     </footer>
   </article>`;
 }
@@ -99,9 +120,11 @@ export function renderRegisterFormCard(t, { selectedSlug = '', solo = false } = 
     )
     .join('');
 
-  const channelHref = siteConfig.links.whatsappNumber
-    ? `${siteConfig.links.whatsappBase}${siteConfig.links.whatsappNumber}`
-    : siteConfig.links.telegramChannel;
+  const waNum = configuredWhatsapp();
+  const channelHref = configuredChannelHref();
+  const channelLinkHtml = channelHref
+    ? `<a class="td-btn td-btn--outline-ink" href="${esc(channelHref)}" data-channel-link data-wa-number="${esc(waNum)}" target="_blank" rel="noopener noreferrer">${esc(r.channelBtn)}</a>`
+    : '';
 
   return `<div class="td-register-card${solo ? ' td-register-card--solo' : ''}">
     <span class="td-delivery-pill">${esc(r.badge)}</span>
@@ -167,7 +190,7 @@ export function renderRegisterFormCard(t, { selectedSlug = '', solo = false } = 
       <pre></pre>
       <div class="td-form-result__actions">
         <button type="button" class="td-btn td-btn--signal" data-copy-msg>${esc(r.copyBtn)}</button>
-        <a class="td-btn td-btn--outline-ink" href="${esc(channelHref)}" data-channel-link data-wa-number="${esc(siteConfig.links.whatsappNumber)}">${esc(r.channelBtn)}</a>
+        ${channelLinkHtml}
       </div>
     </div>
   </div>`;

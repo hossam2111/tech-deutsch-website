@@ -1,3 +1,4 @@
+import { configuredWhatsapp } from '../data/site-config.js';
 import { esc, localeHref, renderLayout } from './layout.js';
 import { renderRegisterFormCard } from './components.js';
 
@@ -13,69 +14,89 @@ export function renderCourseDetailPage(course, t) {
   const learnList = c.learn.map((item) => `<li>${esc(item)}</li>`).join('');
   const whyList = d.whyItems.map((item) => `<li>${esc(item)}</li>`).join('');
 
+  const waNum = configuredWhatsapp();
+  const waBtnHtml = waNum
+    ? `<a class="td-btn td-btn--amber" href="https://wa.me/${esc(waNum)}" target="_blank" rel="noopener noreferrer">${esc(lang === 'ar' ? 'واتساب' : 'WhatsApp')}</a>`
+    : '';
+
+  const logoPrimary = lang === 'ar' ? '/assets/logos/TD-ar-Primary.svg' : '/assets/logos/TD-en-Primary.svg';
+  const logoOnDark = lang === 'ar' ? '/assets/logos/TD-ar-OnDark.svg' : '/assets/logos/TD-en-OnDark.svg';
+
   const bodyHtml = `
-    <section class="td-detail-cover">
-      <div class="td-container">
-        <div class="td-detail-cover__media">
-          <img src="/assets/banners/${esc(course.banner)}" alt="${esc(c.title)}" width="1200" height="675">
-        </div>
+    <!-- Section 1: Full-bleed Cover Banner -->
+    <section class="td-detail-cover td-detail-cover--course">
+      <div class="td-detail-cover__media">
+        <img src="/assets/banners/${esc(course.banner)}" alt="${esc(c.title)}" width="1200" height="675" fetchpriority="high">
       </div>
     </section>
 
-    <div class="td-detail-title-band">
-      <div class="td-container">
-        <div class="td-detail-breadcrumb">
-          <a href="${esc(localeHref(lang, '/'))}">Tech Deutsch</a>
-          <span aria-hidden="true">/</span>
-          <a href="${esc(localeHref(lang, '/courses/'))}">${esc(d.backToCourses)}</a>
-          <span aria-hidden="true">/</span>
-          <span class="td-mono">${esc(course.code)}</span>
-        </div>
-        <h1 class="td-detail-pill-title">${esc(c.title)}</h1>
+    <!-- Section 2: Course Intro Split -->
+    <section class="td-course-intro td-container">
+      <div class="td-detail-breadcrumb">
+        <a href="${esc(localeHref(lang, '/'))}">Tech Deutsch</a>
+        <span aria-hidden="true">/</span>
+        <a href="${esc(localeHref(lang, '/courses/'))}">${esc(d.backToCourses)}</a>
+        <span aria-hidden="true">/</span>
+        <span class="td-mono">${esc(course.code)}</span>
       </div>
-    </div>
+      <h1 class="td-detail-pill-title">${esc(c.title)}</h1>
 
-    <section class="td-detail-section">
-      <div class="td-container td-detail-grid">
-        <div class="td-detail-box">
-          <span class="td-delivery-pill" style="margin-bottom:14px">${esc(d.onlineTag)}</span>
-          <p style="font-size:1.05rem;margin:0 0 22px">${esc(c.intro)}</p>
-          <div class="td-hero__cta-row" style="margin:0">
+      <div class="td-course-intro-grid">
+        <div class="td-course-intro-visual">
+          <img src="/assets/graphics/visual-course-intro.svg" alt="" aria-hidden="true" width="800" height="600" loading="lazy">
+        </div>
+        <div class="td-course-intro-copy">
+          <span class="td-delivery-pill">${esc(d.onlineTag)}</span>
+          <p>${esc(c.intro)}</p>
+          <div class="td-sample-callout">
+            <span class="td-mono">${esc(d.sampleTitle)}</span>
+            <span class="td-de-line" lang="de" dir="ltr">${esc(course.sampleDe)}</span>
+            <p>${esc(c.sampleExplain)}</p>
+          </div>
+          <div class="td-course-contact-buttons">
             <a class="td-btn td-btn--signal" href="#register">${esc(d.ctaPrimary)}</a>
+            ${waBtnHtml}
             <a class="td-btn td-btn--outline-ink" href="${esc(localeHref(lang, '/courses/'))}">${esc(d.ctaSecondary)}</a>
           </div>
         </div>
-
-        <div class="td-sample-callout">
-          <span class="td-mono" style="font-size:0.78rem;color:var(--td-signal)">${esc(d.sampleTitle)}</span>
-          <span class="td-de-line" lang="de" dir="ltr">${esc(course.sampleDe)}</span>
-          <p style="margin:0;font-size:0.94rem">${esc(c.sampleExplain)}</p>
-        </div>
       </div>
     </section>
 
-    <section class="td-detail-section td-detail-section--alt">
-      <div class="td-container td-detail-grid">
-        <div class="td-detail-box">
-          <h2>${esc(d.detailsTitle)}</h2>
-          <table class="td-spec-table"><tbody>${specRows}</tbody></table>
-        </div>
-        <div class="td-detail-box">
-          <h2>${esc(d.learnTitle)}</h2>
-          <ul class="td-detail-list">${learnList}</ul>
-        </div>
+    <!-- Section 3: Course Details Alternating Split -->
+    <section class="td-course-visual-section td-container">
+      <div class="td-course-visual-copy">
+        <h2>${esc(d.detailsTitle)}</h2>
+        <table class="td-spec-table"><tbody>${specRows}</tbody></table>
+      </div>
+      <div class="td-course-visual-media">
+        <img src="/assets/graphics/visual-course-details.svg" alt="" aria-hidden="true" width="800" height="680" loading="lazy">
       </div>
     </section>
 
-    <section class="td-detail-section">
-      <div class="td-container">
-        <div class="td-detail-box" style="max-width:860px;margin-inline:auto">
-          <h2>${esc(d.whyTitle)}</h2>
-          <ul class="td-detail-list">${whyList}</ul>
-        </div>
+    <!-- Section 4: What You Learn Reversed Split -->
+    <section class="td-course-visual-section td-course-visual-section--reverse td-container">
+      <div class="td-course-visual-media">
+        <img src="/assets/graphics/visual-course-learn.svg" alt="" aria-hidden="true" width="800" height="680" loading="lazy">
+      </div>
+      <div class="td-course-visual-copy">
+        <h2>${esc(d.learnTitle)}</h2>
+        <ul class="td-detail-list">${learnList}</ul>
       </div>
     </section>
 
+    <!-- Section 5: Why Tech Deutsch Brand Lockup -->
+    <section class="td-course-why td-container">
+      <div class="td-course-why-brand">
+        <img class="td-logo-light" src="${logoPrimary}" alt="Tech Deutsch" width="260" height="60" loading="lazy">
+        <img class="td-logo-dark" src="${logoOnDark}" alt="" aria-hidden="true" width="260" height="60" loading="lazy">
+      </div>
+      <div class="td-course-why-copy">
+        <h2>${esc(d.whyTitle)}</h2>
+        <ul class="td-detail-list">${whyList}</ul>
+      </div>
+    </section>
+
+    <!-- Section 6: Centered Registration Card -->
     <section class="td-register" id="register">
       <div class="td-container">
         ${renderRegisterFormCard(t, { selectedSlug: course.slug, solo: true })}

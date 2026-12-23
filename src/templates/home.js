@@ -2,6 +2,7 @@ import { courses } from '../data/courses.js';
 import { services } from '../data/services.js';
 import { esc, localeHref, renderLayout } from './layout.js';
 import {
+  renderStatsSection,
   renderWhySection,
   renderCourseCard,
   renderMiniPromptWidget,
@@ -26,18 +27,6 @@ const AMBER_WAVE_SVG = `<svg class="td-wave-svg" viewBox="0 0 310 102" aria-hidd
 
 export function renderHomePage(t) {
   const lang = t.lang;
-
-  // Section 2: 6-col Stats
-  const statsHtml = t.stats
-    .map(
-      (s) => `<div class="td-stat">
-        <p>${esc(s.label)}</p>
-        <strong>${s.prefix ? `<b>${esc(s.prefix)}</b>` : ''}<span data-count>${esc(s.value)}</span>${
-          s.suffix ? `<small>${esc(s.suffix)}</small>` : ''
-        }</strong>
-      </div>`
-    )
-    .join('');
 
   // Section 3: Standards & Timezone Regions (2 rows matching DKW partners)
   const row1 = t.partners.row1
@@ -124,7 +113,7 @@ export function renderHomePage(t) {
         <div class="td-hero__visual">
           <div class="td-hero__frame-wrap">
             <div class="td-hero__frame">
-              <img src="/assets/graphics/Conversation-01.png" alt="${esc(t.hero.photoNote)}" width="1254" height="1254" decoding="async">
+              <img src="/assets/graphics/Conversation-01.jpg" srcset="/assets/graphics/Conversation-01-640.jpg 640w, /assets/graphics/Conversation-01.jpg 960w" sizes="(max-width: 700px) 280px, 490px" alt="${esc(t.hero.photoNote)}" width="960" height="960" fetchpriority="high" decoding="async">
             </div>
             <div class="td-hero__bubble-chip">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
@@ -144,9 +133,7 @@ export function renderHomePage(t) {
     </div>
 
     <!-- Section 2: Stats -->
-    <section class="td-stats" aria-label="${esc(t.statsAria)}">
-      <div class="td-container td-stat-grid">${statsHtml}</div>
-    </section>
+    ${renderStatsSection(t)}
 
     <!-- Section 3: Standards & Timezones -->
     <section class="td-partners">
@@ -163,7 +150,7 @@ export function renderHomePage(t) {
       <div class="td-container td-about-grid">
         <div class="td-about-media">
           <div class="td-about-image">
-            <img src="/assets/graphics/Conversation-02.png" alt="${esc(t.about.photoCaption)}" width="1254" height="1254" loading="lazy" decoding="async">
+            <img src="/assets/graphics/Conversation-02.jpg" srcset="/assets/graphics/Conversation-02-640.jpg 640w, /assets/graphics/Conversation-02.jpg 960w" sizes="(max-width: 700px) 100vw, 500px" alt="${esc(t.about.photoCaption)}" width="960" height="960" loading="lazy" decoding="async">
           </div>
           <p class="td-about-caption">${esc(t.about.photoCaption)}</p>
         </div>

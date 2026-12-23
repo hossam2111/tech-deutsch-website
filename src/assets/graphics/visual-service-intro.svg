@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img">
+  <title>A1 → A2 → B1 → B2</title>
+  <rect width="800" height="600" fill="#C9F1E3"/>
+  
+    <circle cx="630" cy="246" r="210" fill="#FFFFFF" opacity="0.48"/>
+    <g opacity="0.11"><circle cx="56" cy="54" r="4" fill="#132C3D"/><circle cx="94" cy="54" r="4" fill="#132C3D"/><circle cx="132" cy="54" r="4" fill="#132C3D"/><circle cx="170" cy="54" r="4" fill="#132C3D"/><circle cx="208" cy="54" r="4" fill="#132C3D"/><circle cx="246" cy="54" r="4" fill="#132C3D"/><circle cx="56" cy="92" r="4" fill="#132C3D"/><circle cx="94" cy="92" r="4" fill="#132C3D"/><circle cx="132" cy="92" r="4" fill="#132C3D"/><circle cx="170" cy="92" r="4" fill="#132C3D"/><circle cx="208" cy="92" r="4" fill="#132C3D"/><circle cx="246" cy="92" r="4" fill="#132C3D"/><circle cx="56" cy="130" r="4" fill="#132C3D"/><circle cx="94" cy="130" r="4" fill="#132C3D"/><circle cx="132" cy="130" r="4" fill="#132C3D"/><circle cx="170" cy="130" r="4" fill="#132C3D"/><circle cx="208" cy="130" r="4" fill="#132C3D"/><circle cx="246" cy="130" r="4" fill="#132C3D"/><circle cx="56" cy="168" r="4" fill="#132C3D"/><circle cx="94" cy="168" r="4" fill="#132C3D"/><circle cx="132" cy="168" r="4" fill="#132C3D"/><circle cx="170" cy="168" r="4" fill="#132C3D"/><circle cx="208" cy="168" r="4" fill="#132C3D"/><circle cx="246" cy="168" r="4" fill="#132C3D"/></g>
+
+    <!-- Top pill -->
+    <g>
+    <rect x="56" y="52" width="204" height="42" rx="21" fill="#132C3D"/>
+    <text x="158" y="78.44" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="16" font-weight="400" letter-spacing="1.2" fill="#FFFFFF">CEFR A1–B2</text>
+  </g>
+
+    <!-- Speech-bubble 2x2 ladder grid -->
+    <g transform="translate(56, 134)">
+      <!-- A1 -->
+      <rect x="6" y="8" width="196" height="122" rx="26" fill="#132C3D" opacity="0.08"/>
+      <path d="M0 28A28 28 0 0 1 28 0H168A28 28 0 0 1 196 28V94A28 28 0 0 1 168 122H54L24 146V122H28A28 28 0 0 1 0 94Z" fill="#FFFFFF"/>
+      <text x="34" y="68" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="700" fill="#132C3D">A1</text>
+      <circle cx="152" cy="40" r="8" fill="#FFBF35"/>
+      <text x="34" y="99" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#132C3D" opacity="0.72">01 · Wort</text>
+
+      <!-- A2 -->
+      <g transform="translate(226, 0)">
+        <rect x="6" y="8" width="196" height="122" rx="26" fill="#132C3D" opacity="0.08"/>
+        <path d="M0 28A28 28 0 0 1 28 0H168A28 28 0 0 1 196 28V94A28 28 0 0 1 168 122H54L24 146V122H28A28 28 0 0 1 0 94Z" fill="#DFE7FF"/>
+        <text x="34" y="68" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="700" fill="#132C3D">A2</text>
+        <circle cx="152" cy="40" r="8" fill="#2855D9"/>
+        <text x="34" y="99" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#132C3D" opacity="0.72">02 · Satz</text>
+      </g>
+
+      <!-- B1 -->
+      <g transform="translate(0, 174)">
+        <rect x="6" y="8" width="196" height="122" rx="26" fill="#132C3D" opacity="0.1"/>
+        <path d="M0 28A28 28 0 0 1 28 0H168A28 28 0 0 1 196 28V94A28 28 0 0 1 168 122H54L24 146V122H28A28 28 0 0 1 0 94Z" fill="#2855D9"/>
+        <text x="34" y="68" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="700" fill="#FFFFFF">B1</text>
+        <circle cx="152" cy="40" r="8" fill="#FFBF35"/>
+        <text x="34" y="99" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#C9F1E3">03 · Dialog</text>
+      </g>
+
+      <!-- B2 -->
+      <g transform="translate(226, 174)">
+        <path d="M0 28A28 28 0 0 1 28 0H168A28 28 0 0 1 196 28V94A28 28 0 0 1 168 122H54L24 146V122H28A28 28 0 0 1 0 94Z" fill="#132C3D"/>
+        <text x="34" y="68" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="44" font-weight="700" fill="#FFBF35">B2</text>
+        <circle cx="152" cy="40" r="8" fill="#C9F1E3"/>
+        <text x="34" y="99" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="14" fill="#DFE7FF">B2.1 · B2.2</text>
+      </g>
+    </g>
+
+    <!-- Hero Brand Mark -->
+    <g transform="translate(542,168) scale(1.88)">
+    <path d="M3 3H55A42 42 0 0 1 55 87H44L20 101V87H3Z M19 22H73L64 38H54V68H37V38H19Z M64 60A8 8 0 1 0 80 60A8 8 0 1 0 64 60Z" fill="#132C3D" fill-rule="evenodd"/>
+    <circle cx="72" cy="60" r="8" fill="#FFBF35"/>
+  </g>
+
+    <!-- Bottom Ladder Bar -->
+    <g transform="translate(56, 480)">
+      <rect width="688" height="72" rx="22" fill="#132C3D"/>
+      <text x="34" y="45" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="24" font-weight="700" fill="#FFFFFF">A1 → A2 → B1 → B2</text>
+      <g transform="translate(436,15) scale(0.42)" opacity="1"><rect x="0" y="37.5" width="11.5" height="27" rx="5.75" fill="#FFBF35"/><rect x="24" y="31" width="11.5" height="40" rx="5.75" fill="#FFBF35"/><rect x="48" y="16" width="11.5" height="70" rx="5.75" fill="#FFBF35"/><rect x="72" y="29.5" width="11.5" height="43" rx="5.75" fill="#FFBF35"/><rect x="96" y="1" width="11.5" height="100" rx="5.75" fill="#FFBF35"/><rect x="120" y="11.5" width="11.5" height="79" rx="5.75" fill="#FFBF35"/><rect x="144" y="26" width="11.5" height="50" rx="5.75" fill="#FFBF35"/><rect x="168" y="36.5" width="11.5" height="29" rx="5.75" fill="#FFBF35"/><rect x="192" y="23.5" width="11.5" height="55" rx="5.75" fill="#FFBF35"/><rect x="216" y="8" width="11.5" height="86" rx="5.75" fill="#FFBF35"/><rect x="240" y="22" width="11.5" height="58" rx="5.75" fill="#FFBF35"/><rect x="264" y="34" width="11.5" height="34" rx="5.75" fill="#FFBF35"/><rect x="288" y="42.5" width="11.5" height="17" rx="5.75" fill="#FFBF35"/></g>
+      <g>
+    <rect x="576" y="18" width="86" height="36" rx="18" fill="#FFBF35"/>
+    <text x="619" y="40.76" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="400" letter-spacing="0.8" fill="#132C3D">01–03</text>
+  </g>
+    </g>
+    
+</svg>

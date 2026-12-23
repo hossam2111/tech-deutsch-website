@@ -27,6 +27,7 @@ export function renderTermsPage(t) {
     description: t.legal.termsTitle,
     routePath: '/terms/',
     bodyHtml,
+    hasRegister: false,
   });
 }
 
@@ -57,5 +58,6 @@ export function renderPrivacyPage(t) {
     description: t.legal.privacyTitle,
     routePath: '/privacy-policy/',
     bodyHtml,
+    hasRegister: false,
   });
 }

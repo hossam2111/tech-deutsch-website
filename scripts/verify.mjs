@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { siteConfig, configuredUrl, configuredChannelHref } from '../src/data/site-config.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, '..', 'dist');
@@ -29,18 +30,112 @@ const forbidden = [
   /\bOffline\b/i,
 ];
 
+const expectedBanners = [
+  'core-a1.svg',
+  'core-a2.svg',
+  'core-b1.svg',
+  'core-b2.svg',
+  'speaking-lab.svg',
+  'private-3.svg',
+  'exam-prep.svg',
+  'deutsch-im-alltag.svg',
+  'placement.svg',
+  'speaking-club.svg',
+  'exam-training.svg',
+  'ai-practice.svg',
+  'student-guide.svg',
+];
+
+const expectedVisuals = [
+  'visual-course-intro.svg',
+  'visual-course-details.svg',
+  'visual-course-learn.svg',
+  'visual-service-intro.svg',
+  'visual-service-detail.svg',
+];
+
+const forbiddenBannerText = [
+  /dkw-akademie/i,
+  /techdeutsch\.com/i,
+  /ONLINE ONLY/i,
+  /12 WEEKS/i,
+  /14 WEEKS/i,
+  /2 UNITS/i,
+  /8 WEEKS/i,
+  /4 SESSIONS/i,
+  /ROLE ROTATION/i,
+  /TASK SIMULATION/i,
+  /TRAINING ONLY/i,
+  /Short Modules/i,
+  /SERVICE \//i,
+  /Start at the/i,
+  /right level/i,
+  /Speak first/i,
+  /Retry stronger/i,
+  /Structured/i,
+  /exam practice/i,
+  /Teacher leads/i,
+  /AI supports/i,
+  /PRIVACY FIRST/i,
+  /Optional roleplay prompts/i,
+  /Ready for your/i,
+  /first online class/i,
+  /TIMEZONE/i,
+  /AUDIO TEST/i,
+  /ATTENDANCE NOTE/i,
+  /TD CORE/i,
+  /TD PRIVATE/i,
+  /TD EXAM/i,
+  /TD ALLTAG/i,
+  /TD SPEAKING LAB/i,
+  /[\u0600-\u06FF]/,
+];
+
+const hasLogin = Boolean(configuredUrl(siteConfig.links.portalLogin));
+const hasNewsletter = Boolean(configuredUrl(siteConfig.links.newsletterUrl));
+const hasSocials = (siteConfig.links.socials || []).some((s) => Boolean(configuredUrl(s.href)));
+const hasChannel = Boolean(configuredChannelHref());
+
 const broken = [];
+const fragmentErrors = [];
+const placeholderErrors = [];
 const policyViolations = [];
 const langErrors = [];
+const rootAbsErrors = [];
+const assetErrors = [];
 
 const refRegex = /\b(?:href|src|data-search-url)="([^"]+)"/g;
-const rootAbsErrors = [];
+const srcsetRegex = /\bsrcset="([^"]+)"/g;
+const idRegex = /\bid="([^"]+)"/g;
+
+function checkLocalTarget(file, rel, raw, label) {
+  if (
+    !raw ||
+    raw.startsWith('#') ||
+    raw.startsWith('http://') ||
+    raw.startsWith('https://') ||
+    raw.startsWith('mailto:') ||
+    raw.startsWith('tel:') ||
+    raw.startsWith('data:')
+  ) {
+    return;
+  }
+  const clean = raw.split('#')[0].split('?')[0];
+  if (clean.startsWith('/') && !clean.startsWith('//')) {
+    rootAbsErrors.push(`${rel} [${label}] -> ${raw}`);
+    return;
+  }
+  const target = path.resolve(path.dirname(file), clean);
+  if (!target.startsWith(distDir) || !fs.existsSync(target) || fs.statSync(target).isDirectory()) {
+    broken.push(`${rel} [${label}] -> ${raw} (missing ${path.relative(distDir, target)})`);
+  }
+}
 
 for (const file of files) {
   const html = fs.readFileSync(file, 'utf8');
   const rel = path.relative(distDir, file).replace(/\\/g, '/');
 
-  // Check lang/dir & required delivery badge
+  // 1) Check lang/dir & required delivery badge
   const isEn = rel.startsWith('en/');
   const isDe = rel.startsWith('de/');
   const expectedLang = isEn ? 'en' : isDe ? 'de' : 'ar';
@@ -54,54 +149,151 @@ for (const file of files) {
     langErrors.push(`${rel}: missing delivery badge "${expectedBadge}"`);
   }
 
+  // 2) Forbidden brand/policy patterns
   for (const rx of forbidden) {
     if (rx.test(html)) {
       policyViolations.push(`${rel}: matched forbidden pattern ${rx}`);
     }
   }
 
+  // 3) Config-driven placeholder hygiene
+  if (!hasLogin && (html.includes('td-login-link') || html.includes('td-m-login'))) {
+    placeholderErrors.push(`${rel}: unconfigured login link rendered`);
+  }
+  if (!hasNewsletter && (html.includes('td-subscribe-link') || html.includes('td-footer-newsletter'))) {
+    placeholderErrors.push(`${rel}: unconfigured newsletter/subscribe control rendered`);
+  }
+  if (!hasSocials && html.includes('td-footer-social')) {
+    placeholderErrors.push(`${rel}: unconfigured footer socials rendered`);
+  }
+  if (!hasChannel && html.includes('data-channel-link')) {
+    placeholderErrors.push(`${rel}: unconfigured data-channel-link rendered`);
+  }
+  if (/data-channel-link[^>]*href="#register"/i.test(html)) {
+    placeholderErrors.push(`${rel}: data-channel-link points to #register`);
+  }
+
+  // 4) Collect page IDs for fragment validation
+  const pageIds = new Set();
+  idRegex.lastIndex = 0;
+  let idMatch;
+  while ((idMatch = idRegex.exec(html)) !== null) {
+    pageIds.add(idMatch[1]);
+  }
+
+  // 5) Check href/src/data-search-url & same-page fragments
+  refRegex.lastIndex = 0;
   let match;
   while ((match = refRegex.exec(html)) !== null) {
     const raw = match[1];
-    if (
-      !raw ||
-      raw.startsWith('#') ||
-      raw.startsWith('http://') ||
-      raw.startsWith('https://') ||
-      raw.startsWith('mailto:') ||
-      raw.startsWith('tel:') ||
-      raw.startsWith('data:')
-    ) {
+    if (raw.startsWith('#')) {
+      const frag = raw.slice(1);
+      if (!frag || !pageIds.has(frag)) {
+        fragmentErrors.push(`${rel}: broken fragment ${raw}`);
+      }
       continue;
     }
-    const clean = raw.split('#')[0].split('?')[0];
-    if (clean.startsWith('/') && !clean.startsWith('//')) {
-      rootAbsErrors.push(`${rel} -> ${raw}`);
-      continue;
-    }
+    checkLocalTarget(file, rel, raw, 'ref');
+  }
 
-    const target = path.resolve(path.dirname(file), clean);
-    if (!target.startsWith(distDir) || !fs.existsSync(target) || fs.statSync(target).isDirectory()) {
-      broken.push(`${rel} -> ${raw} (missing ${path.relative(distDir, target)})`);
+  // 6) Check srcset candidates
+  srcsetRegex.lastIndex = 0;
+  let ssMatch;
+  while ((ssMatch = srcsetRegex.exec(html)) !== null) {
+    const candidates = ssMatch[1].split(',').map((c) => c.trim()).filter(Boolean);
+    for (const candidate of candidates) {
+      const urlPart = candidate.split(/\s+/)[0];
+      checkLocalTarget(file, rel, urlPart, 'srcset');
     }
   }
 }
 
-console.log(`Checked ${files.length} HTML pages.`);
-if (langErrors.length) {
-  console.error('LANG/DIR/BADGE ERRORS:\n' + langErrors.join('\n'));
+// 7) Check optimized Conversation JPGs and absence of multi-MB PNGs
+const graphicsDir = path.join(distDir, 'assets', 'graphics');
+const expectedJpgs = [
+  'Conversation-01.jpg',
+  'Conversation-01-640.jpg',
+  'Conversation-02.jpg',
+  'Conversation-02-640.jpg',
+];
+const MAX_JPG_BYTES = 220 * 1024;
+for (const jpg of expectedJpgs) {
+  const full = path.join(graphicsDir, jpg);
+  if (!fs.existsSync(full)) {
+    assetErrors.push(`Missing optimized image: assets/graphics/${jpg}`);
+  } else {
+    const sz = fs.statSync(full).size;
+    if (sz === 0 || sz > MAX_JPG_BYTES) {
+      assetErrors.push(`Image byte budget violated: assets/graphics/${jpg} (${sz} bytes > ${MAX_JPG_BYTES})`);
+    }
+  }
 }
-if (policyViolations.length) {
-  console.error('POLICY VIOLATIONS:\n' + policyViolations.join('\n'));
-}
-if (rootAbsErrors.length) {
-  console.error(`ROOT-ABSOLUTE URLS REMAINING (${rootAbsErrors.length}):\n` + rootAbsErrors.slice(0, 40).join('\n'));
-}
-if (broken.length) {
-  console.error(`BROKEN LINKS (${broken.length}):\n` + broken.slice(0, 40).join('\n'));
+for (const entry of fs.readdirSync(graphicsDir)) {
+  if (/^Conversation-.*\.png$/i.test(entry)) {
+    assetErrors.push(`Legacy unoptimized PNG still present: assets/graphics/${entry}`);
+  }
 }
 
-if (langErrors.length || policyViolations.length || rootAbsErrors.length || broken.length) {
+// 8) Check 13 banners & 5 editorial SVG visuals
+const bannersDir = path.join(distDir, 'assets', 'banners');
+function verifySvg(dir, fileName, kind) {
+  const full = path.join(dir, fileName);
+  if (!fs.existsSync(full)) {
+    assetErrors.push(`Missing ${kind}: ${fileName}`);
+    return;
+  }
+  const svg = fs.readFileSync(full, 'utf8');
+  if (!svg.includes('<svg') || !svg.includes('</svg>')) {
+    assetErrors.push(`Invalid SVG markup (${kind}): ${fileName}`);
+  }
+  for (const rx of forbiddenBannerText) {
+    if (rx.test(svg)) {
+      policyViolations.push(`${kind}/${fileName}: matched forbidden SVG pattern ${rx}`);
+    }
+  }
+  // Enforce Brand Book Amber #FFBF35 on official bubbleMark period dots (cx="72" cy="60" r="8")
+  const circleRegex = /<circle\b[^>]*\bcx="72"[^>]*\bcy="60"[^>]*\br="8"[^>]*>/gi;
+  let cm;
+  while ((cm = circleRegex.exec(svg)) !== null) {
+    if (!/fill="#FFBF35"/i.test(cm[0])) {
+      policyViolations.push(`${kind}/${fileName}: bubbleMark dot is not Amber #FFBF35 -> ${cm[0]}`);
+    }
+  }
+}
+
+for (const name of expectedBanners) verifySvg(bannersDir, name, 'banners');
+for (const name of expectedVisuals) verifySvg(graphicsDir, name, 'graphics');
+
+// 9) Ensure sitemap.xml and robots.txt exist and are clean
+for (const metaFile of ['sitemap.xml', 'robots.txt']) {
+  const full = path.join(distDir, metaFile);
+  if (!fs.existsSync(full)) assetErrors.push(`Missing ${metaFile}`);
+  else {
+    const content = fs.readFileSync(full, 'utf8');
+    if (/techdeutsch\.com/i.test(content) || /dkw-akademie/i.test(content)) {
+      policyViolations.push(`${metaFile}: matched forbidden domain`);
+    }
+  }
+}
+
+console.log(`Checked ${files.length} HTML pages + ${expectedBanners.length} banners + ${expectedVisuals.length} visual SVGs + ${expectedJpgs.length} optimized JPGs.`);
+if (langErrors.length) console.error('LANG/DIR/BADGE ERRORS:\n' + langErrors.join('\n'));
+if (policyViolations.length) console.error('POLICY VIOLATIONS:\n' + policyViolations.join('\n'));
+if (placeholderErrors.length) console.error('PLACEHOLDER ERRORS:\n' + placeholderErrors.join('\n'));
+if (fragmentErrors.length) console.error('FRAGMENT ERRORS:\n' + fragmentErrors.join('\n'));
+if (rootAbsErrors.length) console.error(`ROOT-ABSOLUTE URLS REMAINING (${rootAbsErrors.length}):\n` + rootAbsErrors.slice(0, 40).join('\n'));
+if (broken.length) console.error(`BROKEN LINKS (${broken.length}):\n` + broken.slice(0, 40).join('\n'));
+if (assetErrors.length) console.error('ASSET ERRORS:\n' + assetErrors.join('\n'));
+
+if (
+  langErrors.length ||
+  policyViolations.length ||
+  placeholderErrors.length ||
+  fragmentErrors.length ||
+  rootAbsErrors.length ||
+  broken.length ||
+  assetErrors.length
+) {
   process.exit(1);
 }
-console.log('VERIFICATION PASSED: 78 pages, 0 broken links, 0 root-absolute refs, 0 policy violations, valid lang/dir & delivery badges.');
+console.log('VERIFICATION PASSED: 78 pages, 0 broken links, 0 broken fragments, 0 dead placeholders, 0 root-absolute refs, 0 policy violations, valid lang/dir & delivery badges, image budgets OK.');

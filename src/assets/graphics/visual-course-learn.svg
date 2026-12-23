@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="680" viewBox="0 0 800 680" role="img">
+  <title>Ich bin nach Hause gegangen.</title>
+  <rect width="800" height="680" fill="#F6F4EF"/>
+  
+    <rect x="0" y="0" width="800" height="12" fill="#C9F1E3"/>
+    <g opacity="0.08"><circle cx="586" cy="48" r="4" fill="#132C3D"/><circle cx="624" cy="48" r="4" fill="#132C3D"/><circle cx="662" cy="48" r="4" fill="#132C3D"/><circle cx="700" cy="48" r="4" fill="#132C3D"/><circle cx="738" cy="48" r="4" fill="#132C3D"/><circle cx="586" cy="86" r="4" fill="#132C3D"/><circle cx="624" cy="86" r="4" fill="#132C3D"/><circle cx="662" cy="86" r="4" fill="#132C3D"/><circle cx="700" cy="86" r="4" fill="#132C3D"/><circle cx="738" cy="86" r="4" fill="#132C3D"/><circle cx="586" cy="124" r="4" fill="#132C3D"/><circle cx="624" cy="124" r="4" fill="#132C3D"/><circle cx="662" cy="124" r="4" fill="#132C3D"/><circle cx="700" cy="124" r="4" fill="#132C3D"/><circle cx="738" cy="124" r="4" fill="#132C3D"/><circle cx="586" cy="162" r="4" fill="#132C3D"/><circle cx="624" cy="162" r="4" fill="#132C3D"/><circle cx="662" cy="162" r="4" fill="#132C3D"/><circle cx="700" cy="162" r="4" fill="#132C3D"/><circle cx="738" cy="162" r="4" fill="#132C3D"/></g>
+
+    <!-- Header bar -->
+    <g>
+    <rect x="56" y="46" width="250" height="44" rx="22" fill="#132C3D"/>
+    <text x="181" y="72.76" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="14" font-weight="400" letter-spacing="0.8" fill="#FFFFFF">Frage · Antwort · Feedback</text>
+  </g>
+    <g transform="translate(676,36) scale(0.64)">
+    <path d="M3 3H55A42 42 0 0 1 55 87H44L20 101V87H3Z M19 22H73L64 38H54V68H37V38H19Z M64 60A8 8 0 1 0 80 60A8 8 0 1 0 64 60Z" fill="#2855D9" fill-rule="evenodd"/>
+    <circle cx="72" cy="60" r="8" fill="#FFBF35"/>
+  </g>
+
+    <!-- Card 01: Flagged sentence -->
+    <g transform="translate(56, 124)">
+      <rect x="8" y="10" width="600" height="156" rx="24" fill="#132C3D" opacity="0.07"/>
+      <rect width="600" height="156" rx="24" fill="#FFFFFF" stroke="#132C3D" stroke-opacity="0.16" stroke-width="2"/>
+      <g>
+    <rect x="28" y="24" width="62" height="32" rx="16" fill="#132C3D"/>
+    <text x="59" y="45.1" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="15" font-weight="400" letter-spacing="1" fill="#FFBF35">01</text>
+  </g>
+      <text x="108" y="45" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="15" letter-spacing="1" fill="#132C3D" opacity="0.78">Korrektur</text>
+      <g>
+    <circle cx="548" cy="42" r="18" fill="#FFBF35"/>
+    <path d="M540.44 34.44L555.56 49.56M555.56 34.44L540.44 49.56" fill="none" stroke="#132C3D" stroke-width="3" stroke-linecap="round"/>
+  </g>
+      <text x="32" y="114" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#132C3D" opacity="0.62">Ich habe nach Hause gegangen.</text>
+      <line x1="80" y1="104" x2="154" y2="104" stroke="#132C3D" stroke-width="3.5" stroke-linecap="round"/>
+      <rect x="80" y="124" width="74" height="6" rx="3" fill="#FFBF35"/>
+    </g>
+
+    <!-- Connector arrow 01 -> 02 -->
+    <path d="M356 284V316M344 304L356 318L368 304" fill="none" stroke="#2855D9" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Card 02: Corrected sentence (Mint highlight) -->
+    <g transform="translate(144, 324)">
+      <rect x="8" y="10" width="600" height="156" rx="24" fill="#132C3D" opacity="0.08"/>
+      <rect width="600" height="156" rx="24" fill="#C9F1E3" stroke="#132C3D" stroke-width="2"/>
+      <g>
+    <rect x="28" y="24" width="62" height="32" rx="16" fill="#2855D9"/>
+    <text x="59" y="45.1" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="15" font-weight="400" letter-spacing="1" fill="#FFFFFF">02</text>
+  </g>
+      <text x="108" y="45" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="15" letter-spacing="1" fill="#132C3D">Feedback</text>
+      <g>
+    <circle cx="548" cy="42" r="18" fill="#132C3D"/>
+    <path d="M539.36 42.6912L546.0992 48.912L557.072 36.384" fill="none" stroke="#C9F1E3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+      <rect x="78" y="80" width="58" height="44" rx="10" fill="#FFFFFF"/>
+      <text x="32" y="114" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#132C3D">Ich bin nach Hause gegangen.</text>
+    </g>
+
+    <!-- Curved retry loop arrow 02 -> 03 -> back -->
+    <path d="M444 484V518M432 506L444 520L456 506" fill="none" stroke="#2855D9" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M744 402C780 402 780 202 668 202" fill="none" stroke="#2855D9" stroke-width="3.5" stroke-dasharray="8 8" stroke-linecap="round" opacity="0.65"/>
+    <path d="M678 193L664 202L678 211" fill="none" stroke="#2855D9" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>
+
+    <!-- Card 03: Retry active -->
+    <g transform="translate(56, 526)">
+      <rect width="688" height="106" rx="24" fill="#132C3D"/>
+      <g>
+    <rect x="28" y="35" width="62" height="36" rx="18" fill="#FFBF35"/>
+    <text x="59" y="58.44" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="16" font-weight="400" letter-spacing="1" fill="#132C3D">03</text>
+  </g>
+      <text x="114" y="62" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">Jetzt bist du dran.</text>
+      <g transform="translate(418,26) scale(0.54)" opacity="1"><rect x="0" y="37.5" width="11.5" height="27" rx="5.75" fill="#FFBF35"/><rect x="24" y="31" width="11.5" height="40" rx="5.75" fill="#FFBF35"/><rect x="48" y="16" width="11.5" height="70" rx="5.75" fill="#FFBF35"/><rect x="72" y="29.5" width="11.5" height="43" rx="5.75" fill="#FFBF35"/><rect x="96" y="1" width="11.5" height="100" rx="5.75" fill="#FFBF35"/><rect x="120" y="11.5" width="11.5" height="79" rx="5.75" fill="#FFBF35"/><rect x="144" y="26" width="11.5" height="50" rx="5.75" fill="#FFBF35"/><rect x="168" y="36.5" width="11.5" height="29" rx="5.75" fill="#FFBF35"/><rect x="192" y="23.5" width="11.5" height="55" rx="5.75" fill="#FFBF35"/><rect x="216" y="8" width="11.5" height="86" rx="5.75" fill="#FFBF35"/><rect x="240" y="22" width="11.5" height="58" rx="5.75" fill="#FFBF35"/><rect x="264" y="34" width="11.5" height="34" rx="5.75" fill="#FFBF35"/><rect x="288" y="42.5" width="11.5" height="17" rx="5.75" fill="#FFBF35"/></g>
+      <g transform="translate(622,30) scale(0.44)">
+    <path d="M3 3H55A42 42 0 0 1 55 87H44L20 101V87H3Z M19 22H73L64 38H54V68H37V38H19Z M64 60A8 8 0 1 0 80 60A8 8 0 1 0 64 60Z" fill="#C9F1E3" fill-rule="evenodd"/>
+    <circle cx="72" cy="60" r="8" fill="#FFBF35"/>
+  </g>
+    </g>
+    
+</svg>

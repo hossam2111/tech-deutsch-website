@@ -30,32 +30,53 @@ fs.cpSync(srcAssetsDir, path.join(distDir, 'assets'), { recursive: true });
 
 const writtenRoutes = [];
 
+function mapRootRelative(rawUrl, rootPrefix) {
+  if (!rawUrl.startsWith('/') || rawUrl.startsWith('//')) return rawUrl;
+  const hashIdx = rawUrl.indexOf('#');
+  const hashPart = hashIdx >= 0 ? rawUrl.slice(hashIdx) : '';
+  const beforeHash = hashIdx >= 0 ? rawUrl.slice(0, hashIdx) : rawUrl;
+  const qIdx = beforeHash.indexOf('?');
+  const queryPart = qIdx >= 0 ? beforeHash.slice(qIdx) : '';
+  const basePath = qIdx >= 0 ? beforeHash.slice(0, qIdx) : beforeHash;
+
+  let mapped;
+  if (basePath === '/') {
+    mapped = `${rootPrefix}index.html`;
+  } else if (basePath.endsWith('/')) {
+    mapped = `${rootPrefix}${basePath.slice(1)}index.html`;
+  } else {
+    mapped = `${rootPrefix}${basePath.slice(1)}`;
+  }
+  return `${mapped}${queryPart}${hashPart}`;
+}
+
 function toRelativeUrls(html, relDir) {
   const depth = relDir ? relDir.split('/').filter(Boolean).length : 0;
   const rootPrefix = depth === 0 ? './' : '../'.repeat(depth);
 
-  return html.replace(
+  let out = html.replace(
     /\b(href|src|data-search-url)="(\/[^"]*)"/g,
     (full, attr, rawUrl) => {
       if (rawUrl.startsWith('//')) return full;
-      const hashIdx = rawUrl.indexOf('#');
-      const hashPart = hashIdx >= 0 ? rawUrl.slice(hashIdx) : '';
-      const beforeHash = hashIdx >= 0 ? rawUrl.slice(0, hashIdx) : rawUrl;
-      const qIdx = beforeHash.indexOf('?');
-      const queryPart = qIdx >= 0 ? beforeHash.slice(qIdx) : '';
-      const basePath = qIdx >= 0 ? beforeHash.slice(0, qIdx) : beforeHash;
-
-      let mapped;
-      if (basePath === '/') {
-        mapped = `${rootPrefix}index.html`;
-      } else if (basePath.endsWith('/')) {
-        mapped = `${rootPrefix}${basePath.slice(1)}index.html`;
-      } else {
-        mapped = `${rootPrefix}${basePath.slice(1)}`;
-      }
-      return `${attr}="${mapped}${queryPart}${hashPart}"`;
+      return `${attr}="${mapRootRelative(rawUrl, rootPrefix)}"`;
     }
   );
+
+  out = out.replace(/\bsrcset="([^"]*)"/g, (full, srcsetVal) => {
+    const rewritten = srcsetVal
+      .split(',')
+      .map((entry) => {
+        const trimmed = entry.trim();
+        if (!trimmed) return trimmed;
+        const parts = trimmed.split(/\s+/);
+        parts[0] = mapRootRelative(parts[0], rootPrefix);
+        return parts.join(' ');
+      })
+      .join(', ');
+    return `srcset="${rewritten}"`;
+  });
+
+  return out;
 }
 
 function writeRoute(lang, subPath, html) {

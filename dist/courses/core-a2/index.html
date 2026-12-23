@@ -50,10 +50,10 @@
           <a href="../../courses/index.html" aria-haspopup="true">البرامج <span aria-hidden="true">⌄</span></a>
           <div class="td-nav-submenu"><a href="../../courses/core-a1/index.html">المسار الأساسي A1</a><a href="../../courses/core-a2/index.html">المسار الأساسي A2</a><a href="../../courses/core-b1/index.html">المسار الأساسي B1</a><a href="../../courses/core-b2/index.html">المسار الأساسي B2 (وحدتان: B2.1 / B2.2)</a><a href="../../courses/speaking-lab/index.html">نادي المحادثة المستقل (Speaking Lab)</a><a href="../../courses/private-3/index.html">المجموعة الخاصة (TD Private 3)</a><a href="../../courses/exam-prep/index.html">التحضير للامتحان (TD Exam Prep)</a><a href="../../courses/deutsch-im-alltag/index.html">الألمانية في الحياة اليومية (Deutsch im Alltag)</a></div>
         </div>
-        <a class="td-subscribe-link" href="#register">اشترك</a>
+        
 
         <div class="td-mobile-actions">
-          <a class="td-m-login" href="#register">دخول الطالب</a>
+          
           <a class="td-m-register" href="#register">سجّل اهتمامك</a>
         </div>
       </nav>
@@ -74,8 +74,7 @@
 
         <button type="button" class="td-theme-toggle" data-theme-toggle aria-label="تبديل الوضع الليلي" aria-pressed="false">◐</button>
 
-        <span class="td-nav-separator" aria-hidden="true"></span>
-        <a class="td-login-link" href="#register">دخول الطالب</a>
+        
         <a class="td-register-link" href="#register">سجّل اهتمامك</a>
       </div>
 
@@ -87,68 +86,80 @@
 
   <main id="main-content">
     
-    <section class="td-detail-cover">
-      <div class="td-container">
-        <div class="td-detail-cover__media">
-          <img src="../../assets/banners/core-a2.svg" alt="المسار الأساسي A2" width="1200" height="675">
-        </div>
+    <!-- Section 1: Full-bleed Cover Banner -->
+    <section class="td-detail-cover td-detail-cover--course">
+      <div class="td-detail-cover__media">
+        <img src="../../assets/banners/core-a2.svg" alt="المسار الأساسي A2" width="1200" height="675" fetchpriority="high">
       </div>
     </section>
 
-    <div class="td-detail-title-band">
-      <div class="td-container">
-        <div class="td-detail-breadcrumb">
-          <a href="../../index.html">Tech Deutsch</a>
-          <span aria-hidden="true">/</span>
-          <a href="../../courses/index.html">كل البرامج</a>
-          <span aria-hidden="true">/</span>
-          <span class="td-mono">TD CORE / A2</span>
-        </div>
-        <h1 class="td-detail-pill-title">المسار الأساسي A2</h1>
+    <!-- Section 2: Course Intro Split -->
+    <section class="td-course-intro td-container">
+      <div class="td-detail-breadcrumb">
+        <a href="../../index.html">Tech Deutsch</a>
+        <span aria-hidden="true">/</span>
+        <a href="../../courses/index.html">كل البرامج</a>
+        <span aria-hidden="true">/</span>
+        <span class="td-mono">TD CORE / A2</span>
       </div>
-    </div>
+      <h1 class="td-detail-pill-title">المسار الأساسي A2</h1>
 
-    <section class="td-detail-section">
-      <div class="td-container td-detail-grid">
-        <div class="td-detail-box">
-          <span class="td-delivery-pill" style="margin-bottom:14px">أونلاين فقط · لا يوجد مقر حضوري</span>
-          <p style="font-size:1.05rem;margin:0 0 22px">في مستوى A2 نربط الاستماع والقراءة بمهام كلام وكتابة من الحياة اليومية. تتدرّب أونلاين فقط على الاستجابة الفورية عندما يتغيّر الموعد أو تحتاج توضيحًا.</p>
-          <div class="td-hero__cta-row" style="margin:0">
+      <div class="td-course-intro-grid">
+        <div class="td-course-intro-visual">
+          <img src="../../assets/graphics/visual-course-intro.svg" alt="" aria-hidden="true" width="800" height="600" loading="lazy">
+        </div>
+        <div class="td-course-intro-copy">
+          <span class="td-delivery-pill">أونلاين فقط · لا يوجد مقر حضوري</span>
+          <p>في مستوى A2 نربط الاستماع والقراءة بمهام كلام وكتابة من الحياة اليومية. تتدرّب أونلاين فقط على الاستجابة الفورية عندما يتغيّر الموعد أو تحتاج توضيحًا.</p>
+          <div class="td-sample-callout">
+            <span class="td-mono">مثال عملي من الدرس</span>
+            <span class="td-de-line" lang="de" dir="ltr">Passt es Ihnen am Freitag? — Da kann ich leider nicht.</span>
+            <p>الخطوة الأولى: اعتذر بلطف. الخطوة الثانية: اقترح يومًا بديلًا من ذاكرتك وأكّد الوقت.</p>
+          </div>
+          <div class="td-course-contact-buttons">
             <a class="td-btn td-btn--signal" href="#register">اطلب تفاصيل المجموعة</a>
+            
             <a class="td-btn td-btn--outline-ink" href="../../courses/index.html">تصفّح كل البرامج</a>
           </div>
         </div>
-
-        <div class="td-sample-callout">
-          <span class="td-mono" style="font-size:0.78rem;color:var(--td-signal)">مثال عملي من الدرس</span>
-          <span class="td-de-line" lang="de" dir="ltr">Passt es Ihnen am Freitag? — Da kann ich leider nicht.</span>
-          <p style="margin:0;font-size:0.94rem">الخطوة الأولى: اعتذر بلطف. الخطوة الثانية: اقترح يومًا بديلًا من ذاكرتك وأكّد الوقت.</p>
-        </div>
       </div>
     </section>
 
-    <section class="td-detail-section td-detail-section--alt">
-      <div class="td-container td-detail-grid">
-        <div class="td-detail-box">
-          <h2>تفاصيل البرنامج المقترحة</h2>
-          <table class="td-spec-table"><tbody><tr><th scope="row">نظام الدراسة</th><td>أونلاين فقط (مباشر مع مدرّس)</td></tr><tr><th scope="row">المدة المقترحة</th><td>12 أسبوعًا</td></tr><tr><th scope="row">ساعات التدريس</th><td>72 ساعة (3 لقاءات × ساعتين أسبوعيًا)</td></tr><tr><th scope="row">الممارسة المدمجة</th><td>9 ساعات (45 دقيقة إضافية أسبوعيًا)</td></tr><tr><th scope="row">حجم المجموعة المقترح</th><td>8 إلى 10 طلاب</td></tr><tr><th scope="row">كلمة التسجيل</th><td>«ابدأ»</td></tr></tbody></table>
-        </div>
-        <div class="td-detail-box">
-          <h2>ماذا ستتدرّب عليه؟</h2>
-          <ul class="td-detail-list"><li>فهم دعوة أو طلب موعد وتحديد اليوم والوقت بدقة.</li><li>الاعتذار بلطف واقتراح بديل وتأكيد الاتفاق كتابةً.</li><li>تغيير صياغة الجملة بين الأسلوب الرسمي وغير الرسمي.</li><li>استخدام الماضي (Perfekt) للحديث عن يومك وأنشطتك بثقة.</li></ul>
-        </div>
+    <!-- Section 3: Course Details Alternating Split -->
+    <section class="td-course-visual-section td-container">
+      <div class="td-course-visual-copy">
+        <h2>تفاصيل البرنامج المقترحة</h2>
+        <table class="td-spec-table"><tbody><tr><th scope="row">نظام الدراسة</th><td>أونلاين فقط (مباشر مع مدرّس)</td></tr><tr><th scope="row">المدة المقترحة</th><td>12 أسبوعًا</td></tr><tr><th scope="row">ساعات التدريس</th><td>72 ساعة (3 لقاءات × ساعتين أسبوعيًا)</td></tr><tr><th scope="row">الممارسة المدمجة</th><td>9 ساعات (45 دقيقة إضافية أسبوعيًا)</td></tr><tr><th scope="row">حجم المجموعة المقترح</th><td>8 إلى 10 طلاب</td></tr><tr><th scope="row">كلمة التسجيل</th><td>«ابدأ»</td></tr></tbody></table>
+      </div>
+      <div class="td-course-visual-media">
+        <img src="../../assets/graphics/visual-course-details.svg" alt="" aria-hidden="true" width="800" height="680" loading="lazy">
       </div>
     </section>
 
-    <section class="td-detail-section">
-      <div class="td-container">
-        <div class="td-detail-box" style="max-width:860px;margin-inline:auto">
-          <h2>لماذا تيك دويتش؟</h2>
-          <ul class="td-detail-list"><li>المدرّس يقود الحصة ويسمع محاولتك ويعيد توجيهك بلطف.</li><li>أونلاين فقط لتتعلّم من مدينتك دون تنقّل.</li><li>ساعات ومدة وشروط مكتوبة قبل تأكيد أي تسجيل.</li><li>أدوات الذكاء الاصطناعي للمراجعة الاختيارية فقط دون رفع أصوات الطلاب.</li></ul>
-        </div>
+    <!-- Section 4: What You Learn Reversed Split -->
+    <section class="td-course-visual-section td-course-visual-section--reverse td-container">
+      <div class="td-course-visual-media">
+        <img src="../../assets/graphics/visual-course-learn.svg" alt="" aria-hidden="true" width="800" height="680" loading="lazy">
+      </div>
+      <div class="td-course-visual-copy">
+        <h2>ماذا ستتدرّب عليه؟</h2>
+        <ul class="td-detail-list"><li>فهم دعوة أو طلب موعد وتحديد اليوم والوقت بدقة.</li><li>الاعتذار بلطف واقتراح بديل وتأكيد الاتفاق كتابةً.</li><li>تغيير صياغة الجملة بين الأسلوب الرسمي وغير الرسمي.</li><li>استخدام الماضي (Perfekt) للحديث عن يومك وأنشطتك بثقة.</li></ul>
       </div>
     </section>
 
+    <!-- Section 5: Why Tech Deutsch Brand Lockup -->
+    <section class="td-course-why td-container">
+      <div class="td-course-why-brand">
+        <img class="td-logo-light" src="../../assets/logos/TD-ar-Primary.svg" alt="Tech Deutsch" width="260" height="60" loading="lazy">
+        <img class="td-logo-dark" src="../../assets/logos/TD-ar-OnDark.svg" alt="" aria-hidden="true" width="260" height="60" loading="lazy">
+      </div>
+      <div class="td-course-why-copy">
+        <h2>لماذا تيك دويتش؟</h2>
+        <ul class="td-detail-list"><li>المدرّس يقود الحصة ويسمع محاولتك ويعيد توجيهك بلطف.</li><li>أونلاين فقط لتتعلّم من مدينتك دون تنقّل.</li><li>ساعات ومدة وشروط مكتوبة قبل تأكيد أي تسجيل.</li><li>أدوات الذكاء الاصطناعي للمراجعة الاختيارية فقط دون رفع أصوات الطلاب.</li></ul>
+      </div>
+    </section>
+
+    <!-- Section 6: Centered Registration Card -->
     <section class="td-register" id="register">
       <div class="td-container">
         <div class="td-register-card td-register-card--solo">
@@ -215,7 +226,7 @@
       <pre></pre>
       <div class="td-form-result__actions">
         <button type="button" class="td-btn td-btn--signal" data-copy-msg>نسخ الرسالة</button>
-        <a class="td-btn td-btn--outline-ink" href="#register" data-channel-link data-wa-number="">فتح القناة الرسمية</a>
+        
       </div>
     </div>
   </div>
@@ -225,15 +236,13 @@
   </main>
 
   <footer class="td-footer">
-    <div class="td-container td-footer-grid">
+    <div class="td-container td-footer-grid td-footer-grid--compact">
       <div class="td-footer-brand">
         <a href="../../index.html">
           <img src="../../assets/logos/TD-ar-OnDark.svg" alt="Tech Deutsch" width="200" height="40">
         </a>
         <p>أكاديمية لتعليم الألمانية للناطقين بالعربية أونلاين فقط. الألمانية بصوتك.</p>
-        <div class="td-footer-social" role="group" aria-label="Social channels">
-          <a href="#register" aria-label="Telegram">TG</a><a href="#register" aria-label="Instagram">IG</a><a href="#register" aria-label="Facebook">FB</a><a href="#register" aria-label="YouTube">YT</a><a href="#register" aria-label="TikTok">TT</a><a href="#register" aria-label="LinkedIn">IN</a>
-        </div>
+        
       </div>
 
       <div>
@@ -264,15 +273,7 @@
         </ul>
       </div>
 
-      <div class="td-footer-newsletter">
-        <h2>ابقَ على اطّلاع</h2>
-        <p>اشترك لتصلك إشعارات الدفعات الجديدة عند اعتمادها فقط. يمكنك الإلغاء في أي وقت.</p>
-        <form class="td-footer-form" data-td-newsletter>
-          <input type="email" name="email" required placeholder="أدخل بريدك الإلكتروني" aria-label="أدخل بريدك الإلكتروني">
-          <button type="submit">اشترك</button>
-        </form>
-        <p class="td-newsletter-msg" data-newsletter-msg hidden role="status"></p>
-      </div>
+      
     </div>
 
     <div class="td-footer-legal">

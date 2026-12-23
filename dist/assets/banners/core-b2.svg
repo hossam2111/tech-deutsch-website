@@ -1,23 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img">
+  <title>B2</title>
   <rect width="1200" height="675" fill="#132C3D"/>
   
-    <path d="M0 540L1200 390V675H0Z" fill="#0D202D" opacity="0.9"/>
-    <g opacity="0.12"><circle cx="830" cy="80" r="4" fill="#DFE7FF"/><circle cx="872" cy="80" r="4" fill="#DFE7FF"/><circle cx="914" cy="80" r="4" fill="#DFE7FF"/><circle cx="956" cy="80" r="4" fill="#DFE7FF"/><circle cx="998" cy="80" r="4" fill="#DFE7FF"/><circle cx="1040" cy="80" r="4" fill="#DFE7FF"/><circle cx="1082" cy="80" r="4" fill="#DFE7FF"/><circle cx="1124" cy="80" r="4" fill="#DFE7FF"/><circle cx="830" cy="122" r="4" fill="#DFE7FF"/><circle cx="872" cy="122" r="4" fill="#DFE7FF"/><circle cx="914" cy="122" r="4" fill="#DFE7FF"/><circle cx="956" cy="122" r="4" fill="#DFE7FF"/><circle cx="998" cy="122" r="4" fill="#DFE7FF"/><circle cx="1040" cy="122" r="4" fill="#DFE7FF"/><circle cx="1082" cy="122" r="4" fill="#DFE7FF"/><circle cx="1124" cy="122" r="4" fill="#DFE7FF"/><circle cx="830" cy="164" r="4" fill="#DFE7FF"/><circle cx="872" cy="164" r="4" fill="#DFE7FF"/><circle cx="914" cy="164" r="4" fill="#DFE7FF"/><circle cx="956" cy="164" r="4" fill="#DFE7FF"/><circle cx="998" cy="164" r="4" fill="#DFE7FF"/><circle cx="1040" cy="164" r="4" fill="#DFE7FF"/><circle cx="1082" cy="164" r="4" fill="#DFE7FF"/><circle cx="1124" cy="164" r="4" fill="#DFE7FF"/><circle cx="830" cy="206" r="4" fill="#DFE7FF"/><circle cx="872" cy="206" r="4" fill="#DFE7FF"/><circle cx="914" cy="206" r="4" fill="#DFE7FF"/><circle cx="956" cy="206" r="4" fill="#DFE7FF"/><circle cx="998" cy="206" r="4" fill="#DFE7FF"/><circle cx="1040" cy="206" r="4" fill="#DFE7FF"/><circle cx="1082" cy="206" r="4" fill="#DFE7FF"/><circle cx="1124" cy="206" r="4" fill="#DFE7FF"/></g>
+    <path d="M0 538L1200 388V675H0Z" fill="#0D202D"/>
+    <g opacity="0.13"><circle cx="832" cy="76" r="4" fill="#DFE7FF"/><circle cx="874" cy="76" r="4" fill="#DFE7FF"/><circle cx="916" cy="76" r="4" fill="#DFE7FF"/><circle cx="958" cy="76" r="4" fill="#DFE7FF"/><circle cx="1000" cy="76" r="4" fill="#DFE7FF"/><circle cx="1042" cy="76" r="4" fill="#DFE7FF"/><circle cx="1084" cy="76" r="4" fill="#DFE7FF"/><circle cx="1126" cy="76" r="4" fill="#DFE7FF"/><circle cx="832" cy="118" r="4" fill="#DFE7FF"/><circle cx="874" cy="118" r="4" fill="#DFE7FF"/><circle cx="916" cy="118" r="4" fill="#DFE7FF"/><circle cx="958" cy="118" r="4" fill="#DFE7FF"/><circle cx="1000" cy="118" r="4" fill="#DFE7FF"/><circle cx="1042" cy="118" r="4" fill="#DFE7FF"/><circle cx="1084" cy="118" r="4" fill="#DFE7FF"/><circle cx="1126" cy="118" r="4" fill="#DFE7FF"/><circle cx="832" cy="160" r="4" fill="#DFE7FF"/><circle cx="874" cy="160" r="4" fill="#DFE7FF"/><circle cx="916" cy="160" r="4" fill="#DFE7FF"/><circle cx="958" cy="160" r="4" fill="#DFE7FF"/><circle cx="1000" cy="160" r="4" fill="#DFE7FF"/><circle cx="1042" cy="160" r="4" fill="#DFE7FF"/><circle cx="1084" cy="160" r="4" fill="#DFE7FF"/><circle cx="1126" cy="160" r="4" fill="#DFE7FF"/><circle cx="832" cy="202" r="4" fill="#DFE7FF"/><circle cx="874" cy="202" r="4" fill="#DFE7FF"/><circle cx="916" cy="202" r="4" fill="#DFE7FF"/><circle cx="958" cy="202" r="4" fill="#DFE7FF"/><circle cx="1000" cy="202" r="4" fill="#DFE7FF"/><circle cx="1042" cy="202" r="4" fill="#DFE7FF"/><circle cx="1084" cy="202" r="4" fill="#DFE7FF"/><circle cx="1126" cy="202" r="4" fill="#DFE7FF"/></g>
     <g>
-    <rect x="72" y="66" width="338" height="48" rx="24" fill="#2855D9"/>
-    <text x="241" y="96.46000000000001" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="19" font-weight="400" letter-spacing="1.5" fill="#FFFFFF">TD CORE / ONLINE ONLY</text>
+    <rect x="72" y="64" width="210" height="48" rx="24" fill="#2855D9"/>
+    <text x="177" y="94.8" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="20" font-weight="400" letter-spacing="1.4" fill="#FFFFFF">CEFR · B2</text>
   </g>
     <g>
-    <rect x="430" y="66" width="200" height="48" rx="24" fill="#C9F1E3"/>
-    <text x="530" y="96.46000000000001" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="19" font-weight="400" letter-spacing="1.5" fill="#132C3D">B2.1 · B2.2</text>
+    <rect x="298" y="64" width="214" height="48" rx="24" fill="#C9F1E3"/>
+    <text x="405" y="94.46000000000001" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="19" font-weight="400" letter-spacing="1.1" fill="#132C3D">B2.1 · B2.2</text>
   </g>
-    <text x="68" y="418" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="295" font-weight="700" letter-spacing="-10" fill="#FFBF35">B2</text>
-    <rect x="620" y="218" width="510" height="72" rx="16" fill="#FFFFFF"/>
-    <text x="654" y="264" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#132C3D">Einerseits spare ich Zeit,</text>
-    <rect x="620" y="310" width="510" height="72" rx="16" fill="#DFE7FF"/>
-    <text x="654" y="356" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#132C3D">andererseits …</text>
-    <g transform="translate(620,426) scale(0.9)" opacity="0.95"><rect x="0" y="37.5" width="11.5" height="27" rx="5.75" fill="#FFBF35"/><rect x="24" y="31" width="11.5" height="40" rx="5.75" fill="#FFBF35"/><rect x="48" y="16" width="11.5" height="70" rx="5.75" fill="#FFBF35"/><rect x="72" y="29.5" width="11.5" height="43" rx="5.75" fill="#FFBF35"/><rect x="96" y="1" width="11.5" height="100" rx="5.75" fill="#FFBF35"/><rect x="120" y="11.5" width="11.5" height="79" rx="5.75" fill="#FFBF35"/><rect x="144" y="26" width="11.5" height="50" rx="5.75" fill="#FFBF35"/><rect x="168" y="36.5" width="11.5" height="29" rx="5.75" fill="#FFBF35"/><rect x="192" y="23.5" width="11.5" height="55" rx="5.75" fill="#FFBF35"/><rect x="216" y="8" width="11.5" height="86" rx="5.75" fill="#FFBF35"/><rect x="240" y="22" width="11.5" height="58" rx="5.75" fill="#FFBF35"/><rect x="264" y="34" width="11.5" height="34" rx="5.75" fill="#FFBF35"/><rect x="288" y="42.5" width="11.5" height="17" rx="5.75" fill="#FFBF35"/></g>
-    <text x="72" y="564" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="22" fill="#C9F1E3">2 UNITS · 8 WEEKS · 48H LIVE EACH</text>
+    <text x="64" y="416" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="294" font-weight="700" letter-spacing="-10" fill="#FFBF35">B2</text>
+    <rect x="590" y="216" width="540" height="74" rx="18" fill="#FFFFFF"/>
+    <rect x="612" y="238" width="8" height="30" rx="4" fill="#2855D9"/>
+    <text x="636" y="264" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#132C3D">Einerseits spare ich Zeit,</text>
+    <rect x="590" y="310" width="540" height="74" rx="18" fill="#DFE7FF"/>
+    <rect x="612" y="332" width="8" height="30" rx="4" fill="#132C3D"/>
+    <text x="636" y="358" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#132C3D">andererseits …</text>
+    <g transform="translate(616,434) scale(0.9)" opacity="0.98"><rect x="0" y="37.5" width="11.5" height="27" rx="5.75" fill="#FFBF35"/><rect x="24" y="31" width="11.5" height="40" rx="5.75" fill="#FFBF35"/><rect x="48" y="16" width="11.5" height="70" rx="5.75" fill="#FFBF35"/><rect x="72" y="29.5" width="11.5" height="43" rx="5.75" fill="#FFBF35"/><rect x="96" y="1" width="11.5" height="100" rx="5.75" fill="#FFBF35"/><rect x="120" y="11.5" width="11.5" height="79" rx="5.75" fill="#FFBF35"/><rect x="144" y="26" width="11.5" height="50" rx="5.75" fill="#FFBF35"/><rect x="168" y="36.5" width="11.5" height="29" rx="5.75" fill="#FFBF35"/><rect x="192" y="23.5" width="11.5" height="55" rx="5.75" fill="#FFBF35"/><rect x="216" y="8" width="11.5" height="86" rx="5.75" fill="#FFBF35"/><rect x="240" y="22" width="11.5" height="58" rx="5.75" fill="#FFBF35"/><rect x="264" y="34" width="11.5" height="34" rx="5.75" fill="#FFBF35"/><rect x="288" y="42.5" width="11.5" height="17" rx="5.75" fill="#FFBF35"/></g>
+    <g transform="translate(1026,422) scale(1.05)">
+    <path d="M3 3H55A42 42 0 0 1 55 87H44L20 101V87H3Z M19 22H73L64 38H54V68H37V38H19Z M64 60A8 8 0 1 0 80 60A8 8 0 1 0 64 60Z" fill="#C9F1E3" fill-rule="evenodd"/>
+    <circle cx="72" cy="60" r="8" fill="#FFBF35"/>
+  </g>
+    <text x="74" y="574" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="21" letter-spacing="1.2" fill="#C9F1E3">B2.1 · B2.2 · 2× 48h</text>
     
 </svg>

@@ -5,13 +5,20 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
-const zipPath = path.resolve(rootDir, '..', 'Tech-Deutsch-Brand-Kit (1).zip');
+const zipCandidates = [
+  '../archives/Tech-Deutsch-Brand-Kit.zip',
+  '../Tech-Deutsch-Brand-Kit.zip',
+  '../Tech-Deutsch-Brand-Kit (1).zip',
+].map((rel) => path.resolve(rootDir, rel));
+
+const zipPath = zipCandidates.find((candidate) => fs.existsSync(candidate));
 const assetsDir = path.join(rootDir, 'src', 'assets');
 
-if (!fs.existsSync(zipPath)) {
-  console.error(`Missing brand kit archive: ${zipPath}`);
+if (!zipPath) {
+  console.error('Missing brand kit archive. Checked:\n' + zipCandidates.map((p) => `  - ${p}`).join('\n'));
   process.exit(1);
 }
+console.log(`Using brand kit archive: ${zipPath}`);
 
 const dirs = ['fonts', 'logos', 'graphics'].map((d) => path.join(assetsDir, d));
 for (const dir of dirs) {
@@ -63,11 +70,24 @@ const wanted = [
 // Notice case-insensitive filesystem on Windows: Voice.svg vs voice.svg would collide!
 // Mapping 02_Graphics/voice.svg -> graphics/icon-voice.svg keeps both cleanly!
 
+const photoConversions = [
+  { src: 'graphics/Conversation-01.png', dst: 'graphics/Conversation-01.jpg', size: 960, maxBytes: 160000 },
+  { src: 'graphics/Conversation-01.png', dst: 'graphics/Conversation-01-640.jpg', size: 640, maxBytes: 80000 },
+  { src: 'graphics/Conversation-02.png', dst: 'graphics/Conversation-02.jpg', size: 960, maxBytes: 160000 },
+  { src: 'graphics/Conversation-02.png', dst: 'graphics/Conversation-02-640.jpg', size: 640, maxBytes: 80000 },
+];
+const tempPngs = ['graphics/Conversation-01.png', 'graphics/Conversation-02.png'];
+
 const manifestPath = path.join(rootDir, 'scripts', '.extract-manifest.json');
-fs.writeFileSync(manifestPath, JSON.stringify({ zipPath, assetsDir, wanted }, null, 2), 'utf8');
+fs.writeFileSync(
+  manifestPath,
+  JSON.stringify({ zipPath, assetsDir, wanted, photoConversions, tempPngs }, null, 2),
+  'utf8'
+);
 
 const psScript = `
 Add-Type -AssemblyName System.IO.Compression.FileSystem
+Add-Type -AssemblyName System.Drawing
 $m = Get-Content -Raw -Encoding UTF8 '${manifestPath.replace(/'/g, "''")}' | ConvertFrom-Json
 $zip = [System.IO.Compression.ZipFile]::OpenRead($m.zipPath)
 $missing = @()
@@ -100,6 +120,74 @@ if ($missing.Count -gt 0) {
   Write-Error ("Missing entries: " + ($missing -join ", "))
   exit 1
 }
+
+$jpegCodec = [System.Drawing.Imaging.ImageCodecInfo]::GetImageEncoders() | Where-Object { $_.MimeType -eq 'image/jpeg' } | Select-Object -First 1
+$qualities = @(84, 82, 80, 78, 76, 74, 70, 66, 62)
+
+foreach ($job in $m.photoConversions) {
+  $srcPath = Join-Path $m.assetsDir $job.src
+  $dstPath = Join-Path $m.assetsDir $job.dst
+  $orig = [System.Drawing.Image]::FromFile($srcPath)
+  try {
+    $bmp = New-Object System.Drawing.Bitmap([int]$job.size, [int]$job.size, [System.Drawing.Imaging.PixelFormat]::Format24bppRgb)
+    try {
+      $g = [System.Drawing.Graphics]::FromImage($bmp)
+      try {
+        $g.CompositingQuality = [System.Drawing.Drawing2D.CompositingQuality]::HighQuality
+        $g.InterpolationMode  = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+        $g.SmoothingMode      = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
+        $g.PixelOffsetMode    = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
+        $attrs = New-Object System.Drawing.Imaging.ImageAttributes
+        try {
+          $attrs.SetWrapMode([System.Drawing.Drawing2D.WrapMode]::TileFlipXY)
+          $destRect = New-Object System.Drawing.Rectangle(0, 0, [int]$job.size, [int]$job.size)
+          $g.DrawImage($orig, $destRect, 0, 0, $orig.Width, $orig.Height, [System.Drawing.GraphicsUnit]::Pixel, $attrs)
+        } finally {
+          $attrs.Dispose()
+        }
+      } finally {
+        $g.Dispose()
+      }
+      $chosenQ = 84
+      foreach ($q in $qualities) {
+        $ep = New-Object System.Drawing.Imaging.EncoderParameters(1)
+        $ep.Param[0] = New-Object System.Drawing.Imaging.EncoderParameter([System.Drawing.Imaging.Encoder]::Quality, [int64]$q)
+        try {
+          $bmp.Save($dstPath, $jpegCodec, $ep)
+        } finally {
+          $ep.Dispose()
+        }
+        $chosenQ = $q
+        if ((Get-Item $dstPath).Length -le [int]$job.maxBytes) { break }
+      }
+      $bytes = (Get-Item $dstPath).Length
+      if ($bytes -gt [int]$job.maxBytes) {
+        throw "Optimized JPG exceeded limit: $($job.dst) ($bytes > $($job.maxBytes) bytes)"
+      }
+      $chk = [System.Drawing.Image]::FromFile($dstPath)
+      try {
+        if ($chk.Width -ne [int]$job.size -or $chk.Height -ne [int]$job.size) {
+          throw "Dimension mismatch for $($job.dst): $($chk.Width)x$($chk.Height)"
+        }
+        Write-Output ("Optimized {0}: {1}x{2} q={3} bytes={4}" -f $job.dst, $chk.Width, $chk.Height, $chosenQ, $bytes)
+      } finally {
+        $chk.Dispose()
+      }
+    } finally {
+      $bmp.Dispose()
+    }
+  } finally {
+    $orig.Dispose()
+  }
+}
+
+foreach ($relPng in $m.tempPngs) {
+  $pngPath = Join-Path $m.assetsDir $relPng
+  if (Test-Path $pngPath) {
+    Remove-Item -Path $pngPath -Force
+    Write-Output "Removed temporary PNG: $relPng"
+  }
+}
 `;
 
 try {
@@ -109,11 +197,31 @@ try {
   if (fs.existsSync(manifestPath)) fs.unlinkSync(manifestPath);
 }
 
+const tempPngSet = new Set(tempPngs);
 for (const item of wanted) {
+  if (tempPngSet.has(item.dest)) continue;
   const full = path.join(assetsDir, item.dest);
   if (!fs.existsSync(full) || fs.statSync(full).size === 0) {
     console.error(`Validation failed for ${item.dest}`);
     process.exit(1);
   }
 }
-console.log('All extracted assets verified non-empty.');
+for (const job of photoConversions) {
+  const full = path.join(assetsDir, job.dst);
+  if (!fs.existsSync(full)) {
+    console.error(`Missing optimized JPG: ${job.dst}`);
+    process.exit(1);
+  }
+  const size = fs.statSync(full).size;
+  if (size === 0 || size > job.maxBytes) {
+    console.error(`Invalid JPG size for ${job.dst}: ${size} bytes (max ${job.maxBytes})`);
+    process.exit(1);
+  }
+}
+for (const relPng of tempPngs) {
+  if (fs.existsSync(path.join(assetsDir, relPng))) {
+    console.error(`Temporary PNG was not removed: ${relPng}`);
+    process.exit(1);
+  }
+}
+console.log('All extracted assets and optimized JPGs verified.');

@@ -21,7 +21,7 @@ export function renderArticlesIndexPage(t) {
           </div>
           <h2><a href="${esc(url)}">${esc(a.title)}</a></h2>
           <p>${esc(a.excerpt)}</p>
-          <a href="${esc(url)}">${esc(p.readMore)} →</a>
+          <a href="${esc(url)}">${esc(p.readMore)} <span class="td-arrow-dir" aria-hidden="true">${lang === 'ar' ? '←' : '→'}</span></a>
         </div>
       </article>`;
     })

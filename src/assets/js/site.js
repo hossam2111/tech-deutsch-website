@@ -288,7 +288,6 @@
       btn.classList.toggle('is-saved', saved);
       btn.setAttribute('aria-pressed', String(saved));
       btn.setAttribute('aria-label', saved ? copy.savedAria : copy.saveAria);
-      btn.textContent = saved ? '♥' : '♡';
     }
     syncBtn();
     btn.addEventListener('click', function () {

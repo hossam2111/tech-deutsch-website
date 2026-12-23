@@ -1,4 +1,4 @@
-import { siteConfig } from '../data/site-config.js';
+import { siteConfig, configuredUrl, getRegisterHref } from '../data/site-config.js';
 import { courses } from '../data/courses.js';
 import { services } from '../data/services.js';
 import { articles } from '../data/articles.js';
@@ -19,7 +19,15 @@ export function localeHref(lang, subPath = '/') {
   return `${prefix}${normalized}`;
 }
 
-export function renderLayout({ t, pageTitle, description, routePath = '/', bodyHtml, ogImage = '/assets/graphics/Conversation-01.png' }) {
+export function renderLayout({
+  t,
+  pageTitle,
+  description,
+  routePath = '/',
+  bodyHtml,
+  ogImage = '/assets/graphics/Conversation-01.jpg',
+  hasRegister = true,
+}) {
   const lang = t.lang;
   const dir = t.dir;
   const logoSrc = lang === 'ar' ? '/assets/logos/TD-ar-OnDark.svg' : '/assets/logos/TD-en-OnDark.svg';
@@ -32,6 +40,12 @@ export function renderLayout({ t, pageTitle, description, routePath = '/', bodyH
   const articlesUrl = localeHref(lang, '/articles/');
   const termsUrl = localeHref(lang, '/terms/');
   const privacyUrl = localeHref(lang, '/privacy-policy/');
+
+  const newsletterHref = configuredUrl(siteConfig.links.newsletterUrl);
+  const loginHref = configuredUrl(siteConfig.links.portalLogin);
+  const activeSocials = (siteConfig.links.socials || []).filter((s) => Boolean(configuredUrl(s.href)));
+  const registerHref = getRegisterHref(lang, hasRegister);
+  const registerExtAttrs = registerHref.startsWith('https://') ? ' target="_blank" rel="noopener noreferrer"' : '';
 
   const base = siteConfig.brand.siteUrl ? siteConfig.brand.siteUrl.replace(/\/$/, '') : '';
   const altLinks = ['ar', 'en', 'de']
@@ -87,12 +101,41 @@ export function renderLayout({ t, pageTitle, description, routePath = '/', bodyH
     linkedin: 'IN',
   };
 
-  const socialLinks = siteConfig.links.socials
-    .map(
-      (s) =>
-        `<a href="${esc(s.href)}" aria-label="${esc(s.label)}">${esc(socialGlyphs[s.id] || s.label.slice(0, 2))}</a>`
-    )
-    .join('');
+  const socialLinksHtml = activeSocials.length
+    ? `<div class="td-footer-social" role="group" aria-label="Social channels">
+          ${activeSocials
+            .map(
+              (s) =>
+                `<a href="${esc(configuredUrl(s.href))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(s.label)}">${esc(socialGlyphs[s.id] || s.label.slice(0, 2))}</a>`
+            )
+            .join('')}
+        </div>`
+    : '';
+
+  const newsletterNavHtml = newsletterHref
+    ? `<a class="td-subscribe-link" href="${esc(newsletterHref)}" target="_blank" rel="noopener noreferrer">${esc(t.nav.subscribe)}</a>`
+    : '';
+
+  const mobileLoginHtml = loginHref
+    ? `<a class="td-m-login" href="${esc(loginHref)}" target="_blank" rel="noopener noreferrer">${esc(t.nav.login)}</a>`
+    : '';
+
+  const desktopLoginHtml = loginHref
+    ? `<span class="td-nav-separator" aria-hidden="true"></span>
+        <a class="td-login-link" href="${esc(loginHref)}" target="_blank" rel="noopener noreferrer">${esc(t.nav.login)}</a>`
+    : '';
+
+  const footerNewsletterHtml = newsletterHref
+    ? `<div class="td-footer-newsletter">
+        <h2>${esc(t.footer.newsletterTitle)}</h2>
+        <p>${esc(t.footer.newsletterBody)}</p>
+        <a class="td-btn td-btn--amber" href="${esc(newsletterHref)}" target="_blank" rel="noopener noreferrer">${esc(t.footer.newsletterSubmit)}</a>
+      </div>`
+    : '';
+
+  const footerGridClass = newsletterHref
+    ? 'td-container td-footer-grid'
+    : 'td-container td-footer-grid td-footer-grid--compact';
 
   const langSwitcherItems = [
     { code: 'ar', label: 'العربية', short: 'AR' },
@@ -157,11 +200,11 @@ export function renderLayout({ t, pageTitle, description, routePath = '/', bodyH
           <a href="${esc(coursesUrl)}" aria-haspopup="true">${esc(t.nav.programs)} <span aria-hidden="true">⌄</span></a>
           <div class="td-nav-submenu">${courseMenuItems}</div>
         </div>
-        <a class="td-subscribe-link" href="#register">${esc(t.nav.subscribe)}</a>
+        ${newsletterNavHtml}
 
         <div class="td-mobile-actions">
-          <a class="td-m-login" href="${esc(siteConfig.links.portalLogin)}">${esc(t.nav.login)}</a>
-          <a class="td-m-register" href="#register">${esc(t.nav.register)}</a>
+          ${mobileLoginHtml}
+          <a class="td-m-register" href="${esc(registerHref)}"${registerExtAttrs}>${esc(t.nav.register)}</a>
         </div>
       </nav>
 
@@ -181,9 +224,8 @@ export function renderLayout({ t, pageTitle, description, routePath = '/', bodyH
 
         <button type="button" class="td-theme-toggle" data-theme-toggle aria-label="${esc(t.nav.switchTheme)}" aria-pressed="false">◐</button>
 
-        <span class="td-nav-separator" aria-hidden="true"></span>
-        <a class="td-login-link" href="${esc(siteConfig.links.portalLogin)}">${esc(t.nav.login)}</a>
-        <a class="td-register-link" href="#register">${esc(t.nav.register)}</a>
+        ${desktopLoginHtml}
+        <a class="td-register-link" href="${esc(registerHref)}"${registerExtAttrs}>${esc(t.nav.register)}</a>
       </div>
 
       <button type="button" class="td-mobile-toggle" aria-expanded="false" aria-controls="td-primary-nav" data-open-label="${esc(t.nav.openMenu)}" data-close-label="${esc(t.nav.closeMenu)}" aria-label="${esc(t.nav.openMenu)}">
@@ -197,15 +239,13 @@ export function renderLayout({ t, pageTitle, description, routePath = '/', bodyH
   </main>
 
   <footer class="td-footer">
-    <div class="td-container td-footer-grid">
+    <div class="${footerGridClass}">
       <div class="td-footer-brand">
         <a href="${esc(homeUrl)}">
           <img src="${logoSrc}" alt="Tech Deutsch" width="200" height="40">
         </a>
         <p>${esc(t.footer.tagline)}</p>
-        <div class="td-footer-social" role="group" aria-label="Social channels">
-          ${socialLinks}
-        </div>
+        ${socialLinksHtml}
       </div>
 
       <div>
@@ -236,15 +276,7 @@ export function renderLayout({ t, pageTitle, description, routePath = '/', bodyH
         </ul>
       </div>
 
-      <div class="td-footer-newsletter">
-        <h2>${esc(t.footer.newsletterTitle)}</h2>
-        <p>${esc(t.footer.newsletterBody)}</p>
-        <form class="td-footer-form" data-td-newsletter>
-          <input type="email" name="email" required placeholder="${esc(t.footer.newsletterPlaceholder)}" aria-label="${esc(t.footer.newsletterPlaceholder)}">
-          <button type="submit">${esc(t.footer.newsletterSubmit)}</button>
-        </form>
-        <p class="td-newsletter-msg" data-newsletter-msg hidden role="status"></p>
-      </div>
+      ${footerNewsletterHtml}
     </div>
 
     <div class="td-footer-legal">

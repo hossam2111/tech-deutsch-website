@@ -18,10 +18,33 @@ html.td-motion [data-td-reveal='in'] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
   html.td-motion [data-td-reveal] {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+  .td-btn:hover,
+  .td-pill-badge:hover,
+  .td-why-card:hover,
+  .td-course-card:hover,
+  .td-course-card:hover .td-course-image img,
+  .td-save-btn:hover,
+  .td-service-item:hover .td-service-icon,
+  .td-article-card:hover,
+  .td-register-form .td-submit-btn:hover,
+  .td-nav-submenu,
+  .td-language__list,
+  .td-consent,
+  .td-scroll-top {
+    transform: none !important;
   }
   html {
     scroll-behavior: auto;
@@ -61,6 +84,23 @@ html[dir='rtl'] .td-hero__bubble-chip {
   .td-footer-grid {
     grid-template-columns: 1.2fr repeat(4, 1fr) 1.1fr;
     gap: 20px;
+  }
+  .td-footer-grid--compact {
+    grid-template-columns: 1.3fr repeat(4, 1fr);
+    gap: 20px;
+  }
+  .td-course-intro-grid,
+  .td-course-visual-section,
+  .td-course-visual-section--reverse,
+  .td-service-intro-row,
+  .td-service-detail-row,
+  .td-about-story__grid {
+    gap: 40px;
+  }
+  .td-course-why-brand,
+  .td-service-benefits-brand {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 36px;
   }
 }
 
@@ -174,6 +214,32 @@ html[dir='rtl'] .td-hero__bubble-chip {
     color: var(--td-ink);
     background: var(--td-amber);
   }
+  html:not(.td-dark) .td-menu :is(a, button):focus-visible {
+    outline-color: var(--td-focus-ring-light);
+  }
+  html.td-dark .td-menu {
+    background: var(--td-ink-deep);
+    color: var(--td-white);
+  }
+  html.td-dark .td-menu > a,
+  html.td-dark .td-nav-dropdown > a {
+    color: var(--td-white);
+    border-bottom-color: rgba(223, 231, 255, 0.14);
+  }
+  html.td-dark .td-nav-submenu {
+    background: var(--td-ink);
+    color: var(--td-white);
+  }
+  html.td-dark .td-nav-submenu a {
+    color: var(--td-white);
+  }
+  html.td-dark .td-mobile-actions {
+    border-top-color: rgba(223, 231, 255, 0.14);
+  }
+  html.td-dark .td-mobile-actions .td-m-login {
+    color: var(--td-white);
+    border-color: rgba(223, 231, 255, 0.3);
+  }
 
   /* Grid Collapses */
   .td-hero {
@@ -186,9 +252,42 @@ html[dir='rtl'] .td-hero__bubble-chip {
   .td-register-grid,
   .td-detail-grid,
   .td-contact-grid,
-  .td-purpose-grid {
+  .td-purpose-grid,
+  .td-course-intro-grid,
+  .td-course-visual-section,
+  .td-course-visual-section--reverse,
+  .td-course-why-brand,
+  .td-service-intro-row,
+  .td-service-detail-row,
+  .td-service-benefits-brand,
+  .td-about-story__grid {
     grid-template-columns: 1fr;
-    gap: 36px;
+    gap: 32px;
+  }
+  .td-course-visual-section,
+  .td-service-intro-row,
+  .td-service-detail-row {
+    padding: 48px 0;
+  }
+  .td-course-why,
+  .td-service-benefits-row,
+  .td-about-story {
+    padding: 56px 0;
+  }
+  .td-course-why-brand img,
+  .td-service-benefits-brand img {
+    max-width: 220px;
+  }
+  .td-course-why .td-detail-list,
+  .td-service-benefits-row .td-detail-list {
+    grid-template-columns: 1fr;
+  }
+  .td-service-hero-shell {
+    min-height: 380px;
+    padding: 104px 0 40px;
+  }
+  .td-service-hero-card {
+    padding: 28px 24px;
   }
   .td-hero__visual {
     order: -1;
@@ -221,7 +320,8 @@ html[dir='rtl'] .td-hero__bubble-chip {
   .td-faq-grid {
     grid-template-columns: 1fr;
   }
-  .td-footer-grid {
+  .td-footer-grid,
+  .td-footer-grid--compact {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .td-footer-brand,
@@ -245,6 +345,14 @@ html[dir='rtl'] .td-hero__bubble-chip {
 .td-register-grid > *,
 .td-contact-grid > *,
 .td-detail-grid > *,
+.td-course-intro-grid > *,
+.td-course-visual-section > *,
+.td-course-visual-section--reverse > *,
+.td-course-why-brand > *,
+.td-service-intro-row > *,
+.td-service-detail-row > *,
+.td-service-benefits-brand > *,
+.td-about-story__grid > *,
 .td-courses-panel,
 .td-courses-head > * {
   min-width: 0;
@@ -324,7 +432,65 @@ html[dir='rtl'] .td-hero__bubble-chip {
     padding: 12px 22px;
     border-radius: 20px;
   }
-  .td-footer-grid {
+  .td-detail-cover--course {
+    padding: 78px 0 0;
+  }
+  .td-detail-cover--course .td-detail-cover__media {
+    border-radius: 14px 14px 0 0;
+  }
+  .td-course-intro {
+    padding: 36px 0 44px;
+  }
+  .td-course-intro .td-detail-pill-title {
+    margin-bottom: 28px;
+  }
+  .td-course-visual-section,
+  .td-course-visual-section--reverse,
+  .td-service-intro-row,
+  .td-service-detail-row {
+    padding: 40px 0;
+    gap: 24px;
+  }
+  .td-course-why,
+  .td-service-benefits-row,
+  .td-about-story {
+    padding: 48px 0;
+  }
+  .td-course-why-brand,
+  .td-service-benefits-brand {
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+  .td-course-why-brand img,
+  .td-service-benefits-brand img {
+    max-width: 180px;
+  }
+  .td-course-contact-buttons {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .td-course-contact-buttons .td-btn {
+    width: 100%;
+  }
+  .td-service-hero-shell {
+    min-height: 320px;
+    padding: 94px 0 32px;
+  }
+  .td-service-hero-card {
+    padding: 22px 18px;
+    border-radius: 20px;
+  }
+  .td-about-story__media {
+    padding: 10px;
+  }
+  .td-about-story__media img {
+    border-radius: 20px 96px 20px 20px;
+  }
+  html[dir='rtl'] .td-about-story__media img {
+    border-radius: 96px 20px 20px 20px;
+  }
+  .td-footer-grid,
+  .td-footer-grid--compact {
     grid-template-columns: 1fr;
   }
   .td-consent__actions {

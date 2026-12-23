@@ -1,17 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img">
+  <title>Goethe · Telc · ÖSD</title>
   <rect width="1200" height="675" fill="#C9F1E3"/>
   
-    <g opacity="0.12"><circle cx="840" cy="440" r="4" fill="#132C3D"/><circle cx="880" cy="440" r="4" fill="#132C3D"/><circle cx="920" cy="440" r="4" fill="#132C3D"/><circle cx="960" cy="440" r="4" fill="#132C3D"/><circle cx="1000" cy="440" r="4" fill="#132C3D"/><circle cx="1040" cy="440" r="4" fill="#132C3D"/><circle cx="1080" cy="440" r="4" fill="#132C3D"/><circle cx="1120" cy="440" r="4" fill="#132C3D"/><circle cx="840" cy="480" r="4" fill="#132C3D"/><circle cx="880" cy="480" r="4" fill="#132C3D"/><circle cx="920" cy="480" r="4" fill="#132C3D"/><circle cx="960" cy="480" r="4" fill="#132C3D"/><circle cx="1000" cy="480" r="4" fill="#132C3D"/><circle cx="1040" cy="480" r="4" fill="#132C3D"/><circle cx="1080" cy="480" r="4" fill="#132C3D"/><circle cx="1120" cy="480" r="4" fill="#132C3D"/><circle cx="840" cy="520" r="4" fill="#132C3D"/><circle cx="880" cy="520" r="4" fill="#132C3D"/><circle cx="920" cy="520" r="4" fill="#132C3D"/><circle cx="960" cy="520" r="4" fill="#132C3D"/><circle cx="1000" cy="520" r="4" fill="#132C3D"/><circle cx="1040" cy="520" r="4" fill="#132C3D"/><circle cx="1080" cy="520" r="4" fill="#132C3D"/><circle cx="1120" cy="520" r="4" fill="#132C3D"/><circle cx="840" cy="560" r="4" fill="#132C3D"/><circle cx="880" cy="560" r="4" fill="#132C3D"/><circle cx="920" cy="560" r="4" fill="#132C3D"/><circle cx="960" cy="560" r="4" fill="#132C3D"/><circle cx="1000" cy="560" r="4" fill="#132C3D"/><circle cx="1040" cy="560" r="4" fill="#132C3D"/><circle cx="1080" cy="560" r="4" fill="#132C3D"/><circle cx="1120" cy="560" r="4" fill="#132C3D"/></g>
+    <circle cx="1010" cy="180" r="210" fill="#FFFFFF" opacity="0.42"/>
+    <g opacity="0.12"><circle cx="832" cy="444" r="4" fill="#132C3D"/><circle cx="872" cy="444" r="4" fill="#132C3D"/><circle cx="912" cy="444" r="4" fill="#132C3D"/><circle cx="952" cy="444" r="4" fill="#132C3D"/><circle cx="992" cy="444" r="4" fill="#132C3D"/><circle cx="1032" cy="444" r="4" fill="#132C3D"/><circle cx="1072" cy="444" r="4" fill="#132C3D"/><circle cx="1112" cy="444" r="4" fill="#132C3D"/><circle cx="832" cy="484" r="4" fill="#132C3D"/><circle cx="872" cy="484" r="4" fill="#132C3D"/><circle cx="912" cy="484" r="4" fill="#132C3D"/><circle cx="952" cy="484" r="4" fill="#132C3D"/><circle cx="992" cy="484" r="4" fill="#132C3D"/><circle cx="1032" cy="484" r="4" fill="#132C3D"/><circle cx="1072" cy="484" r="4" fill="#132C3D"/><circle cx="1112" cy="484" r="4" fill="#132C3D"/><circle cx="832" cy="524" r="4" fill="#132C3D"/><circle cx="872" cy="524" r="4" fill="#132C3D"/><circle cx="912" cy="524" r="4" fill="#132C3D"/><circle cx="952" cy="524" r="4" fill="#132C3D"/><circle cx="992" cy="524" r="4" fill="#132C3D"/><circle cx="1032" cy="524" r="4" fill="#132C3D"/><circle cx="1072" cy="524" r="4" fill="#132C3D"/><circle cx="1112" cy="524" r="4" fill="#132C3D"/><circle cx="832" cy="564" r="4" fill="#132C3D"/><circle cx="872" cy="564" r="4" fill="#132C3D"/><circle cx="912" cy="564" r="4" fill="#132C3D"/><circle cx="952" cy="564" r="4" fill="#132C3D"/><circle cx="992" cy="564" r="4" fill="#132C3D"/><circle cx="1032" cy="564" r="4" fill="#132C3D"/><circle cx="1072" cy="564" r="4" fill="#132C3D"/><circle cx="1112" cy="564" r="4" fill="#132C3D"/></g>
     <g>
-    <rect x="72" y="66" width="360" height="48" rx="24" fill="#132C3D"/>
-    <text x="252" y="96.46000000000001" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="19" font-weight="400" letter-spacing="1.5" fill="#FFFFFF">SERVICE / EXAM PREP</text>
+    <rect x="72" y="64" width="304" height="48" rx="24" fill="#132C3D"/>
+    <text x="224" y="94.12" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="400" letter-spacing="1" fill="#FFFFFF">Goethe · Telc · ÖSD</text>
   </g>
-    <text x="72" y="268" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="82" font-weight="700" fill="#132C3D">Structured</text>
-    <text x="72" y="360" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="82" font-weight="700" fill="#2855D9">exam practice.</text>
-    <rect x="72" y="428" width="600" height="80" rx="20" fill="#FFFFFF"/>
-    <text x="108" y="479" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#132C3D">Goethe · Telc · ÖSD · Task Feedback</text>
-    <g transform="translate(910,200) scale(1.9)">
+    <g>
+    <rect x="392" y="64" width="148" height="48" rx="24" fill="#FFFFFF"/>
+    <text x="466" y="94.46000000000001" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="19" font-weight="400" letter-spacing="1" fill="#132C3D">B1–B2</text>
+  </g>
+    <text x="68" y="256" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="82" font-weight="700" letter-spacing="-2" fill="#132C3D">Sprechen ·</text>
+    <text x="68" y="348" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="82" font-weight="700" letter-spacing="-2" fill="#2855D9">Schreiben · Hören</text>
+    <rect x="78" y="426" width="664" height="86" rx="20" fill="#132C3D" opacity="0.1"/>
+    <rect x="72" y="418" width="664" height="86" rx="20" fill="#FFFFFF"/>
+    <g>
+    <circle cx="118" cy="461" r="18" fill="#132C3D"/>
+    <path d="M109.36 461.6912L116.0992 467.912L127.072 455.384" fill="none" stroke="#C9F1E3" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+    <text x="154" y="472" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="700" fill="#132C3D">Standpunkt + Begründung</text>
+    <g transform="translate(72, 536)">
+      <rect x="0" y="0" width="170" height="58" rx="14" fill="#132C3D"/>
+      <text x="85" y="37" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="20" fill="#FFBF35">01 · Hören</text>
+      <rect x="188" y="0" width="198" height="58" rx="14" fill="#2855D9"/>
+      <text x="287" y="37" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="20" fill="#FFFFFF">02 · Sprechen</text>
+      <rect x="404" y="0" width="214" height="58" rx="14" fill="#FFFFFF"/>
+      <text x="511" y="37" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="20" fill="#132C3D">03 · Schreiben</text>
+    </g>
+    <g transform="translate(910,188) scale(1.98)">
     <path d="M3 3H55A42 42 0 0 1 55 87H44L20 101V87H3Z M19 22H73L64 38H54V68H37V38H19Z M64 60A8 8 0 1 0 80 60A8 8 0 1 0 64 60Z" fill="#132C3D" fill-rule="evenodd"/>
     <circle cx="72" cy="60" r="8" fill="#FFBF35"/>
   </g>

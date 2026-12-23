@@ -1,23 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img">
+  <title>01 · 02 · 03</title>
   <rect width="1200" height="675" fill="#F6F4EF"/>
   
     <rect x="0" y="0" width="1200" height="14" fill="#FFBF35"/>
+    <g opacity="0.08"><circle cx="74" cy="578" r="4" fill="#132C3D"/><circle cx="110" cy="578" r="4" fill="#132C3D"/><circle cx="146" cy="578" r="4" fill="#132C3D"/><circle cx="182" cy="578" r="4" fill="#132C3D"/><circle cx="218" cy="578" r="4" fill="#132C3D"/><circle cx="254" cy="578" r="4" fill="#132C3D"/><circle cx="290" cy="578" r="4" fill="#132C3D"/><circle cx="326" cy="578" r="4" fill="#132C3D"/><circle cx="362" cy="578" r="4" fill="#132C3D"/><circle cx="398" cy="578" r="4" fill="#132C3D"/><circle cx="434" cy="578" r="4" fill="#132C3D"/><circle cx="470" cy="578" r="4" fill="#132C3D"/><circle cx="74" cy="614" r="4" fill="#132C3D"/><circle cx="110" cy="614" r="4" fill="#132C3D"/><circle cx="146" cy="614" r="4" fill="#132C3D"/><circle cx="182" cy="614" r="4" fill="#132C3D"/><circle cx="218" cy="614" r="4" fill="#132C3D"/><circle cx="254" cy="614" r="4" fill="#132C3D"/><circle cx="290" cy="614" r="4" fill="#132C3D"/><circle cx="326" cy="614" r="4" fill="#132C3D"/><circle cx="362" cy="614" r="4" fill="#132C3D"/><circle cx="398" cy="614" r="4" fill="#132C3D"/><circle cx="434" cy="614" r="4" fill="#132C3D"/><circle cx="470" cy="614" r="4" fill="#132C3D"/></g>
     <g>
-    <rect x="72" y="66" width="392" height="48" rx="24" fill="#2855D9"/>
-    <text x="268" y="96.46000000000001" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="19" font-weight="400" letter-spacing="1.5" fill="#FFFFFF">SERVICE / STUDENT GUIDE</text>
+    <rect x="72" y="64" width="224" height="48" rx="24" fill="#2855D9"/>
+    <text x="184" y="94.46000000000001" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="19" font-weight="400" letter-spacing="1.4" fill="#FFFFFF">01 · 02 · 03</text>
   </g>
-    <text x="72" y="260" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="80" font-weight="700" fill="#132C3D">Ready for your</text>
-    <text x="72" y="352" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="80" font-weight="700" fill="#2855D9">first online class.</text>
-    <g transform="translate(72, 426)">
-      <rect x="0" y="0" width="290" height="92" rx="18" fill="#DFE7FF"/>
-      <text x="32" y="56" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="23" fill="#132C3D">01  TIMEZONE</text>
-      <rect x="314" y="0" width="290" height="92" rx="18" fill="#C9F1E3"/>
-      <text x="346" y="56" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="23" fill="#132C3D">02  AUDIO TEST</text>
-      <rect x="628" y="0" width="356" height="92" rx="18" fill="#132C3D"/>
-      <text x="664" y="56" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="23" fill="#FFBF35">03  ATTENDANCE NOTE</text>
+    <g>
+    <rect x="312" y="64" width="206" height="48" rx="24" fill="#132C3D"/>
+    <text x="415" y="94.12" text-anchor="middle" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="18" font-weight="400" letter-spacing="1.1" fill="#FFFFFF">CEFR A1–B2</text>
+  </g>
+    <text x="68" y="246" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="82" font-weight="700" letter-spacing="-2" fill="#132C3D">Wort · Satz ·</text>
+    <text x="68" y="338" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="82" font-weight="700" letter-spacing="-2" fill="#2855D9">Dialog.</text>
+    <g transform="translate(72, 412)">
+      <rect x="0" y="0" width="318" height="122" rx="22" fill="#DFE7FF"/>
+      <g>
+    <circle cx="52" cy="61" r="20" fill="none" stroke="#132C3D" stroke-width="3.2"/>
+    <path d="M52 49.8V61L60.4 66.2" fill="none" stroke="#2855D9" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+      <text x="92" y="54" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="18" fill="#2855D9">01</text>
+      <text x="92" y="84" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700" fill="#132C3D">Zeitzone</text>
+
+      <rect x="346" y="0" width="318" height="122" rx="22" fill="#C9F1E3"/>
+      <g transform="translate(384,47)">
+    <rect x="0" y="9" width="5" height="10" rx="2.5" fill="#132C3D"/>
+    <rect x="8" y="3" width="5" height="22" rx="2.5" fill="#132C3D"/>
+    <rect x="16" y="7" width="5" height="14" rx="2.5" fill="#132C3D"/>
+    <rect x="24" y="10" width="5" height="8" rx="2.5" fill="#132C3D"/>
+  </g>
+      <text x="438" y="54" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="18" fill="#132C3D">02</text>
+      <text x="438" y="84" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700" fill="#132C3D">Toncheck</text>
+
+      <rect x="692" y="0" width="364" height="122" rx="22" fill="#132C3D"/>
+      <g>
+    <circle cx="744" cy="61" r="20" fill="#FFBF35"/>
+    <path d="M734.4 61.768L741.888 68.68L754.08 54.76" fill="none" stroke="#132C3D" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+      <text x="784" y="54" font-family="'DM Mono', Consolas, 'Courier New', monospace" font-size="18" fill="#FFBF35">03</text>
+      <text x="784" y="84" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF">Du bist dran.</text>
     </g>
-    <g transform="translate(910,150) scale(1.85)">
+    <g transform="translate(910,144) scale(1.88)">
     <path d="M3 3H55A42 42 0 0 1 55 87H44L20 101V87H3Z M19 22H73L64 38H54V68H37V38H19Z M64 60A8 8 0 1 0 80 60A8 8 0 1 0 64 60Z" fill="#2855D9" fill-rule="evenodd"/>
     <circle cx="72" cy="60" r="8" fill="#FFBF35"/>
   </g>

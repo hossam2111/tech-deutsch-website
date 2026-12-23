@@ -19,20 +19,22 @@ export const siteConfig = {
     siteUrl: '',
   },
   // Replace placeholders with verified, admin-owned official channels before launch.
+  // Empty strings and '#register' placeholders are automatically hidden by configuredUrl().
   links: {
     whatsappBase: 'https://wa.me/', // e.g. 'https://wa.me/49XXXXXXXXXX'
     whatsappNumber: '',             // digits only without '+' once approved
-    telegramChannel: '#register',   // e.g. 'https://t.me/YourVerifiedChannel'
-    portalLogin: '#register',       // e.g. student LMS login URL once owned
-    portalRegister: '#register',    // e.g. registration portal URL once owned
+    telegramChannel: '#register',   // placeholder — e.g. 'https://t.me/YourVerifiedChannel'
+    newsletterUrl: '',              // optional hosted signup URL (https://...) once approved
+    portalLogin: '#register',       // placeholder — e.g. student LMS login URL (https://...) once owned
+    portalRegister: '#register',    // placeholder — e.g. registration portal URL (https://...) once owned
     contactEmail: '',               // e.g. independent admin-owned email
     socials: [
-      { id: 'telegram', label: 'Telegram', href: '#register' },
-      { id: 'instagram', label: 'Instagram', href: '#register' },
-      { id: 'facebook', label: 'Facebook', href: '#register' },
-      { id: 'youtube', label: 'YouTube', href: '#register' },
-      { id: 'tiktok', label: 'TikTok', href: '#register' },
-      { id: 'linkedin', label: 'LinkedIn', href: '#register' },
+      { id: 'telegram', label: 'Telegram', href: '#register' },   // placeholder
+      { id: 'instagram', label: 'Instagram', href: '#register' }, // placeholder
+      { id: 'facebook', label: 'Facebook', href: '#register' },   // placeholder
+      { id: 'youtube', label: 'YouTube', href: '#register' },     // placeholder
+      { id: 'tiktok', label: 'TikTok', href: '#register' },       // placeholder
+      { id: 'linkedin', label: 'LinkedIn', href: '#register' },   // placeholder
     ],
   },
   // Countries/markets aligned with Brand Book p.04 — used ONLY for timezone & quote currency inquiry.
@@ -81,3 +83,49 @@ export const siteConfig = {
     },
   ],
 };
+
+/**
+ * Returns a cleaned https: URL string when valid and safe, or '' for empty/placeholder/retired values.
+ */
+export function configuredUrl(raw) {
+  const value = String(raw ?? '').trim();
+  if (!value || value.startsWith('#')) return '';
+  let parsed;
+  try {
+    parsed = new URL(value);
+  } catch {
+    return '';
+  }
+  if (parsed.protocol !== 'https:') return '';
+  if (parsed.hostname.toLowerCase().includes('techdeutsch.com')) return '';
+  return parsed.href;
+}
+
+/**
+ * Returns digits-only WhatsApp number when configured (>= 7 digits), else ''.
+ */
+export function configuredWhatsapp() {
+  const digits = String(siteConfig.links.whatsappNumber ?? '').replace(/\D+/g, '');
+  return digits.length >= 7 ? digits : '';
+}
+
+/**
+ * Returns the primary verified messaging channel URL (WhatsApp first, then Telegram), else ''.
+ */
+export function configuredChannelHref() {
+  const wa = configuredWhatsapp();
+  if (wa) return `https://wa.me/${wa}`;
+  return configuredUrl(siteConfig.links.telegramChannel) || '';
+}
+
+/**
+ * Returns the registration CTA href: external portal URL if configured, '#register' if present on page,
+ * or the localized contact page '#register' anchor otherwise.
+ */
+export function getRegisterHref(lang, hasRegisterOnPage = true) {
+  const portal = configuredUrl(siteConfig.links.portalRegister);
+  if (portal) return portal;
+  if (hasRegisterOnPage) return '#register';
+  const prefix = lang === 'ar' ? '' : `/${lang}`;
+  return `${prefix}/contact/#register`;
+}

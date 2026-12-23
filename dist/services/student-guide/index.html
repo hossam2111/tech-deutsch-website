@@ -50,10 +50,10 @@
           <a href="../../courses/index.html" aria-haspopup="true">البرامج <span aria-hidden="true">⌄</span></a>
           <div class="td-nav-submenu"><a href="../../courses/core-a1/index.html">المسار الأساسي A1</a><a href="../../courses/core-a2/index.html">المسار الأساسي A2</a><a href="../../courses/core-b1/index.html">المسار الأساسي B1</a><a href="../../courses/core-b2/index.html">المسار الأساسي B2 (وحدتان: B2.1 / B2.2)</a><a href="../../courses/speaking-lab/index.html">نادي المحادثة المستقل (Speaking Lab)</a><a href="../../courses/private-3/index.html">المجموعة الخاصة (TD Private 3)</a><a href="../../courses/exam-prep/index.html">التحضير للامتحان (TD Exam Prep)</a><a href="../../courses/deutsch-im-alltag/index.html">الألمانية في الحياة اليومية (Deutsch im Alltag)</a></div>
         </div>
-        <a class="td-subscribe-link" href="#register">اشترك</a>
+        
 
         <div class="td-mobile-actions">
-          <a class="td-m-login" href="#register">دخول الطالب</a>
+          
           <a class="td-m-register" href="#register">سجّل اهتمامك</a>
         </div>
       </nav>
@@ -74,8 +74,7 @@
 
         <button type="button" class="td-theme-toggle" data-theme-toggle aria-label="تبديل الوضع الليلي" aria-pressed="false">◐</button>
 
-        <span class="td-nav-separator" aria-hidden="true"></span>
-        <a class="td-login-link" href="#register">دخول الطالب</a>
+        
         <a class="td-register-link" href="#register">سجّل اهتمامك</a>
       </div>
 
@@ -87,49 +86,65 @@
 
   <main id="main-content">
     
-    <section class="td-detail-cover">
-      <div class="td-container">
-        <div class="td-detail-cover__media">
-          <img src="../../assets/banners/student-guide.svg" alt="دليل الطالب وإفادة الحضور" width="1200" height="675">
+    <!-- Section 1: Service Hero Shell -->
+    <section class="td-service-hero-shell">
+      <img class="td-service-hero-media" src="../../assets/banners/student-guide.svg" alt="دليل الطالب وإفادة الحضور" width="1200" height="675" fetchpriority="high">
+      <div class="td-service-hero-shade" aria-hidden="true"></div>
+      <div class="td-container td-service-hero-content">
+        <div class="td-service-hero-card">
+          <div class="td-detail-breadcrumb">
+            <a href="../../index.html">Tech Deutsch</a>
+            <span aria-hidden="true">/</span>
+            <a href="../../index.html#services">خدماتنا</a>
+          </div>
+          <span class="td-delivery-pill">أونلاين فقط</span>
+          <h1>دليل الطالب وإفادة الحضور</h1>
+          <a class="td-btn td-btn--amber" href="#register">سجّل اهتمامك</a>
         </div>
       </div>
     </section>
 
-    <div class="td-detail-title-band">
-      <div class="td-container">
-        <div class="td-detail-breadcrumb">
-          <a href="../../index.html">Tech Deutsch</a>
-          <span aria-hidden="true">/</span>
-          <a href="../../index.html#services">خدماتنا</a>
-        </div>
-        <h1 class="td-detail-pill-title">دليل الطالب وإفادة الحضور</h1>
+    <!-- Section 2: Service Intro Row -->
+    <section class="td-service-intro-row td-container">
+      <div class="td-service-intro-visual">
+        <img src="../../assets/graphics/visual-service-intro.svg" alt="" aria-hidden="true" width="800" height="600" loading="lazy">
       </div>
-    </div>
-
-    <section class="td-detail-section">
-      <div class="td-container" style="max-width:960px">
-        <div class="td-detail-box" style="text-align:center">
-          <span class="td-delivery-pill" style="margin-bottom:14px">أونلاين فقط</span>
-          <p style="font-size:1.1rem;font-weight:700;margin:0 0 12px">خطوات واضحة من اختيار الكورس ومراجعة الشروط إلى دخول أول حصة أونلاين وتوثيق الحضور الفعلي.</p>
-          <p style="margin:0 0 22px;color:var(--td-text-muted)">نجهّز لكل متعلّم مسجل دليل بداية واضح يشمل ضبط التوقيت واختبار الصوت والميكروفون وخصوصية المجموعة، إضافةً إلى إفادة حضور رسمية تُوثّق الساعات الفعلية عند الطلب.</p>
-          <div class="td-highlight-banner">احتفظ برابط الحصة لنفسك ولا تنشره، وتأكّد دومًا من أن التواصل عبر حساب الإدارة المعتمد.</div>
+      <div class="td-service-intro-copy">
+        <span class="td-delivery-pill">أونلاين فقط</span>
+        <p class="td-service-lead">خطوات واضحة من اختيار الكورس ومراجعة الشروط إلى دخول أول حصة أونلاين وتوثيق الحضور الفعلي.</p>
+        <p>نجهّز لكل متعلّم مسجل دليل بداية واضح يشمل ضبط التوقيت واختبار الصوت والميكروفون وخصوصية المجموعة، إضافةً إلى إفادة حضور رسمية تُوثّق الساعات الفعلية عند الطلب.</p>
+        <div class="td-highlight-banner">احتفظ برابط الحصة لنفسك ولا تنشره، وتأكّد دومًا من أن التواصل عبر حساب الإدارة المعتمد.</div>
+        <div class="td-course-contact-buttons">
+          <a class="td-btn td-btn--signal" href="#register">سجّل اهتمامك</a>
+          
         </div>
       </div>
     </section>
 
-    <section class="td-detail-section td-detail-section--alt">
-      <div class="td-container td-detail-grid">
-        <div class="td-detail-box">
-          <h2>ماذا يتسلّم المتعلّم؟</h2>
-          <ul class="td-detail-list"><li>دليل البداية: مراجعة المجموعة، الشروط المكتوبة، وطريقة الدخول الخاصة.</li><li>قائمة فحص قبل الحصة: التوقيت، السماعة، الميكروفون، وجملة تجريبية.</li><li>ملاحظة شخصية موجزة تُحدّد المهمة ومقدار المساعدة والمحاولة التالية.</li><li>إفادة حضور (Teilnahmebestätigung) بالساعات الفعلية فقط.</li></ul>
-        </div>
-        <div class="td-detail-box">
-          <h2>ضوابط الخصوصية والدعم</h2>
-          <ul class="td-detail-list"><li>لا نطلب كلمة السر أو رمز التحقق من أي طالب.</li><li>لا ننشر اسم الطالب أو رسالته أو صوته في القناة العامة.</li><li>توثّق إفادة الحضور الساعات الفعلية ولا تمنح شهادة مستوى لغوي.</li></ul>
-        </div>
+    <!-- Section 3: Service Detail Row -->
+    <section class="td-service-detail-row td-container">
+      <div class="td-service-detail-copy">
+        <h2>ماذا يتسلّم المتعلّم؟</h2>
+        <ul class="td-detail-list"><li>دليل البداية: مراجعة المجموعة، الشروط المكتوبة، وطريقة الدخول الخاصة.</li><li>قائمة فحص قبل الحصة: التوقيت، السماعة، الميكروفون، وجملة تجريبية.</li><li>ملاحظة شخصية موجزة تُحدّد المهمة ومقدار المساعدة والمحاولة التالية.</li><li>إفادة حضور (Teilnahmebestätigung) بالساعات الفعلية فقط.</li></ul>
+      </div>
+      <div class="td-service-detail-visual">
+        <img src="../../assets/graphics/visual-service-detail.svg" alt="" aria-hidden="true" width="800" height="640" loading="lazy">
       </div>
     </section>
 
+    <!-- Section 4: Service Benefits Brand Lockup -->
+    <section class="td-service-benefits-row td-container">
+      <div class="td-service-benefits-brand">
+        <img class="td-logo-light" src="../../assets/logos/TD-ar-Primary.svg" alt="Tech Deutsch" width="260" height="60" loading="lazy">
+        <img class="td-logo-dark" src="../../assets/logos/TD-ar-OnDark.svg" alt="" aria-hidden="true" width="260" height="60" loading="lazy">
+      </div>
+      <div class="td-service-benefits-copy">
+        <h2>ضوابط الخصوصية والدعم</h2>
+        <ul class="td-detail-list"><li>لا نطلب كلمة السر أو رمز التحقق من أي طالب.</li><li>لا ننشر اسم الطالب أو رسالته أو صوته في القناة العامة.</li><li>توثّق إفادة الحضور الساعات الفعلية ولا تمنح شهادة مستوى لغوي.</li></ul>
+      </div>
+    </section>
+
+    <!-- Section 5: Centered Registration Card -->
     <section class="td-register" id="register">
       <div class="td-container">
         <div class="td-register-card td-register-card--solo">
@@ -196,7 +211,7 @@
       <pre></pre>
       <div class="td-form-result__actions">
         <button type="button" class="td-btn td-btn--signal" data-copy-msg>نسخ الرسالة</button>
-        <a class="td-btn td-btn--outline-ink" href="#register" data-channel-link data-wa-number="">فتح القناة الرسمية</a>
+        
       </div>
     </div>
   </div>
@@ -206,15 +221,13 @@
   </main>
 
   <footer class="td-footer">
-    <div class="td-container td-footer-grid">
+    <div class="td-container td-footer-grid td-footer-grid--compact">
       <div class="td-footer-brand">
         <a href="../../index.html">
           <img src="../../assets/logos/TD-ar-OnDark.svg" alt="Tech Deutsch" width="200" height="40">
         </a>
         <p>أكاديمية لتعليم الألمانية للناطقين بالعربية أونلاين فقط. الألمانية بصوتك.</p>
-        <div class="td-footer-social" role="group" aria-label="Social channels">
-          <a href="#register" aria-label="Telegram">TG</a><a href="#register" aria-label="Instagram">IG</a><a href="#register" aria-label="Facebook">FB</a><a href="#register" aria-label="YouTube">YT</a><a href="#register" aria-label="TikTok">TT</a><a href="#register" aria-label="LinkedIn">IN</a>
-        </div>
+        
       </div>
 
       <div>
@@ -245,15 +258,7 @@
         </ul>
       </div>
 
-      <div class="td-footer-newsletter">
-        <h2>ابقَ على اطّلاع</h2>
-        <p>اشترك لتصلك إشعارات الدفعات الجديدة عند اعتمادها فقط. يمكنك الإلغاء في أي وقت.</p>
-        <form class="td-footer-form" data-td-newsletter>
-          <input type="email" name="email" required placeholder="أدخل بريدك الإلكتروني" aria-label="أدخل بريدك الإلكتروني">
-          <button type="submit">اشترك</button>
-        </form>
-        <p class="td-newsletter-msg" data-newsletter-msg hidden role="status"></p>
-      </div>
+      
     </div>
 
     <div class="td-footer-legal">

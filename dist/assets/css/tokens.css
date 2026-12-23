@@ -74,7 +74,12 @@
   --td-bg: #F6F4EF;
   --td-surface: #FFFFFF;
   --td-surface-alt: #FFFFFF;
+  --td-surface-elevated: #FFFFFF;
+  --td-dropdown-bg: #FFFFFF;
   --td-card-bg: #F6F4EF;
+  --td-input-bg: rgba(255, 255, 255, 0.08);
+  --td-focus-ring: #FFBF35;
+  --td-focus-ring-light: #2855D9;
   --td-text: #132C3D;
   --td-text-muted: #345369;
   --td-heading-accent: #2855D9;
@@ -102,7 +107,11 @@ html.td-dark {
   --td-bg: #0B1923;
   --td-surface: #102432;
   --td-surface-alt: #132C3D;
+  --td-surface-elevated: #163246;
+  --td-dropdown-bg: #132C3D;
   --td-card-bg: #163246;
+  --td-focus-ring: #FFBF35;
+  --td-focus-ring-light: #FFBF35;
   --td-text: #F6F4EF;
   --td-text-muted: #C4D2DD;
   --td-border: rgba(223, 231, 255, 0.18);
