@@ -172,10 +172,17 @@ export function renderRegisterFormCard(t, { selectedSlug = '', solo = false } = 
             <select name="country" required>
               <option value="">${esc(r.countryPlaceholder)}</option>
               ${countryOpts}
+              <option value="__other__">${esc(r.countryOtherOption)}</option>
             </select>
           </span>
         </label>
       </div>
+
+      <label data-country-other-wrap hidden>${esc(r.countryOtherLabel)}
+        <span class="td-input-wrap">
+          <input type="text" name="countryOther" placeholder="${esc(r.countryOtherPlaceholder)}" autocomplete="country-name">
+        </span>
+      </label>
 
       <div class="td-form-row">
         <label>${esc(r.programLabel)}

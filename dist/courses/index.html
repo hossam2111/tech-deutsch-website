@@ -474,10 +474,17 @@
             <select name="country" required>
               <option value="">اختر بلد الإقامة</option>
               <option value="مصر (EET / EEST)">مصر — EET / EEST</option><option value="سوريا (AST (UTC+3))">سوريا — AST (UTC+3)</option><option value="العراق (AST (UTC+3))">العراق — AST (UTC+3)</option><option value="الجزائر (CET (UTC+1))">الجزائر — CET (UTC+1)</option><option value="الإمارات والخليج (GST (UTC+4))">الإمارات والخليج — GST (UTC+4)</option><option value="ألمانيا وأوروبا (CET / CEST)">ألمانيا وأوروبا — CET / CEST</option>
+              <option value="__other__">دولة أخرى</option>
             </select>
           </span>
         </label>
       </div>
+
+      <label data-country-other-wrap hidden>اكتب بلد الإقامة
+        <span class="td-input-wrap">
+          <input type="text" name="countryOther" placeholder="مثال: الأردن، المغرب، تركيا…" autocomplete="country-name">
+        </span>
+      </label>
 
       <div class="td-form-row">
         <label>البرنامج المطلوب

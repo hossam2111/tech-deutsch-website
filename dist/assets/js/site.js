@@ -305,6 +305,30 @@
     const preEl = resultBox && resultBox.querySelector('pre');
     const copyBtn = resultBox && resultBox.querySelector('[data-copy-msg]');
     const channelLink = resultBox && resultBox.querySelector('[data-channel-link]');
+    const countrySelect = form.querySelector('select[name="country"]');
+    const otherWrap = form.querySelector('[data-country-other-wrap]');
+    const otherInput = form.querySelector('input[name="countryOther"]');
+
+    function syncCountryOther(focusInput) {
+      const isOther = Boolean(countrySelect && countrySelect.value === '__other__');
+      if (otherWrap) otherWrap.hidden = !isOther;
+      if (otherInput) {
+        otherInput.required = isOther;
+        if (!isOther) {
+          otherInput.value = '';
+          otherInput.setCustomValidity('');
+        } else if (focusInput) {
+          otherInput.focus();
+        }
+      }
+    }
+
+    if (countrySelect) {
+      syncCountryOther(false);
+      countrySelect.addEventListener('change', function () {
+        syncCountryOther(true);
+      });
+    }
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
@@ -313,6 +337,15 @@
         return;
       }
       const fd = new FormData(form);
+      const rawCountry = String(fd.get('country') || '').trim();
+      const country =
+        rawCountry === '__other__' ? String(fd.get('countryOther') || '').trim() : rawCountry;
+      if (rawCountry === '__other__' && !country && otherInput) {
+        otherInput.setCustomValidity(copy.required);
+        otherInput.reportValidity();
+        return;
+      }
+
       const progSelect = form.querySelector('select[name="program"]');
       const selectedOpt = progSelect && progSelect.selectedOptions[0];
       const keyword = (selectedOpt && selectedOpt.dataset.keyword) || '';
@@ -325,7 +358,6 @@
         `${copy.kEmail}: ${String(fd.get('email') || '').trim()}`,
         `${copy.kPhone}: ${String(fd.get('phone') || '').trim()}`,
       ];
-      const country = String(fd.get('country') || '').trim();
       if (country) lines.push(`${copy.kCountry}: ${country}`);
       if (programText) lines.push(`${copy.kProgram}: ${programText}`);
       if (keyword) lines.push(`${copy.kKeyword}: «${keyword}»`);

@@ -2023,6 +2023,10 @@ html.td-dark .td-title-divider span {
   color: var(--td-white);
 }
 
+.td-register-form [data-country-other-wrap][hidden] {
+  display: none;
+}
+
 .td-input-wrap {
   display: flex;
   align-items: center;

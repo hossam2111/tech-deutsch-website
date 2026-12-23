@@ -147,10 +147,17 @@
             <select name="country" required>
               <option value="">Select your country</option>
               <option value="Egypt (EET / EEST)">Egypt — EET / EEST</option><option value="Syria (AST (UTC+3))">Syria — AST (UTC+3)</option><option value="Iraq (AST (UTC+3))">Iraq — AST (UTC+3)</option><option value="Algeria (CET (UTC+1))">Algeria — CET (UTC+1)</option><option value="UAE &amp; Gulf (GST (UTC+4))">UAE &amp; Gulf — GST (UTC+4)</option><option value="Germany &amp; Europe (CET / CEST)">Germany &amp; Europe — CET / CEST</option>
+              <option value="__other__">Other country</option>
             </select>
           </span>
         </label>
       </div>
+
+      <label data-country-other-wrap hidden>Enter your country of residence
+        <span class="td-input-wrap">
+          <input type="text" name="countryOther" placeholder="e.g., Jordan, Morocco, Turkey…" autocomplete="country-name">
+        </span>
+      </label>
 
       <div class="td-form-row">
         <label>Preferred Program
