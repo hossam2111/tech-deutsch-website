@@ -129,5 +129,6 @@ Allow: /
 # Update Sitemap URL once a verified domain is owned in src/data/site-config.js
 `;
 fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
+fs.writeFileSync(path.join(distDir, '.nojekyll'), '', 'utf8');
 
 console.log(`Built ${writtenRoutes.length} HTML pages + assets + sitemap.xml + robots.txt into ${distDir}`);
