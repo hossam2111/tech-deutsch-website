@@ -44,13 +44,16 @@ export function renderHomePage(t) {
         `<button type="button" class="td-filter-pill${i === 0 ? ' is-active' : ''}" data-filter-btn="${esc(f.id)}" aria-pressed="${i === 0 ? 'true' : 'false'}">${esc(f.label)}</button>`
     )
     .join('');
-  const courseCards = courses.map((c) => renderCourseCard(c, t)).join('') + `
-    <article class="td-course-card td-course-card--cta" data-placement-card>
-      <span class="td-delivery-pill">${icon('compass', { size: 15 })} ${esc(lang === 'ar' ? 'توجيه مجاني للمستوى' : lang === 'de' ? 'Kostenlose Einstufung' : 'Free Level Guidance')}</span>
-      <h3>${esc(lang === 'ar' ? 'هل تحار من أين تبدأ؟' : lang === 'de' ? 'Unsicher beim Einstieg?' : 'Not sure where to start?')}</h3>
-      <p>${esc(lang === 'ar' ? 'أخبرنا بهدفك وآخر مستوى درسته، وسنقترح المسار الأنسب لك قبل أي تسجيل.' : lang === 'de' ? 'Nenne dein Ziel und dein letztes Niveau — wir schlagen dir das passende Modul vor.' : 'Share your goal and last level — we will suggest your closest track before enrollment.')}</p>
+  const courseCards = courses.map((c) => renderCourseCard(c, t)).join('');
+  const placementBanner = `
+    <div class="td-placement-banner" data-placement-card>
+      <div class="td-placement-banner__copy">
+        <span class="td-delivery-pill td-delivery-pill--icon">${icon('compass', { size: 14 })} ${esc(lang === 'ar' ? 'توجيه مجاني للمستوى' : lang === 'de' ? 'Kostenlose Einstufung' : 'Free Level Guidance')}</span>
+        <h3>${esc(lang === 'ar' ? 'هل تحار من أين تبدأ؟' : lang === 'de' ? 'Unsicher beim Einstieg?' : 'Not sure where to start?')}</h3>
+        <p>${esc(lang === 'ar' ? 'أخبرنا بهدفك وآخر مستوى درسته، وسنقترح المسار الأنسب لك قبل أي تسجيل.' : lang === 'de' ? 'Nenne dein Ziel und dein letztes Niveau — wir schlagen dir das passende Modul vor.' : 'Share your goal and last level — we will suggest your closest track before enrollment.')}</p>
+      </div>
       <a class="td-btn td-btn--amber" href="${esc(localeHref(lang, '/services/placement/'))}">${esc(lang === 'ar' ? 'تحديد المستوى' : lang === 'de' ? 'Einstufung ansehen' : 'Check Your Level')}</a>
-    </article>`;
+    </div>`;
 
   // Section 7: 5-col Services Row with unified Lucide icons
   const serviceItems = services
@@ -71,7 +74,7 @@ export function renderHomePage(t) {
   const expCards = t.experience.cards
     .map(
       (c) => `<article class="td-experience-card">
-        <span class="td-experience-badge">${esc(c.badge)}</span>
+        <span class="td-experience-badge" dir="ltr">${esc(c.badge)}</span>
         <h3>${esc(c.title)}</h3>
         <p>${esc(c.body)}</p>
         <div class="td-experience-de"><span class="td-de-line" lang="de" dir="ltr">${esc(c.de)}</span></div>
@@ -98,8 +101,8 @@ export function renderHomePage(t) {
       <div class="td-container td-hero__grid">
         <div class="td-hero__copy">
           <div class="td-hero__eyebrow-row">
-            <span class="td-delivery-pill">${icon('radio', { size: 14 })} ${esc(t.deliveryBadge)}</span>
-            <span class="td-hero__eyebrow">${esc(lang === 'ar' ? 'منذ 2020 · مصر · سوريا · العراق · الجزائر · الإمارات · ألمانيا' : lang === 'de' ? 'Seit 2020 · 6+ Länder · Live Online' : 'Since 2020 · 6+ Countries · Live Online')}</span>
+            <span class="td-delivery-pill td-delivery-pill--icon">${icon('radio', { size: 14 })} ${esc(t.deliveryBadge)}</span>
+            <span class="td-hero__eyebrow">${esc(lang === 'ar' ? 'منذ 2020 — طلاب من 6+ دول' : lang === 'de' ? 'Seit 2020 — Lernende aus 6+ Ländern' : 'Since 2020 — Learners from 6+ Countries')}</span>
           </div>
           <h1>${esc(t.hero.title)}</h1>
           <p class="td-hero__subtitle">${esc(t.hero.subtitle)}</p>
@@ -185,6 +188,7 @@ export function renderHomePage(t) {
         </div>
         <div class="td-filter-pills" role="group" aria-label="Filter programs">${filterPills}</div>
         <div class="td-course-grid" data-course-grid>${courseCards}</div>
+        ${placementBanner}
       </div>
     </section>
 

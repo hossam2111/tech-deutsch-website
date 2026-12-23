@@ -32,10 +32,12 @@
     box.hidden = false;
     void box.offsetWidth;
     box.classList.add('is-visible');
+    document.body.classList.add('td-consent-open');
   }
 
   function hide() {
     box.classList.remove('is-visible');
+    document.body.classList.remove('td-consent-open');
     hideTimer = window.setTimeout(function () {
       box.hidden = true;
     }, 280);

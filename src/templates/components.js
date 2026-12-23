@@ -4,16 +4,18 @@ import { esc, localeHref } from './layout.js';
 import { icon } from './icons.js';
 
 export function renderStatsSection(t) {
+  const isAr = t.lang === 'ar';
   const statsHtml = t.stats
-    .map(
-      (s) => `<div class="td-stat">
-        ${s.icon ? `<span class="td-stat__icon" aria-hidden="true">${icon(s.icon, { size: 20 })}</span>` : ''}
-        <dd>${s.prefix ? `<b>${esc(s.prefix)}</b>` : ''}<span data-count>${esc(s.value)}</span>${
-          s.suffix ? `<small>${esc(s.suffix)}</small>` : ''
-        }</dd>
+    .map((s) => {
+      const hasWordPrefix = Boolean(s.prefix && /[A-Za-z\u0600-\u06FF]/.test(s.prefix));
+      const numHtml = hasWordPrefix
+        ? `<span class="td-stat__word">${esc(s.prefix.trim())}</span> <bdi dir="ltr" data-count>${esc(s.value)}</bdi>${s.suffix ? `<small>${esc(s.suffix)}</small>` : ''}`
+        : `<bdi dir="ltr">${s.prefix === '+' ? `<span data-count>${esc(s.value)}</span><b>+</b>` : `${s.prefix ? `<b>${esc(s.prefix)}</b>` : ''}<span data-count>${esc(s.value)}</span>${s.suffix ? `<small>${esc(s.suffix)}</small>` : ''}`}</bdi>`;
+      return `<div class="td-stat${isAr ? ' td-stat--rtl' : ''}">
+        <dd>${numHtml}</dd>
         <dt>${esc(s.label)}</dt>
-      </div>`
-    )
+      </div>`;
+    })
     .join('');
 
   return `<section class="td-stats" aria-label="${esc(t.statsAria)}">
@@ -51,31 +53,28 @@ export function renderCourseCard(course, t) {
   const c = course[lang];
   const url = localeHref(lang, `/courses/${course.slug}/`);
   const searchText = `${course.code} ${c.title} ${c.summary} ${c.categoryLabel} ${course.sampleDe}`;
-  const catBadge = c.categoryLabel
-    ? `<span class="td-course-cat">${esc(c.categoryLabel)}</span>`
-    : '';
   const studentsLabel = lang === 'ar' ? 'متدرب' : lang === 'de' ? 'Lernende' : 'learners';
+  const hoursUnit = lang === 'ar' ? 'ساعة' : 'h';
   const hoursMeta = course.meta && course.meta.liveHours && /^\d+$/.test(String(course.meta.liveHours))
-    ? `<span class="td-course-pill-stat">${icon('clock', { size: 14 })}<span>${esc(course.meta.liveHours)}h</span></span>`
+    ? `<span class="td-course-meta-item">${icon('clock', { size: 14 })}<span><bdi dir="ltr">${esc(course.meta.liveHours)}</bdi> ${esc(hoursUnit)}</span></span>`
     : '';
   const ratingMeta = course.meta && course.meta.rating
-    ? `<span class="td-course-pill-stat td-course-pill-stat--star">${icon('star', { size: 13, filled: true })}<span>${esc(course.meta.rating)}</span></span>`
+    ? `<span class="td-course-rating" aria-label="${esc(course.meta.rating)} / 5">${icon('star', { size: 13, filled: true })}<bdi dir="ltr">${esc(course.meta.rating)}</bdi></span>`
     : '';
   const studentsMeta = course.meta && course.meta.students
-    ? `<span class="td-course-pill-stat">${icon('users', { size: 14 })}<span>${esc(course.meta.students)} ${esc(studentsLabel)}</span></span>`
+    ? `<span class="td-course-meta-item">${icon('users', { size: 14 })}<span><bdi dir="ltr">${esc(course.meta.students)}</bdi> ${esc(studentsLabel)}</span></span>`
     : '';
-  const dirArrow = lang === 'ar' ? icon('arrowLeft', { size: 16 }) : icon('arrowRight', { size: 16 });
+  const dirArrow = lang === 'ar' ? icon('arrowLeft', { size: 15 }) : icon('arrowRight', { size: 15 });
   return `<article class="td-course-card" data-course-card data-category="${esc(course.category)}" data-search-text="${esc(searchText)}">
     <a class="td-course-image" href="${esc(url)}">
-      <img src="/assets/banners/${esc(course.banner)}" alt="${esc(c.title)}" width="1200" height="675" decoding="async" loading="lazy">
+      <img src="/assets/banners/${esc(course.banner)}" alt="${esc(c.title)}" width="1200" height="675" decoding="async">
     </a>
     <div class="td-course-copy">
       <div class="td-course-meta">
-        <span class="td-course-code">${esc(course.code)}</span>
-        ${catBadge}
+        <span class="td-course-code" dir="ltr">${esc(course.code)}</span>
         ${ratingMeta}
       </div>
-      <h3>${esc(c.title)}</h3>
+      <h3><a href="${esc(url)}">${esc(c.title)}</a></h3>
       <p>${esc(c.summary)}</p>
       <div class="td-course-proof">
         ${studentsMeta}
@@ -87,7 +86,7 @@ export function renderCourseCard(course, t) {
     </div>
     <footer class="td-course-footer">
       <a href="${esc(url)}"><span>${esc(t.courses.learnMore)}</span>${dirArrow}<span class="screen-reader-text">: ${esc(c.title)}</span></a>
-      <button type="button" class="td-save-btn" data-save-course="${esc(course.slug)}" aria-label="${esc(t.courses.saveAria)}" aria-pressed="false">${icon('bookmark', { size: 18 })}</button>
+      <button type="button" class="td-save-btn" data-save-course="${esc(course.slug)}" aria-label="${esc(t.courses.saveAria)}" aria-pressed="false">${icon('bookmark', { size: 17 })}</button>
     </footer>
   </article>`;
 }

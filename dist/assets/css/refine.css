@@ -533,13 +533,26 @@ html[dir='rtl'] .td-hero__bubble-chip {
 
 
 /* ==========================================================================
-   Tech Deutsch 2.2 — Thmanyah Typography, Lucide Icons & Full Responsive Overhaul
+   Tech Deutsch 2.3 — Editorial Unslop, Thmanyah Arabic RTL & Responsive Overhaul
    ========================================================================== */
 
-/* 1. Arabic Editorial Typography (Thmanyah Serif Display + Thmanyah Sans) */
+:root {
+  --td-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --td-shadow-subtle: 0 2px 10px rgba(19, 44, 61, 0.05);
+  --td-shadow-lift: 0 8px 24px rgba(19, 44, 61, 0.08);
+}
+
+html.td-dark {
+  --td-shadow-subtle: 0 2px 10px rgba(0, 0, 0, 0.22);
+  --td-shadow-lift: 0 10px 28px rgba(0, 0, 0, 0.34);
+}
+
+/* 1. Arabic Editorial Typography (Thmanyah Serif Display 700 + Thmanyah Sans 400/500/700) */
 html[lang='ar'],
 html[lang='ar'] body {
   font-family: var(--td-font-body-ar);
+  font-size: 16.5px;
+  font-weight: 400;
   line-height: 1.75;
   letter-spacing: 0;
   text-rendering: optimizeLegibility;
@@ -549,22 +562,68 @@ html[lang='ar'] h1,
 html[lang='ar'] h2,
 html[lang='ar'] .td-hero h1 {
   font-family: var(--td-font-head-ar);
+  font-weight: 700;
+  line-height: 1.34;
   letter-spacing: 0 !important;
-  line-height: 1.24;
-  font-weight: 900;
 }
 
 html[lang='ar'] h3,
-html[lang='ar'] h4,
-html[lang='ar'] .td-btn,
-html[lang='ar'] .td-filter-pill,
-html[lang='ar'] .td-nav a,
-html[lang='ar'] .td-delivery-pill {
+html[lang='ar'] h4 {
   font-family: var(--td-font-body-ar);
+  font-weight: 700;
+  line-height: 1.44;
   letter-spacing: 0 !important;
 }
 
-/* 2. Unified Lucide SVG Icon Styling */
+html[lang='ar'] .td-menu > a,
+html[lang='ar'] .td-nav-dropdown > a,
+html[lang='ar'] .td-filter-pill,
+html[lang='ar'] .td-pill-badge,
+html[lang='ar'] .td-delivery-pill {
+  font-family: var(--td-font-body-ar);
+  font-weight: 500;
+  letter-spacing: 0 !important;
+}
+
+html[lang='ar'] .td-btn,
+html[lang='ar'] .td-register-link {
+  font-family: var(--td-font-body-ar);
+  font-weight: 700;
+  letter-spacing: 0 !important;
+}
+
+/* Never apply Latin monospace letter-spacing to Arabic labels (prevents broken Arabic letters) */
+html[lang='ar'] .td-mono:not([dir='ltr']) {
+  font-family: var(--td-font-body-ar);
+  font-weight: 500;
+  letter-spacing: 0 !important;
+}
+
+/* 2. Color Discipline — Calm Primary Ink Headings, Signal/Amber Reserved for Action */
+.td-partners h2,
+.td-why h2,
+.td-courses-panel > .td-courses-head h2,
+.td-services h2,
+.td-faq h2,
+.td-testimonials__head h2,
+.td-course-visual-section h2,
+.td-course-why-brand h2,
+.td-service-detail-row h2,
+.td-service-benefits-brand h2,
+.td-detail-box h2,
+.td-purpose-card h2,
+.td-contact-info h2,
+.td-article-body h2,
+.td-legal-card h2 {
+  color: var(--td-text);
+}
+
+/* Fix redundant dot on delivery pills that carry a Lucide icon */
+.td-delivery-pill--icon::before {
+  display: none;
+}
+
+/* 3. Unified Lucide SVG Icon Styling */
 .td-ico {
   display: inline-block;
   vertical-align: middle;
@@ -576,7 +635,8 @@ html[lang='ar'] .td-delivery-pill {
 .td-delivery-pill,
 .td-course-footer a,
 .td-service-item a,
-.td-course-pill-stat {
+.td-course-meta-item,
+.td-course-rating {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -584,7 +644,7 @@ html[lang='ar'] .td-delivery-pill {
 
 .td-nav-chev {
   opacity: 0.78;
-  transition: transform 0.2s ease;
+  transition: transform 0.18s var(--td-ease);
 }
 
 .td-nav-dropdown:hover .td-nav-chev,
@@ -613,147 +673,713 @@ html.td-dark .td-theme-toggle .td-ico-moon {
   display: none;
 }
 
-/* FAQ Accordion Chevron */
+/* 4. Editorial Stats Strip (Hairline-divided, BiDi-safe, Tabular Nums) */
+.td-stats {
+  padding: 28px 0;
+  background: var(--td-surface);
+  border-bottom: 1px solid var(--td-border-soft);
+}
+
+.td-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+}
+
+.td-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+  padding: 16px 14px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  border-inline-end: 1px solid var(--td-border-soft);
+}
+
+.td-stat:last-child {
+  border-inline-end: 0;
+}
+
+.td-stat dd {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  font-family: var(--td-font-latin);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.45rem, 2.1vw, 1.9rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--td-text);
+  direction: inherit;
+}
+
+.td-stat dd .td-stat__word {
+  font-family: var(--td-font-body-ar);
+  font-size: 0.7em;
+  font-weight: 500;
+  color: var(--td-heading-accent);
+}
+
+.td-stat dd b,
+.td-stat dd small {
+  color: var(--td-heading-accent);
+  font-size: 0.78em;
+  font-weight: 700;
+}
+
+.td-stat dt {
+  margin: 0;
+  font-size: 0.84rem;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--td-text-muted);
+  max-width: 18ch;
+}
+
+/* 5. Why Join Us — Clean Editorial 4-Column Cards (No Inverted U-Borders) */
+.td-why {
+  padding: 76px 0;
+  background: var(--td-bg);
+}
+
+.td-why h2 {
+  margin: 0 0 36px;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+}
+
+.td-why-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 36px;
+}
+
+.td-why-card,
+.td-why-card--signal,
+.td-why-card--bottom {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  min-height: auto;
+  padding: 28px 24px;
+  text-align: start;
+  color: var(--td-text);
+  background: var(--td-surface);
+  border: 1px solid var(--td-border-soft);
+  border-top: 3px solid var(--td-ink);
+  border-radius: 14px;
+  box-shadow: var(--td-shadow-subtle);
+  transition: border-color 0.18s var(--td-ease), box-shadow 0.18s var(--td-ease);
+}
+
+html.td-dark .td-why-card {
+  border-color: var(--td-border);
+  border-top-color: var(--td-amber);
+}
+
+.td-why-card--signal {
+  border-top-color: var(--td-signal);
+}
+
+html.td-dark .td-why-card--signal {
+  border-top-color: var(--td-amber);
+}
+
+.td-why-card:hover {
+  transform: none;
+  border-color: var(--td-border);
+  box-shadow: var(--td-shadow-lift);
+}
+
+.td-why-card b,
+.td-why-card--bottom b {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 16px;
+  color: var(--td-signal);
+  background: var(--td-sky);
+  border: 0;
+  border-radius: 10px;
+  font-family: var(--td-font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+html.td-dark .td-why-card b,
+html.td-dark .td-why-card--bottom b {
+  color: var(--td-amber);
+  background: rgba(255, 191, 53, 0.14);
+}
+
+.td-why-card h3 {
+  margin: 0 0 10px;
+  font-size: 1.08rem;
+  color: var(--td-text);
+}
+
+.td-why-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--td-text-muted);
+  line-height: 1.7;
+}
+
+/* 6. Course Cards — Clean Hierarchy, Zero Badge Soup, Full-Width Placement Banner */
+.td-courses {
+  padding: 64px 0 76px;
+}
+
+.td-courses-panel {
+  padding: 44px 40px;
+  background: var(--td-surface);
+  border: 1px solid var(--td-border-soft);
+  border-radius: 20px;
+  box-shadow: var(--td-shadow-subtle);
+}
+
+.td-course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.td-course-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--td-surface);
+  border: 1px solid var(--td-border-soft);
+  border-radius: 16px;
+  box-shadow: var(--td-shadow-subtle);
+  transition: border-color 0.18s var(--td-ease), box-shadow 0.18s var(--td-ease);
+}
+
+html.td-dark .td-course-card {
+  background: var(--td-card-bg);
+  border-color: var(--td-border);
+}
+
+.td-course-card:hover {
+  transform: none;
+  border-color: var(--td-signal);
+  box-shadow: var(--td-shadow-lift);
+}
+
+html.td-dark .td-course-card:hover {
+  border-color: var(--td-amber);
+}
+
+.td-course-card:hover .td-course-image img {
+  transform: none;
+}
+
+.td-course-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 20px 16px;
+}
+
+.td-course-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.td-course-code {
+  padding: 4px 10px;
+  color: var(--td-ink);
+  background: var(--td-sky);
+  border-radius: 6px;
+  font-family: var(--td-font-mono);
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+html.td-dark .td-course-code {
+  color: var(--td-mint);
+  background: rgba(201, 241, 227, 0.12);
+}
+
+.td-course-rating {
+  font-family: var(--td-font-latin);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--td-text);
+}
+
+.td-course-rating .td-ico {
+  color: #D99200;
+}
+
+.td-course-copy h3 {
+  margin: 0 0 8px;
+  font-size: 1.08rem;
+  line-height: 1.42;
+  color: var(--td-text);
+}
+
+.td-course-copy h3 a {
+  color: inherit;
+  transition: color 0.15s var(--td-ease);
+}
+
+.td-course-copy h3 a:hover {
+  color: var(--td-heading-accent);
+}
+
+.td-course-copy p {
+  margin: 0 0 14px;
+  color: var(--td-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.68;
+}
+
+.td-course-proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 14px;
+}
+
+.td-course-meta-item {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--td-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.td-course-meta-item .td-ico {
+  color: var(--td-text-muted);
+  opacity: 0.8;
+}
+
+.td-course-sample {
+  margin-top: auto;
+  padding: 10px 14px;
+  color: var(--td-ink);
+  background: var(--td-bg);
+  border: 0;
+  border-inline-start: 3px solid var(--td-signal);
+  border-radius: 8px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+html.td-dark .td-course-sample {
+  color: var(--td-text);
+  background: rgba(255, 255, 255, 0.05);
+  border-inline-start-color: var(--td-amber);
+}
+
+.td-course-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-top: 1px solid var(--td-border-soft);
+}
+
+.td-course-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  color: var(--td-white);
+  background: var(--td-signal);
+  border-radius: 8px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  transition: background-color 0.16s var(--td-ease);
+}
+
+.td-course-footer a:hover {
+  background: var(--td-signal-dark);
+}
+
+.td-save-btn {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  color: var(--td-text-muted);
+  background: transparent;
+  border: 1px solid var(--td-border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 0.16s var(--td-ease), background-color 0.16s var(--td-ease), color 0.16s var(--td-ease);
+}
+
+.td-save-btn:hover {
+  transform: none;
+  color: var(--td-text);
+  border-color: var(--td-text);
+}
+
+.td-save-btn.is-saved {
+  color: var(--td-ink);
+  background: var(--td-amber);
+  border-color: var(--td-amber);
+}
+
+/* Full-width Horizontal Placement Banner (Eliminates 13th-Card Orphan Row) */
+.td-placement-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin-top: 28px;
+  padding: 28px 32px;
+  color: var(--td-white);
+  background: var(--td-ink);
+  border-radius: 16px;
+}
+
+.td-placement-banner[hidden] {
+  display: none;
+}
+
+.td-placement-banner__copy {
+  max-width: 64ch;
+}
+
+.td-placement-banner__copy h3 {
+  margin: 12px 0 6px;
+  color: var(--td-white);
+  font-size: 1.32rem;
+}
+
+.td-placement-banner__copy p {
+  margin: 0;
+  color: rgba(223, 231, 255, 0.88);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+/* 7. Services Section — Clean Interactive Cards (No 5 Competing Blue Buttons) */
+.td-services {
+  padding: 76px 0;
+  background: var(--td-surface);
+  text-align: start;
+}
+
+.td-services h2 {
+  margin: 0 0 12px;
+  max-width: 28ch;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.td-services-lead {
+  margin: 0 0 36px;
+  max-width: 62ch;
+  color: var(--td-text-muted);
+  font-size: 0.98rem;
+}
+
+.td-service-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.td-service-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 24px 20px;
+  background: var(--td-bg);
+  border: 1px solid var(--td-border-soft);
+  border-radius: 14px;
+  transition: border-color 0.18s var(--td-ease), background-color 0.18s var(--td-ease);
+}
+
+html.td-dark .td-service-item {
+  background: var(--td-card-bg);
+  border-color: var(--td-border);
+}
+
+.td-service-item:hover {
+  border-color: var(--td-signal);
+}
+
+html.td-dark .td-service-item:hover {
+  border-color: var(--td-amber);
+}
+
+.td-service-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--td-sky);
+  color: var(--td-signal);
+  border: 0;
+  box-shadow: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  transition: background-color 0.18s var(--td-ease), color 0.18s var(--td-ease);
+}
+
+.td-service-item:hover .td-service-icon {
+  transform: none;
+  background: var(--td-signal);
+  color: var(--td-white);
+}
+
+html.td-dark .td-service-icon {
+  background: rgba(255, 191, 53, 0.14);
+  color: var(--td-amber);
+}
+
+html.td-dark .td-service-item:hover .td-service-icon {
+  background: var(--td-amber);
+  color: var(--td-ink-deep);
+}
+
+.td-service-item h3 {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  line-height: 1.45;
+  min-height: 2.9em;
+  color: var(--td-text);
+}
+
+.td-service-item a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding: 0;
+  color: var(--td-heading-accent);
+  background: transparent;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.td-service-item a:hover {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 8. FAQ Accordion Polish */
 .td-faq details summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 14px;
 }
+
 .td-faq details summary .td-faq-chev {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 30px;
   height: 30px;
-  border-radius: 50%;
+  border-radius: 8px;
   background: var(--td-sky);
   color: var(--td-signal);
   flex-shrink: 0;
-  transition: transform 0.24s ease, background 0.2s ease;
+  transition: transform 0.2s var(--td-ease), background-color 0.18s var(--td-ease);
 }
+
 html.td-dark .td-faq details summary .td-faq-chev {
   background: rgba(255, 191, 53, 0.14);
   color: var(--td-amber);
 }
+
 .td-faq details[open] summary .td-faq-chev {
   transform: rotate(180deg);
 }
 
-/* Service Icon Badges */
-.td-service-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 18px;
-  background: var(--td-sky);
-  color: var(--td-signal);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 14px;
-  transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease;
-}
-.td-service-item:hover .td-service-icon {
-  background: var(--td-signal);
-  color: var(--td-white);
-  transform: translateY(-3px);
-}
-html.td-dark .td-service-icon {
-  background: rgba(255, 191, 53, 0.14);
-  color: var(--td-amber);
-}
-html.td-dark .td-service-item:hover .td-service-icon {
-  background: var(--td-amber);
-  color: var(--td-ink-deep);
+.td-faq-grid details {
+  box-shadow: none;
 }
 
-/* Footer Social Vector Icons */
+/* 9. Student Testimonials Section (6 Countries Since 2020) */
+.td-testimonials {
+  padding-block: 72px;
+  background: var(--td-bg);
+}
+
+.td-testimonials__head {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 36px;
+}
+
+.td-testimonials__head h2 {
+  margin: 12px 0 10px;
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+}
+
+.td-testimonials__head p {
+  margin: 0;
+  color: var(--td-text-muted);
+}
+
+.td-testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.td-testimonial-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--td-surface);
+  border: 1px solid var(--td-border-soft);
+  box-shadow: var(--td-shadow-subtle);
+}
+
+.td-testimonial-stars {
+  display: inline-flex;
+  gap: 3px;
+  color: #D99200;
+}
+
+.td-testimonial-quote {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: var(--td-text);
+  flex: 1;
+}
+
+.td-testimonial-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--td-border-soft);
+}
+
+.td-testimonial-meta strong {
+  display: block;
+  font-size: 0.92rem;
+  color: var(--td-text);
+}
+
+.td-testimonial-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8rem;
+  color: var(--td-text-muted);
+}
+
+.td-testimonial-track {
+  font-size: 0.76rem !important;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--td-sky);
+  color: var(--td-signal) !important;
+  white-space: nowrap;
+}
+
+html.td-dark .td-testimonial-track {
+  background: rgba(255, 191, 53, 0.14);
+  color: var(--td-amber) !important;
+}
+
+/* 10. Footer Social Vector Icons */
 .td-footer-social a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
 }
 
-/* 3. Stats & Achievements Section (Since 2020) */
-.td-stat-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 16px;
+/* 11. Floating Chrome Non-Overlap: Compact Consent & WhatsApp CTA */
+.td-consent {
+  max-width: 760px;
+  padding: 16px 22px;
+  border-radius: 14px;
+  background: var(--td-surface) !important;
+  backdrop-filter: none !important;
+  box-shadow: 0 14px 40px rgba(11, 27, 38, 0.22) !important;
 }
-.td-stat {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 6px;
-  padding: 20px 14px;
-  border-radius: 18px;
-  background: var(--td-surface);
-  border: 1px solid var(--td-border-soft);
-  box-shadow: var(--td-shadow-card);
-}
-.td-stat__icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: var(--td-sky);
-  color: var(--td-signal);
+
+.td-wa-float {
+  position: fixed;
+  bottom: 20px;
+  inset-inline-start: 20px;
+  z-index: 940;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  margin-bottom: 4px;
-}
-html.td-dark .td-stat__icon {
-  background: rgba(255, 191, 53, 0.14);
-  color: var(--td-amber);
-}
-.td-stat dd {
-  margin: 0;
-  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
-  font-weight: 900;
-  line-height: 1.15;
-  color: var(--td-text);
-}
-.td-stat dt {
-  font-size: 0.86rem;
-  line-height: 1.45;
-  color: var(--td-text-muted);
-}
-
-/* 4. Course Card Social Proof & Clean Metadata */
-.td-course-proof {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin: 10px 0 12px;
-}
-.td-course-pill-stat {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: var(--td-text-muted);
-  background: var(--td-bg);
-  padding: 4px 10px;
+  gap: 8px;
+  padding: 10px 16px;
   border-radius: 999px;
-  border: 1px solid var(--td-border-soft);
-}
-.td-course-pill-stat--star {
-  color: var(--td-ink);
-  background: rgba(255, 191, 53, 0.22);
-  border-color: rgba(255, 191, 53, 0.5);
-}
-.td-course-pill-stat--star .td-ico {
-  color: #D99200;
-}
-html.td-dark .td-course-pill-stat--star {
-  color: var(--td-amber);
-  background: rgba(255, 191, 53, 0.15);
+  background: #1B8755;
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  box-shadow: 0 8px 22px rgba(19, 44, 61, 0.22);
+  transition: opacity 0.2s var(--td-ease), background-color 0.18s var(--td-ease);
 }
 
-/* 5. Bulletproof Responsive Layout System (Desktop -> Tablet -> Mobile) */
+body.td-consent-open .td-wa-float {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.td-wa-float:hover {
+  background: #156E45;
+  color: #FFFFFF;
+}
+
+.td-wa-float:focus-visible {
+  outline: 3px solid var(--td-amber);
+  outline-offset: 3px;
+}
+
+/* Keep Scroll-to-Top on the opposite corner from Floating WhatsApp so they never collide */
+.td-scroll-top {
+  inset-inline-start: auto !important;
+  inset-inline-end: 20px !important;
+  bottom: 20px !important;
+  z-index: 930;
+}
+
+body.td-consent-open .td-scroll-top {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 12. Bulletproof Responsive System (Desktop -> Tablet -> Mobile) */
 html,
 body {
   overflow-x: clip;
@@ -767,20 +1393,8 @@ video {
 }
 
 .td-container {
-  width: min(var(--td-container), calc(100% - 32px));
+  width: min(var(--td-container), calc(100% - 40px));
   margin-inline: auto;
-}
-
-.td-course-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.td-service-grid {
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 20px;
 }
 
 /* Tablet Landscape (<= 1120px) */
@@ -788,7 +1402,14 @@ video {
   .td-stat-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .td-course-grid {
+  .td-stat:nth-child(3n) {
+    border-inline-end: 0;
+  }
+  .td-stat:nth-child(-n + 3) {
+    border-bottom: 1px solid var(--td-border-soft);
+  }
+  .td-course-grid,
+  .td-testimonials-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
@@ -817,20 +1438,33 @@ video {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 28px !important;
   }
+  /* CRITICAL: Always clear the 70px fixed header on tablet/mobile */
   .td-hero {
-    padding-block: 48px 56px;
+    padding-block: 112px 60px;
+  }
+  .td-hero__copy {
+    order: 1 !important;
+  }
+  .td-hero__visual {
+    order: 2 !important;
   }
   .td-hero h1 {
-    font-size: clamp(2rem, 7vw, 3rem);
+    font-size: clamp(2.1rem, 7vw, 3rem);
   }
   .td-hero__frame-wrap {
-    max-width: 420px;
+    max-width: 380px;
     margin-inline: auto;
+  }
+  .td-placement-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 24px;
   }
   .td-experience-grid,
   .td-faq-grid {
     grid-template-columns: minmax(0, 1fr) !important;
-    gap: 18px;
+    gap: 16px;
   }
   .td-courses-head {
     flex-direction: column;
@@ -847,24 +1481,40 @@ video {
 /* Mobile (<= 640px) */
 @media (max-width: 640px) {
   .td-container {
-    width: calc(100% - 24px);
+    width: calc(100% - 28px);
+  }
+  .td-hero {
+    padding-block: 96px 52px;
   }
   .td-stat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
   }
   .td-stat {
     padding: 16px 10px;
+    border-bottom: 1px solid var(--td-border-soft);
+  }
+  .td-stat:nth-child(3n) {
+    border-inline-end: 1px solid var(--td-border-soft);
+  }
+  .td-stat:nth-child(2n) {
+    border-inline-end: 0;
+  }
+  .td-stat:nth-last-child(-n + 2) {
+    border-bottom: 0;
   }
   .td-course-grid,
   .td-why-grid,
+  .td-testimonials-grid,
   .td-form-row {
     grid-template-columns: minmax(0, 1fr) !important;
     gap: 16px;
   }
   .td-service-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 12px;
+  }
+  .td-service-item {
+    padding: 18px 16px;
   }
   .td-hero__eyebrow-row {
     flex-wrap: wrap;
@@ -872,9 +1522,11 @@ video {
   }
   .td-hero__cta-row,
   .td-register-copy__btns,
-  .td-course-contact-buttons {
+  .td-course-contact-buttons,
+  .td-placement-banner .td-btn {
     flex-direction: column;
     align-items: stretch;
+    width: 100%;
   }
   .td-hero__cta-row .td-btn,
   .td-register-copy__btns .td-btn,
@@ -893,10 +1545,13 @@ video {
   }
   .td-courses-panel {
     padding: 24px 16px;
-    border-radius: 20px;
+    border-radius: 16px;
   }
   .td-register-card {
     padding: 24px 18px;
+  }
+  .td-testimonials {
+    padding-block: 48px;
   }
   .td-spec-table th,
   .td-spec-table td {
@@ -913,143 +1568,8 @@ video {
   .td-footer-grid--compact {
     grid-template-columns: minmax(0, 1fr) !important;
   }
-}
-
-/* Small Phones (<= 380px) */
-@media (max-width: 380px) {
-  .td-service-grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .td-stat dd {
-    font-size: 1.25rem;
-  }
-}
-
-
-/* 6. Student Testimonials Section (6 Countries Since 2020) */
-.td-testimonials {
-  padding-block: 72px;
-  background: var(--td-bg);
-}
-.td-testimonials__head {
-  text-align: center;
-  max-width: 720px;
-  margin: 0 auto 40px;
-}
-.td-testimonials__head h2 {
-  margin: 12px 0 10px;
-}
-.td-testimonials__head p {
-  margin: 0;
-  color: var(--td-text-muted);
-}
-.td-testimonials-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
-}
-.td-testimonial-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 24px;
-  border-radius: 20px;
-  background: var(--td-surface);
-  border: 1px solid var(--td-border-soft);
-  box-shadow: var(--td-shadow-card);
-}
-.td-testimonial-stars {
-  display: inline-flex;
-  gap: 3px;
-  color: #E59B00;
-}
-.td-testimonial-quote {
-  margin: 0;
-  font-size: 0.96rem;
-  line-height: 1.75;
-  color: var(--td-text);
-  flex: 1;
-}
-.td-testimonial-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-top: 14px;
-  border-top: 1px solid var(--td-border-soft);
-}
-.td-testimonial-meta strong {
-  display: block;
-  font-size: 0.94rem;
-  color: var(--td-text);
-}
-.td-testimonial-meta span {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 0.8rem;
-  color: var(--td-text-muted);
-}
-.td-testimonial-track {
-  font-size: 0.76rem !important;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: var(--td-sky);
-  color: var(--td-signal) !important;
-  white-space: nowrap;
-}
-html.td-dark .td-testimonial-track {
-  background: rgba(255, 191, 53, 0.16);
-  color: var(--td-amber) !important;
-}
-
-/* 7. Floating WhatsApp CTA (Non-overlapping on Desktop & Mobile) */
-.td-wa-float {
-  position: fixed;
-  bottom: 22px;
-  inset-inline-start: 22px;
-  z-index: 940;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 11px 18px;
-  border-radius: 999px;
-  background: #1B8755;
-  color: #FFFFFF;
-  font-weight: 700;
-  font-size: 0.9rem;
-  text-decoration: none;
-  box-shadow: 0 10px 28px rgba(19, 44, 61, 0.28);
-  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
-}
-.td-wa-float:hover {
-  background: #156E45;
-  color: #FFFFFF;
-  transform: translateY(-2px);
-  box-shadow: 0 14px 32px rgba(19, 44, 61, 0.36);
-}
-.td-wa-float:focus-visible {
-  outline: 3px solid var(--td-amber);
-  outline-offset: 3px;
-}
-
-@media (max-width: 1120px) {
-  .td-testimonials-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-@media (max-width: 640px) {
-  .td-testimonials {
-    padding-block: 48px;
-  }
-  .td-testimonials-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
   .td-wa-float {
-    bottom: 16px;
+    bottom: 14px;
     inset-inline-start: 14px;
     padding: 11px;
     width: 48px;
@@ -1061,18 +1581,12 @@ html.td-dark .td-testimonial-track {
   }
 }
 
-
-/* 8. Visual Audit Polish: Mobile Hero Order & Solid Consent Card */
-.td-consent {
-  background: var(--td-surface) !important;
-  backdrop-filter: none !important;
-  box-shadow: 0 18px 48px rgba(11, 27, 38, 0.24) !important;
-}
-@media (max-width: 900px) {
-  .td-hero__copy {
-    order: 1 !important;
+/* Small Phones (<= 380px) */
+@media (max-width: 380px) {
+  .td-service-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
-  .td-hero__visual {
-    order: 2 !important;
+  .td-stat dd {
+    font-size: 1.28rem;
   }
 }
