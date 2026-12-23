@@ -7,9 +7,12 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, '..', 'dist');
 const port = Number(process.env.PORT || 4173);
-const host = process.env.HOST || '127.0.0.1';
+const explicitHost = process.env.HOST;
+const primaryHost = explicitHost || '127.0.0.1';
 const shouldOpen = process.argv.includes('--open');
-const serverUrl = `http://${host}:${port}/`;
+const serverUrl = explicitHost
+  ? `http://${explicitHost.includes(':') ? `[${explicitHost}]` : explicitHost}:${port}/`
+  : `http://localhost:${port}/`;
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -39,8 +42,8 @@ function openBrowser(url) {
   }
 }
 
-const server = http.createServer((req, res) => {
-  const reqUrl = new URL(req.url || '/', `http://${host}:${port}`);
+function handleRequest(req, res) {
+  const reqUrl = new URL(req.url || '/', `http://127.0.0.1:${port}`);
   let pathname = decodeURIComponent(reqUrl.pathname);
 
   if (pathname.includes('..')) {
@@ -77,7 +80,9 @@ const server = http.createServer((req, res) => {
   const ext = path.extname(filePath).toLowerCase();
   res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
   fs.createReadStream(filePath).pipe(res);
-});
+}
+
+const server = http.createServer(handleRequest);
 
 server.on('error', (err) => {
   if (err && err.code === 'EADDRINUSE') {
@@ -89,7 +94,22 @@ server.on('error', (err) => {
   process.exit(1);
 });
 
-server.listen(port, host, () => {
-  console.log(`Tech Deutsch 2.1 preview server running at ${serverUrl}`);
-  if (shouldOpen) openBrowser(serverUrl);
+server.listen(port, primaryHost, () => {
+  const finishStart = () => {
+    console.log(`Tech Deutsch 2.1 preview server running at ${serverUrl} (http://127.0.0.1:${port}/)`);
+    if (shouldOpen) openBrowser(serverUrl);
+  };
+
+  if (explicitHost) {
+    finishStart();
+    return;
+  }
+
+  const serverV6 = http.createServer(handleRequest);
+  serverV6.on('error', () => {
+    finishStart();
+  });
+  serverV6.listen(port, '::1', () => {
+    finishStart();
+  });
 });
