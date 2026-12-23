@@ -2187,10 +2187,25 @@ html.td-dark .td-input-wrap select option {
 }
 
 .td-footer-brand p {
-  margin: 0 0 20px;
+  margin: 0 0 14px;
   color: rgba(223, 231, 255, 0.85);
   font-size: 0.9rem;
   line-height: 1.65;
+}
+
+.td-footer-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  color: var(--td-mint);
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: color 0.18s ease;
+}
+
+.td-footer-phone:hover {
+  color: var(--td-amber);
 }
 
 .td-footer-social {
@@ -3032,6 +3047,41 @@ html.td-dark .td-article-de-block {
   margin: 0;
   font-size: 0.94rem;
   font-weight: 700;
+  line-height: 1.75;
+}
+
+.td-contact-dl dd a {
+  color: var(--td-heading-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.td-contact-dl dd a:hover {
+  color: var(--td-signal-dark);
+}
+
+html.td-dark .td-contact-dl dd a:hover {
+  color: var(--td-mint);
+}
+
+.td-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.td-contact-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.td-contact-socials .td-pill-badge {
+  min-height: 38px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
 }
 
 /* Legal Page */

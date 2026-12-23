@@ -1,8 +1,59 @@
+import { siteConfig, configuredUrl, configuredWhatsapp } from '../data/site-config.js';
 import { esc, renderLayout } from './layout.js';
 import { renderRegisterFormCard } from './components.js';
 
 export function renderContactPage(t) {
   const c = t.contactPage;
+  const lang = t.lang;
+  const waNum = configuredWhatsapp();
+  const waHref = waNum ? `${siteConfig.links.whatsappBase}${waNum}` : '';
+  const phoneDisplay = siteConfig.links.phoneDisplay || (waNum ? `+${waNum}` : '');
+  const tgHref = configuredUrl(siteConfig.links.telegramChannel);
+  const activeSocials = (siteConfig.links.socials || []).filter((s) => Boolean(configuredUrl(s.href)));
+
+  const channelParts = [];
+  if (waHref) {
+    channelParts.push(
+      `<a href="${esc(waHref)}" target="_blank" rel="noopener noreferrer">WhatsApp: <span dir="ltr">${esc(phoneDisplay)}</span></a>`
+    );
+  }
+  if (tgHref) {
+    const tgLabel = tgHref.replace(/^https?:\/\/t\.me\//i, '@');
+    channelParts.push(
+      `<a href="${esc(tgHref)}" target="_blank" rel="noopener noreferrer">Telegram: <span dir="ltr">${esc(tgLabel)}</span></a>`
+    );
+  }
+  const channelDdHtml = channelParts.length
+    ? channelParts.join('<br>')
+    : esc(c.channelValue);
+
+  const actionButtons = [];
+  if (waHref) {
+    actionButtons.push(
+      `<a class="td-btn td-btn--amber" href="${esc(waHref)}" target="_blank" rel="noopener noreferrer">${esc(
+        lang === 'ar' ? 'راسلنا واتساب' : lang === 'de' ? 'Per WhatsApp schreiben' : 'Message on WhatsApp'
+      )}</a>`
+    );
+  }
+  if (tgHref) {
+    actionButtons.push(
+      `<a class="td-btn td-btn--signal" href="${esc(tgHref)}" target="_blank" rel="noopener noreferrer">${esc(
+        lang === 'ar' ? 'قناة تيليجرام' : lang === 'de' ? 'Telegram-Kanal' : 'Telegram Channel'
+      )}</a>`
+    );
+  }
+  const actionsHtml = actionButtons.length
+    ? `<div class="td-contact-actions">${actionButtons.join('')}</div>`
+    : '';
+
+  const socialChipsHtml = activeSocials.length
+    ? `<div class="td-contact-socials">${activeSocials
+        .map(
+          (s) =>
+            `<a class="td-pill-badge" href="${esc(configuredUrl(s.href))}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`
+        )
+        .join('')}</div>`
+    : '';
 
   const bodyHtml = `
     <section class="td-page-hero">
@@ -25,13 +76,15 @@ export function renderContactPage(t) {
             </div>
             <div>
               <dt>${esc(c.channelLabel)}</dt>
-              <dd>${esc(c.channelValue)}</dd>
+              <dd>${channelDdHtml}</dd>
             </div>
             <div>
               <dt>${esc(c.responseLabel)}</dt>
               <dd>${esc(c.responseValue)}</dd>
             </div>
           </dl>
+          ${actionsHtml}
+          ${socialChipsHtml}
           <div class="td-highlight-banner" style="margin-top:20px">
             ${esc(t.noticeBanner)}
           </div>

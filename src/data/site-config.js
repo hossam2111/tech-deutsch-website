@@ -18,23 +18,24 @@ export const siteConfig = {
     // Leave siteUrl empty for relative-safe canonicals until a verified new domain is owned.
     siteUrl: '',
   },
-  // Replace placeholders with verified, admin-owned official channels before launch.
+  // Verified admin-owned official channels.
   // Empty strings and '#register' placeholders are automatically hidden by configuredUrl().
   links: {
-    whatsappBase: 'https://wa.me/', // e.g. 'https://wa.me/49XXXXXXXXXX'
-    whatsappNumber: '',             // digits only without '+' once approved
-    telegramChannel: '#register',   // placeholder — e.g. 'https://t.me/YourVerifiedChannel'
-    newsletterUrl: '',              // optional hosted signup URL (https://...) once approved
-    portalLogin: '#register',       // placeholder — e.g. student LMS login URL (https://...) once owned
-    portalRegister: '#register',    // placeholder — e.g. registration portal URL (https://...) once owned
-    contactEmail: '',               // e.g. independent admin-owned email
+    whatsappBase: 'https://wa.me/',
+    whatsappNumber: '201067960925',            // +20 106 796 0925
+    phoneDisplay: '+20 106 796 0925',
+    telegramChannel: 'https://t.me/techdeutsch',
+    newsletterUrl: '',                         // optional hosted signup URL (https://...) once approved
+    portalLogin: '',                           // optional student LMS login URL (https://...) once owned
+    portalRegister: '',                        // optional registration portal URL (https://...) once owned
+    contactEmail: '',                          // optional independent admin-owned email
     socials: [
-      { id: 'telegram', label: 'Telegram', href: '#register' },   // placeholder
-      { id: 'instagram', label: 'Instagram', href: '#register' }, // placeholder
-      { id: 'facebook', label: 'Facebook', href: '#register' },   // placeholder
-      { id: 'youtube', label: 'YouTube', href: '#register' },     // placeholder
-      { id: 'tiktok', label: 'TikTok', href: '#register' },       // placeholder
-      { id: 'linkedin', label: 'LinkedIn', href: '#register' },   // placeholder
+      { id: 'telegram', label: 'Telegram', href: 'https://t.me/techdeutsch' },
+      { id: 'facebook', label: 'Facebook', href: 'https://www.facebook.com/techdeutsch' },
+      { id: 'instagram', label: 'Instagram', href: 'https://www.instagram.com/techdeutsch23/' },
+      { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@TechDeutsch-ks1rr' },
+      { id: 'tiktok', label: 'TikTok', href: 'https://www.tiktok.com/@techdeutsch' },
+      { id: 'linkedin', label: 'LinkedIn', href: '' }, // hidden until verified
     ],
   },
   // Countries/markets aligned with Brand Book p.04 — used ONLY for timezone & quote currency inquiry.

@@ -73,14 +73,14 @@ Last build & verification: **2026-12-23** — **78 static HTML pages** (26 route
 - **`scripts/build.mjs`**: Rewrites root-absolute URLs across `href`, `src`, `data-search-url`, and every candidate inside `srcset`.
 
 ### Config-Driven Launch Checklist (`website/src/data/site-config.js`)
-Unconfigured links are **hidden at build time** (no dead `#register` login/subscribe/social/newsletter/channel placeholders). Populate verified, admin-owned URLs and rebuild to automatically activate them:
-1. `links.whatsappNumber` — digits only (no `+`) → activates WhatsApp CTAs & prefilled inquiry composer link.
-2. `links.telegramChannel` — `https://t.me/...` → fallback channel link when WhatsApp is empty.
-3. `links.portalLogin` — `https://...` → activates desktop & mobile Student Login links + nav separator.
-4. `links.portalRegister` — `https://...` → redirects header Register CTA to external portal when ready.
-5. `links.newsletterUrl` — `https://...` → activates Subscribe CTA in header & hosted-signup card in footer (switches footer from compact 5-col to 6-col).
-6. `links.socials[].href` — `https://...` → activates verified social icon buttons in footer.
-7. `brand.siteUrl` — verified domain once owned → updates `hreflang`, `og:image`, and `sitemap.xml`.
+Unconfigured links remain **hidden at build time** (no dead `#register` login/subscribe/newsletter/social placeholders). Active verified channels:
+1. **ACTIVE** `links.whatsappNumber` — `201067960925` (`+20 106 796 0925` → `https://wa.me/201067960925`) — renders in footer, `/contact/`, course/service details, and prefilled inquiry composer (`data-channel-link`).
+2. **ACTIVE** `links.telegramChannel` — `https://t.me/techdeutsch` (`@techdeutsch`, verified live `Tech Deutsch🇩🇪 (TD)`).
+3. **ACTIVE** `links.socials[]` — Facebook (`https://www.facebook.com/techdeutsch`), Instagram (`https://www.instagram.com/techdeutsch23/`), YouTube (`https://www.youtube.com/@TechDeutsch-ks1rr`), TikTok (`https://www.tiktok.com/@techdeutsch`), Telegram (`https://t.me/techdeutsch`). **Pending:** LinkedIn (`''`, hidden until verified).
+4. **Pending** `links.portalLogin` — `''` (hidden until student LMS URL is owned).
+5. **Pending** `links.portalRegister` — `''` (routes to localized `#register` / `/contact/#register`).
+6. **Pending** `links.newsletterUrl` — `''` (hidden; compact 5-col footer active).
+7. **Pending** `brand.siteUrl` — `''` (verified domain once owned → updates `hreflang`, `og:image`, and `sitemap.xml`).
 
 ### Verification Summary (`2026-12-23`)
 - `npm run generate-banners`: 13 banners + 5 editorial visual SVGs generated (exit 0).

@@ -1,4 +1,4 @@
-import { siteConfig, configuredUrl, getRegisterHref } from '../data/site-config.js';
+import { siteConfig, configuredUrl, configuredWhatsapp, getRegisterHref } from '../data/site-config.js';
 import { courses } from '../data/courses.js';
 import { services } from '../data/services.js';
 import { articles } from '../data/articles.js';
@@ -245,6 +245,9 @@ export function renderLayout({
           <img src="${logoSrc}" alt="Tech Deutsch" width="200" height="40">
         </a>
         <p>${esc(t.footer.tagline)}</p>
+        ${configuredWhatsapp()
+          ? `<a class="td-footer-phone" href="${esc(siteConfig.links.whatsappBase + configuredWhatsapp())}" target="_blank" rel="noopener noreferrer">WhatsApp: <span dir="ltr">${esc(siteConfig.links.phoneDisplay || `+${configuredWhatsapp()}`)}</span></a>`
+          : ''}
         ${socialLinksHtml}
       </div>
 
