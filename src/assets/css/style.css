@@ -758,7 +758,7 @@ html[lang="ar"] .td-hero h1 {
   width: min(100%, 490px);
 }
 
-/* Brand Book speech-bubble curved frame — faces never obscured by text */
+/* Brand Book speech-bubble "D" frame — always upright "D" in AR/EN/DE (never mirrored) */
 .td-hero__frame {
   position: relative;
   width: 100%;
@@ -768,10 +768,6 @@ html[lang="ar"] .td-hero h1 {
   border: 6px solid rgba(255, 255, 255, 0.14);
   box-shadow: var(--td-shadow-strong);
   background: var(--td-ink-soft);
-}
-
-html[dir="rtl"] .td-hero__frame {
-  border-radius: 240px 28px 28px 240px;
 }
 
 .td-hero__frame img {
@@ -784,7 +780,8 @@ html[dir="rtl"] .td-hero__frame {
 .td-hero__bubble-chip {
   position: absolute;
   bottom: -18px;
-  inset-inline-start: 16px;
+  left: 16px;
+  right: auto;
   display: inline-flex;
   align-items: center;
   gap: 10px;
