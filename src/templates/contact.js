@@ -31,8 +31,14 @@ export function renderContactPage(t) {
 
   const actionButtons = [];
   if (waHref) {
+    const waPrefill =
+      lang === 'ar'
+        ? `مرحبًا تيك دويتش، أريد الاستفسار عن برامج الألمانية (${t.deliveryBadge}).`
+        : lang === 'de'
+          ? `Hallo Tech Deutsch, ich habe eine Frage zu den Deutschkursen (${t.deliveryBadge}).`
+          : `Hello Tech Deutsch, I would like to inquire about your German programs (${t.deliveryBadge}).`;
     actionButtons.push(
-      `<a class="td-btn td-btn--amber" href="${esc(waHref)}" target="_blank" rel="noopener noreferrer">${esc(
+      `<a class="td-btn td-btn--amber" href="${esc(`${waHref}?text=${encodeURIComponent(waPrefill)}`)}" target="_blank" rel="noopener noreferrer">${esc(
         lang === 'ar' ? 'راسلنا واتساب' : lang === 'de' ? 'Per WhatsApp schreiben' : 'Message on WhatsApp'
       )}</a>`
     );
@@ -97,11 +103,20 @@ export function renderContactPage(t) {
     </section>
   `;
 
+  const contactSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'ContactPage',
+    name: t.nav.contact,
+    description: c.heroSubtitle,
+    inLanguage: lang,
+  };
+
   return renderLayout({
     t,
     pageTitle: t.nav.contact,
     description: c.heroSubtitle,
     routePath: '/contact/',
     bodyHtml,
+    extraJsonLd: contactSchema,
   });
 }

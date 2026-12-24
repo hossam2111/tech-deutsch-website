@@ -227,6 +227,17 @@ for (const file of files) {
   if (/property="og:image" content="[^"]+\.svg"/i.test(html)) {
     assetErrors.push(`${rel}: og:image points to SVG (social crawlers require raster JPG/PNG)`);
   }
+
+  // 6b2) Validate every JSON-LD script parses cleanly
+  const ldRegex = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g;
+  let ldMatch;
+  while ((ldMatch = ldRegex.exec(html)) !== null) {
+    try {
+      JSON.parse(ldMatch[1]);
+    } catch (err) {
+      assetErrors.push(`${rel}: invalid JSON-LD (${err.message})`);
+    }
+  }
 }
 
 // 6c) Verify 404.html policy & markup

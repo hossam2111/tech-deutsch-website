@@ -1,6 +1,5 @@
 /**
  * Tech Deutsch 2.1 — Local Storage / Cookie Consent Drawer
- * Reverse-engineered from dkw-akademie.com consent controller.
  */
 (function () {
   'use strict';
@@ -54,6 +53,12 @@
     trigger.addEventListener('click', function () {
       show();
     });
+  });
+
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !box.hidden && readSaved() !== null) {
+      hide();
+    }
   });
 
   if (readSaved() === null) {

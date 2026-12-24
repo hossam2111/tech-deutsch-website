@@ -1,6 +1,5 @@
 /**
  * Tech Deutsch 2.1 — Accessible Scroll Reveal & Stat Counters
- * Faithfully reverse-engineered from dkw-akademie.com motion.js.
  */
 (function () {
   'use strict';
@@ -19,6 +18,7 @@
     '.td-course-card',
     '.td-service-item',
     '.td-experience-card',
+    '.td-testimonial-card',
     '.td-prompt-widget',
     '.td-faq-grid details',
     '.td-register-card',
@@ -103,10 +103,11 @@
 
   function countUp(span) {
     const raw = span.textContent.trim();
+    if (/^\d+\.\d+$/.test(raw)) return;
     const digits = raw.replace(/[^\d]/g, '');
     if (!digits.length) return;
     const target = parseInt(digits, 10);
-    if (target < 10) return;
+    if (target < 10 || (target >= 1990 && target <= 2099 && !raw.includes(','))) return;
     const separator = raw.indexOf(',') > -1 ? ',' : '';
     const startVal = Math.round(target * 0.4);
     const duration = 550;
@@ -129,7 +130,7 @@
   }
 
   function startCounters() {
-    const spans = document.querySelectorAll('.td-stat strong [data-count]');
+    const spans = document.querySelectorAll('.td-stat [data-count]');
     if (!spans.length || REDUCED || !('IntersectionObserver' in window)) return;
     const observer = new IntersectionObserver(
       function (entries) {
