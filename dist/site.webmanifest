@@ -1,0 +1,21 @@
+{
+  "name": "Tech Deutsch | تيك دويتش",
+  "short_name": "Tech Deutsch",
+  "description": "تيك دويتش أكاديمية لتعليم الألمانية للناطقين بالعربية أونلاين مباشر. المدرّس يقود الحصة والطالب يتكلّم ويعيد المحاولة مع تصحيح مباشر.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F6F4EF",
+  "theme_color": "#132C3D",
+  "icons": [
+    {
+      "src": "./assets/logos/TD-App-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./assets/logos/TD-App-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

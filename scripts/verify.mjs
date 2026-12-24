@@ -309,14 +309,24 @@ function verifySvg(dir, fileName, kind) {
 for (const name of expectedBanners) verifySvg(bannersDir, name, 'banners');
 for (const name of expectedVisuals) verifySvg(graphicsDir, name, 'graphics');
 
-// 9) Ensure sitemap.xml and robots.txt exist and are clean
-for (const metaFile of ['sitemap.xml', 'robots.txt']) {
+// 9) Ensure sitemap.xml, robots.txt, llms.txt & site.webmanifest exist and are clean
+for (const metaFile of ['sitemap.xml', 'robots.txt', 'llms.txt', 'site.webmanifest']) {
   const full = path.join(distDir, metaFile);
   if (!fs.existsSync(full)) assetErrors.push(`Missing ${metaFile}`);
   else {
     const content = fs.readFileSync(full, 'utf8');
     if (/techdeutsch\.com/i.test(content) || /dkw-akademie/i.test(content)) {
       policyViolations.push(`${metaFile}: matched forbidden domain`);
+    }
+    if (metaFile === 'sitemap.xml' && !content.includes('xhtml:link')) {
+      assetErrors.push('sitemap.xml: missing multilingual xhtml:link hreflang alternates');
+    }
+    if (metaFile === 'site.webmanifest') {
+      try {
+        JSON.parse(content);
+      } catch (err) {
+        assetErrors.push(`site.webmanifest: invalid JSON (${err.message})`);
+      }
     }
   }
 }

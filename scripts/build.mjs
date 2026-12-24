@@ -112,24 +112,100 @@ for (const lang of siteConfig.brand.languages) {
   writeRoute(lang, '/privacy-policy/', renderPrivacyPage(t));
 }
 
-// 3) sitemap.xml & robots.txt
+// 3) Multilingual sitemap.xml (with xhtml:link hreflang), robots.txt, llms.txt & site.webmanifest
 const baseUrl = siteConfig.brand.siteUrl ? siteConfig.brand.siteUrl.replace(/\/$/, '') : 'https://REPLACE-WITH-VERIFIED-DOMAIN.example';
+const buildDate = new Date().toISOString().slice(0, 10);
+
+function routeSubPath(urlPath) {
+  if (urlPath === '/en/' || urlPath === '/de/') return '/';
+  if (urlPath.startsWith('/en/')) return urlPath.slice(3);
+  if (urlPath.startsWith('/de/')) return urlPath.slice(3);
+  return urlPath;
+}
+
 const sitemapEntries = writtenRoutes
-  .map((r) => `  <url><loc>${baseUrl}${r}</loc></url>`)
+  .map((r) => {
+    const sub = routeSubPath(r);
+    const alts = ['ar', 'en', 'de']
+      .map((code) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${baseUrl}${localeHref(code, sub)}" />`)
+      .join('\n');
+    const xdef = `    <xhtml:link rel="alternate" hreflang="x-default" href="${baseUrl}${localeHref('ar', sub)}" />`;
+    return `  <url>\n    <loc>${baseUrl}${r}</loc>\n    <lastmod>${buildDate}</lastmod>\n${alts}\n${xdef}\n  </url>`;
+  })
   .join('\n');
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${sitemapEntries}
 </urlset>
 `;
 fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
 
 const robotsTxt = siteConfig.brand.siteUrl
-  ? `User-agent: *\nAllow: /\nSitemap: ${baseUrl}/sitemap.xml\n`
+  ? `User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}/sitemap.xml\n`
   : `User-agent: *\nAllow: /\n# Update Sitemap URL once a verified domain is owned in src/data/site-config.js\n`;
 fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
+
+// AI-SEO / GEO discovery file (llms.txt) — strictly online-only, zero unapproved prices
+const llmsLines = [
+  '# Tech Deutsch | تيك دويتش',
+  '',
+  '> Live online-only German language academy (CEFR A1–C1, Speaking Lab, Private 3, Exam Prep, Nursing B2 Pflege, Ausbildung & Career German) serving Arabic-speaking learners across Egypt, Saudi Arabia, Qatar, UAE, Iraq, Syria, Algeria, and Germany/Europe since 2020.',
+  '',
+  '## Key Facts',
+  '- Delivery format: **Live Online Only** (`أونلاين فقط` / `Online Only` / `Nur online`). No physical classrooms or branches.',
+  '- Teaching method: Teacher-led live speaking sessions; students speak, receive clear correction, and retry. Optional AI review tools support practice between sessions and never replace the teacher or receive student audio.',
+  '- Languages of this site: Arabic RTL (`/`), English LTR (`/en/`), German LTR (`/de/`).',
+  '- Pricing & enrollment: Confirmed in writing per country of residence, cohort schedule, and seat availability before any payment via official WhatsApp or Telegram.',
+  '- Exam preparation: Structured speaking and exam training only; Tech Deutsch does not issue official exam certificates or guarantee exam results.',
+  '',
+  '## Official Channels',
+  siteConfig.links.whatsappNumber ? `- WhatsApp: https://wa.me/${siteConfig.links.whatsappNumber} (${siteConfig.links.phoneDisplay})` : null,
+  siteConfig.links.telegramChannel ? `- Telegram: ${siteConfig.links.telegramChannel}` : null,
+  ...siteConfig.links.socials
+    .filter((s) => s.href && s.id !== 'telegram')
+    .map((s) => `- ${s.label}: ${s.href}`),
+  '',
+  '## Core Pages',
+  `- Home (AR): ${baseUrl}/`,
+  `- Home (EN): ${baseUrl}/en/`,
+  `- Home (DE): ${baseUrl}/de/`,
+  `- All Courses (AR): ${baseUrl}/courses/`,
+  `- All Courses (EN): ${baseUrl}/en/courses/`,
+  `- All Courses (DE): ${baseUrl}/de/courses/`,
+  `- About: ${baseUrl}/en/about/`,
+  `- Contact & Registration: ${baseUrl}/en/contact/`,
+  '',
+  '## Programs (12 Live Online Tracks)',
+  ...courses.map((c) => `- [${c.en.title} (${c.code})](${baseUrl}/en/courses/${c.slug}/): ${c.en.summary}`),
+  '',
+  '## Services (5)',
+  ...services.map((s) => `- [${s.en.title}](${baseUrl}/en/services/${s.slug}/): ${s.en.lead}`),
+  '',
+  '## Learning Guides & Articles (6)',
+  ...articles.map((a) => `- [${a.en.title}](${baseUrl}/en/articles/${a.slug}/): ${a.en.excerpt}`),
+  '',
+].filter((line) => line !== null);
+fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsLines.join('\n'), 'utf8');
+
+// Web App Manifest (site.webmanifest)
+const webManifest = {
+  name: 'Tech Deutsch | تيك دويتش',
+  short_name: 'Tech Deutsch',
+  description: i18n.ar.metaDescription,
+  start_url: './',
+  display: 'standalone',
+  background_color: '#F6F4EF',
+  theme_color: '#132C3D',
+  icons: [
+    { src: './assets/logos/TD-App-180.png', sizes: '180x180', type: 'image/png' },
+    { src: './assets/logos/TD-App-512.png', sizes: '512x512', type: 'image/png' },
+  ],
+};
+fs.writeFileSync(path.join(distDir, 'site.webmanifest'), JSON.stringify(webManifest, null, 2) + '\n', 'utf8');
+
 fs.writeFileSync(path.join(distDir, '404.html'), renderNotFoundPage(), 'utf8');
 fs.writeFileSync(path.join(distDir, '.nojekyll'), '', 'utf8');
 
-console.log(`Built ${writtenRoutes.length} HTML pages + 404.html + assets + sitemap.xml + robots.txt into ${distDir}`);
+console.log(`Built ${writtenRoutes.length} HTML pages + 404.html + llms.txt + site.webmanifest + sitemap.xml + robots.txt into ${distDir}`);

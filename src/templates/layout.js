@@ -181,6 +181,7 @@ export function renderLayout({
   <link rel="alternate" hreflang="x-default" href="${esc(base + localeHref('ar', routePath))}">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logos/TD-App-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/logos/TD-App-180.png">
+  <link rel="manifest" href="/site.webmanifest">
   <script>try{if(localStorage.getItem('td-theme')==='dark')document.documentElement.classList.add('td-dark')}catch(e){}</script>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/style.css">
