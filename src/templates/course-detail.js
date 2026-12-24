@@ -1,4 +1,4 @@
-import { configuredWhatsapp } from '../data/site-config.js';
+import { siteConfig, configuredWhatsapp } from '../data/site-config.js';
 import { esc, localeHref, renderLayout } from './layout.js';
 import { renderRegisterFormCard } from './components.js';
 
@@ -15,8 +15,14 @@ export function renderCourseDetailPage(course, t) {
   const whyList = d.whyItems.map((item) => `<li>${esc(item)}</li>`).join('');
 
   const waNum = configuredWhatsapp();
+  const waPrefill =
+    lang === 'ar'
+      ? `مرحبًا تيك دويتش، أريد الاستفسار عن برنامج «${c.title}» (${t.deliveryBadge}).`
+      : lang === 'de'
+        ? `Hallo Tech Deutsch, ich interessiere mich für „${c.title}“ (${t.deliveryBadge}).`
+        : `Hello Tech Deutsch, I would like to inquire about "${c.title}" (${t.deliveryBadge}).`;
   const waBtnHtml = waNum
-    ? `<a class="td-btn td-btn--amber" href="https://wa.me/${esc(waNum)}" target="_blank" rel="noopener noreferrer">${esc(lang === 'ar' ? 'واتساب' : 'WhatsApp')}</a>`
+    ? `<a class="td-btn td-btn--amber" href="https://wa.me/${esc(waNum)}?text=${encodeURIComponent(waPrefill)}" target="_blank" rel="noopener noreferrer">${esc(lang === 'ar' ? 'واتساب' : 'WhatsApp')}</a>`
     : '';
 
   const logoPrimary = lang === 'ar' ? '/assets/logos/TD-ar-Primary.svg' : '/assets/logos/TD-en-Primary.svg';
@@ -104,12 +110,39 @@ export function renderCourseDetailPage(course, t) {
     </section>
   `;
 
+  const base = siteConfig.brand.siteUrl ? siteConfig.brand.siteUrl.replace(/\/$/, '') : '';
+  const courseSchemas = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Course',
+      name: c.title,
+      description: c.summary,
+      courseCode: course.code,
+      courseMode: 'online',
+      inLanguage: ['de', lang],
+      provider: {
+        '@type': 'EducationalOrganization',
+        name: lang === 'ar' ? 'Tech Deutsch | تيك دويتش' : 'Tech Deutsch',
+        ...(base ? { url: `${base}/` } : {}),
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Tech Deutsch', ...(base ? { item: `${base}${localeHref(lang, '/')}` } : {}) },
+        { '@type': 'ListItem', position: 2, name: d.backToCourses, ...(base ? { item: `${base}${localeHref(lang, '/courses/')}` } : {}) },
+        { '@type': 'ListItem', position: 3, name: c.title, ...(base ? { item: `${base}${localeHref(lang, `/courses/${course.slug}/`)}` } : {}) },
+      ],
+    },
+  ];
+
   return renderLayout({
     t,
     pageTitle: c.title,
     description: c.summary,
     routePath: `/courses/${course.slug}/`,
     bodyHtml,
-    ogImage: `/assets/banners/${course.banner}`,
+    extraJsonLd: courseSchemas,
   });
 }

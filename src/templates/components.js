@@ -67,7 +67,7 @@ export function renderCourseCard(course, t) {
   const dirArrow = lang === 'ar' ? icon('arrowLeft', { size: 15 }) : icon('arrowRight', { size: 15 });
   return `<article class="td-course-card" data-course-card data-category="${esc(course.category)}" data-search-text="${esc(searchText)}">
     <a class="td-course-image" href="${esc(url)}">
-      <img src="/assets/banners/${esc(course.banner)}" alt="${esc(c.title)}" width="1200" height="675" decoding="async">
+      <img src="/assets/banners/${esc(course.banner)}" alt="${esc(c.title)}" width="1200" height="675" loading="lazy" decoding="async">
     </a>
     <div class="td-course-copy">
       <div class="td-course-meta">

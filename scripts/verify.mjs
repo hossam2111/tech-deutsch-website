@@ -16,9 +16,15 @@ function walkHtml(dir) {
   return out;
 }
 
-const files = walkHtml(distDir);
+const allHtmlFiles = walkHtml(distDir);
+const notFoundFile = path.join(distDir, '404.html');
+const files = allHtmlFiles.filter((f) => path.resolve(f) !== path.resolve(notFoundFile));
 if (files.length !== 90) {
-  console.error(`Expected 90 HTML pages, found ${files.length}`);
+  console.error(`Expected 90 route HTML pages, found ${files.length}`);
+  process.exit(1);
+}
+if (!fs.existsSync(notFoundFile)) {
+  console.error('Missing branded 404.html in dist/');
   process.exit(1);
 }
 
@@ -210,6 +216,30 @@ for (const file of files) {
       checkLocalTarget(file, rel, urlPart, 'srcset');
     }
   }
+
+  // 6b) SEO & social card hygiene (canonical, og:url, twitter:card, raster og:image)
+  if (siteConfig.brand.siteUrl && !html.includes('<link rel="canonical"')) {
+    assetErrors.push(`${rel}: missing canonical link`);
+  }
+  if (!html.includes('name="twitter:card"')) {
+    assetErrors.push(`${rel}: missing twitter:card meta`);
+  }
+  if (/property="og:image" content="[^"]+\.svg"/i.test(html)) {
+    assetErrors.push(`${rel}: og:image points to SVG (social crawlers require raster JPG/PNG)`);
+  }
+}
+
+// 6c) Verify 404.html policy & markup
+{
+  const html404 = fs.readFileSync(notFoundFile, 'utf8');
+  for (const rx of forbidden) {
+    if (rx.test(html404)) {
+      policyViolations.push(`404.html: matched forbidden pattern ${rx}`);
+    }
+  }
+  if (!html404.includes('أونلاين مباشر') || !html404.includes('#FFBF35')) {
+    assetErrors.push('404.html: missing brand delivery badge or Amber #FFBF35 mark');
+  }
 }
 
 // 7) Check optimized Conversation JPGs and absence of multi-MB PNGs
@@ -280,7 +310,7 @@ for (const metaFile of ['sitemap.xml', 'robots.txt']) {
   }
 }
 
-console.log(`Checked ${files.length} HTML pages + ${expectedBanners.length} banners + ${expectedVisuals.length} visual SVGs + ${expectedJpgs.length} optimized JPGs.`);
+console.log(`Checked ${files.length} HTML pages + 404.html + ${expectedBanners.length} banners + ${expectedVisuals.length} visual SVGs + ${expectedJpgs.length} optimized JPGs.`);
 if (langErrors.length) console.error('LANG/DIR/BADGE ERRORS:\n' + langErrors.join('\n'));
 if (policyViolations.length) console.error('POLICY VIOLATIONS:\n' + policyViolations.join('\n'));
 if (placeholderErrors.length) console.error('PLACEHOLDER ERRORS:\n' + placeholderErrors.join('\n'));

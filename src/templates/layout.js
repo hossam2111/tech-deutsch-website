@@ -28,6 +28,7 @@ export function renderLayout({
   bodyHtml,
   ogImage = '/assets/graphics/Conversation-01.jpg',
   hasRegister = true,
+  extraJsonLd = null,
 }) {
   const lang = t.lang;
   const dir = t.dir;
@@ -49,28 +50,42 @@ export function renderLayout({
   const registerExtAttrs = registerHref.startsWith('https://') ? ' target="_blank" rel="noopener noreferrer"' : '';
 
   const base = siteConfig.brand.siteUrl ? siteConfig.brand.siteUrl.replace(/\/$/, '') : '';
+  const canonicalUrl = base ? `${base}${localeHref(lang, routePath)}` : '';
+  const safeOgImage = ogImage && !ogImage.endsWith('.svg') ? ogImage : '/assets/graphics/Conversation-01.jpg';
+  const ogImageUrl = base + safeOgImage;
+  const ogLocale = lang === 'ar' ? 'ar_AR' : lang === 'de' ? 'de_DE' : 'en_US';
   const altLinks = ['ar', 'en', 'de']
     .map((code) => `<link rel="alternate" hreflang="${code}" href="${esc(base + localeHref(code, routePath))}">`)
     .join('\n  ');
 
-  const jsonLd = JSON.stringify({
+  const orgSchema = {
     '@context': 'https://schema.org',
     '@type': 'EducationalOrganization',
     name: lang === 'ar' ? 'Tech Deutsch | تيك دويتش' : 'Tech Deutsch',
     description: desc,
-    areaServed: ['DE', 'SA', 'QA', 'IQ', 'SY', 'EG'],
+    ...(base ? { url: `${base}/`, logo: `${base}/assets/logos/TD-App-512.png` } : {}),
+    ...(activeSocials.length ? { sameAs: activeSocials.map((s) => configuredUrl(s.href)) } : {}),
+    areaServed: ['DE', 'SA', 'QA', 'AE', 'IQ', 'SY', 'EG', 'DZ'],
     availableLanguage: ['ar', 'en', 'de'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: t.courses.title,
-      itemListElement: courses.slice(0, 6).map((c) => ({
+      itemListElement: courses.map((c) => ({
         '@type': 'Course',
         name: c[lang].title,
         description: c[lang].summary,
         courseMode: 'online',
+        ...(base ? { url: `${base}${localeHref(lang, `/courses/${c.slug}/`)}` } : {}),
       })),
     },
-  });
+  };
+  const extraSchemas = Array.isArray(extraJsonLd) ? extraJsonLd.filter(Boolean) : extraJsonLd ? [extraJsonLd] : [];
+  const jsonLdScripts = [orgSchema, ...extraSchemas]
+    .map((schema) => `<script type="application/ld+json">${JSON.stringify(schema)}</script>`)
+    .join('\n  ');
+
+  const primaryNavAria = lang === 'ar' ? 'التنقل الرئيسي' : lang === 'de' ? 'Hauptnavigation' : 'Primary navigation';
+  const socialsAria = lang === 'ar' ? 'حسابات تيك دويتش الرسمية' : lang === 'de' ? 'Offizielle Kanäle' : 'Social channels';
 
   const serviceMenuItems = services
     .map((s) => `<a href="${esc(localeHref(lang, `/services/${s.slug}/`))}">${esc(s[lang].title)}</a>`)
@@ -94,7 +109,7 @@ export function renderLayout({
     .join('');
 
   const socialLinksHtml = activeSocials.length
-    ? `<div class="td-footer-social" role="group" aria-label="Social channels">
+    ? `<div class="td-footer-social" role="group" aria-label="${esc(socialsAria)}">
           ${activeSocials
             .map(
               (s) =>
@@ -150,10 +165,18 @@ export function renderLayout({
   <meta name="theme-color" content="#132C3D">
   <title>${esc(fullTitle)}</title>
   <meta name="description" content="${esc(desc)}">
+  ${canonicalUrl ? `<link rel="canonical" href="${esc(canonicalUrl)}">` : ''}
+  <meta property="og:site_name" content="Tech Deutsch">
+  <meta property="og:locale" content="${ogLocale}">
   <meta property="og:title" content="${esc(fullTitle)}">
   <meta property="og:description" content="${esc(desc)}">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="${esc(base + ogImage)}">
+  ${canonicalUrl ? `<meta property="og:url" content="${esc(canonicalUrl)}">` : ''}
+  <meta property="og:image" content="${esc(ogImageUrl)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(fullTitle)}">
+  <meta name="twitter:description" content="${esc(desc)}">
+  <meta name="twitter:image" content="${esc(ogImageUrl)}">
   ${altLinks}
   <link rel="alternate" hreflang="x-default" href="${esc(base + localeHref('ar', routePath))}">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logos/TD-App-32.png">
@@ -162,7 +185,7 @@ export function renderLayout({
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/style.css">
   <link rel="stylesheet" href="/assets/css/refine.css">
-  <script type="application/ld+json">${jsonLd}</script>
+  ${jsonLdScripts}
 </head>
 <body>
   <a class="screen-reader-text skip-link" href="#main-content">${esc(t.skipLink)}</a>
@@ -173,7 +196,7 @@ export function renderLayout({
         <img src="${logoSrc}" alt="Tech Deutsch" width="186" height="36">
       </a>
 
-      <nav class="td-menu" id="td-primary-nav" aria-label="Primary navigation">
+      <nav class="td-menu" id="td-primary-nav" aria-label="${esc(primaryNavAria)}">
         <div class="td-nav-dropdown">
           <a href="${esc(coursesUrl)}" aria-haspopup="true">${esc(t.nav.programs)} ${icon('chevronDown', { size: 15, className: 'td-nav-chev' })}</a>
           <div class="td-nav-submenu">${courseMenuItems}</div>
@@ -296,7 +319,7 @@ export function renderLayout({
     ? `<a class="td-wa-float" href="${esc(siteConfig.links.whatsappBase + configuredWhatsapp())}" target="_blank" rel="noopener noreferrer" aria-label="${esc(lang === 'ar' ? 'تواصل عبر واتساب' : lang === 'de' ? 'Per WhatsApp schreiben' : 'Chat on WhatsApp')}">${icon('messageCircle', { size: 22 })}<span>${esc(lang === 'ar' ? 'واتساب' : 'WhatsApp')}</span></a>`
     : ''}
 
-  <button type="button" class="td-scroll-top" aria-label="${esc(t.scrollTopAria)}">↑</button>
+  <button type="button" class="td-scroll-top" aria-label="${esc(t.scrollTopAria)}">${icon('arrowUp', { size: 20 })}</button>
 
   <script src="/assets/js/site.js" defer></script>
   <script src="/assets/js/motion.js" defer></script>

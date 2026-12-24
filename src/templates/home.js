@@ -186,7 +186,7 @@ export function renderHomePage(t) {
           </div>
           <a class="td-btn td-btn--outline-ink" href="${esc(localeHref(lang, '/courses/'))}">${esc(t.courses.allCta)}</a>
         </div>
-        <div class="td-filter-pills" role="group" aria-label="Filter programs">${filterPills}</div>
+        <div class="td-filter-pills" role="group" aria-label="${esc(lang === 'ar' ? 'تصفية البرامج' : lang === 'de' ? 'Programme filtern' : 'Filter programs')}">${filterPills}</div>
         <div class="td-course-grid" data-course-grid>${courseCards}</div>
         ${placementBanner}
       </div>
@@ -258,11 +258,22 @@ export function renderHomePage(t) {
     ${renderRegisterSection(t)}
   `;
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: t.faq.items.map((item) => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: item.a },
+    })),
+  };
+
   return renderLayout({
     t,
     pageTitle: '',
     description: t.metaDescription,
     routePath: '/',
     bodyHtml,
+    extraJsonLd: faqJsonLd,
   });
 }

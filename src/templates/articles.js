@@ -1,3 +1,4 @@
+import { siteConfig } from '../data/site-config.js';
 import { articles } from '../data/articles.js';
 import { esc, localeHref, renderLayout } from './layout.js';
 import { renderRegisterSection } from './components.js';
@@ -12,7 +13,7 @@ export function renderArticlesIndexPage(t) {
       const url = localeHref(lang, `/articles/${art.slug}/`);
       return `<article class="td-article-card">
         <a href="${esc(url)}">
-          <img src="/assets/banners/${esc(art.banner)}" alt="${esc(a.title)}" width="1200" height="675">
+          <img src="/assets/banners/${esc(art.banner)}" alt="${esc(a.title)}" width="1200" height="675" loading="lazy" decoding="async">
         </a>
         <div class="td-article-card__body">
           <div class="td-course-meta">
@@ -106,12 +107,34 @@ export function renderArticleDetailPage(article, t) {
     ${renderRegisterSection(t)}
   `;
 
+  const base = siteConfig.brand.siteUrl ? siteConfig.brand.siteUrl.replace(/\/$/, '') : '';
+  const articleSchemas = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: a.title,
+      description: a.excerpt,
+      inLanguage: lang,
+      author: { '@type': 'Organization', name: 'Tech Deutsch' },
+      publisher: { '@type': 'Organization', name: 'Tech Deutsch' },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Tech Deutsch', ...(base ? { item: `${base}${localeHref(lang, '/')}` } : {}) },
+        { '@type': 'ListItem', position: 2, name: p.backToList, ...(base ? { item: `${base}${localeHref(lang, '/articles/')}` } : {}) },
+        { '@type': 'ListItem', position: 3, name: a.title, ...(base ? { item: `${base}${localeHref(lang, `/articles/${article.slug}/`)}` } : {}) },
+      ],
+    },
+  ];
+
   return renderLayout({
     t,
     pageTitle: a.title,
     description: a.excerpt,
     routePath: `/articles/${article.slug}/`,
     bodyHtml,
-    ogImage: `/assets/banners/${article.banner}`,
+    extraJsonLd: articleSchemas,
   });
 }

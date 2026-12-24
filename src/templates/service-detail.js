@@ -10,8 +10,14 @@ export function renderServiceDetailPage(service, t) {
   const benefitsList = s.benefitsItems.map((item) => `<li>${esc(item)}</li>`).join('');
 
   const waNum = configuredWhatsapp();
+  const waPrefill =
+    lang === 'ar'
+      ? `مرحبًا تيك دويتش، أريد الاستفسار عن خدمة «${s.title}» (${t.deliveryBadge}).`
+      : lang === 'de'
+        ? `Hallo Tech Deutsch, ich interessiere mich für „${s.title}“ (${t.deliveryBadge}).`
+        : `Hello Tech Deutsch, I would like to inquire about "${s.title}" (${t.deliveryBadge}).`;
   const waBtnHtml = waNum
-    ? `<a class="td-btn td-btn--amber" href="https://wa.me/${esc(waNum)}" target="_blank" rel="noopener noreferrer">${esc(lang === 'ar' ? 'واتساب' : 'WhatsApp')}</a>`
+    ? `<a class="td-btn td-btn--amber" href="https://wa.me/${esc(waNum)}?text=${encodeURIComponent(waPrefill)}" target="_blank" rel="noopener noreferrer">${esc(lang === 'ar' ? 'واتساب' : 'WhatsApp')}</a>`
     : '';
 
   const logoPrimary = lang === 'ar' ? '/assets/logos/TD-ar-Primary.svg' : '/assets/logos/TD-en-Primary.svg';

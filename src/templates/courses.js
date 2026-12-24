@@ -47,7 +47,7 @@ export function renderCoursesPage(t) {
             <p class="td-courses-lead">${esc(t.courses.lead)}</p>
           </div>
         </div>
-        <div class="td-filter-pills" role="group" aria-label="Filter programs">${filterPills}</div>
+        <div class="td-filter-pills" role="group" aria-label="${esc(lang === 'ar' ? 'تصفية البرامج' : lang === 'de' ? 'Programme filtern' : 'Filter programs')}">${filterPills}</div>
         <div class="td-course-grid" data-course-grid>${courseCards}</div>
       </div>
     </section>

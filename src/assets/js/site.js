@@ -1,6 +1,5 @@
 /**
  * Tech Deutsch 2.1 — Site Navigation, Search, Filters, Forms & Interactive Prompt
- * Reverse-engineered from dkw-akademie.com site.js and extended for TD 2.1.
  */
 (function () {
   'use strict';
@@ -476,6 +475,7 @@
         const label = document.createElement('span');
         label.textContent = opt.textDe;
         const mark = document.createElement('span');
+        mark.setAttribute('data-opt-mark', '');
         mark.setAttribute('aria-hidden', 'true');
         mark.textContent = '→';
         btn.appendChild(label);
@@ -483,6 +483,8 @@
         btn.addEventListener('click', function () {
           optsEl.querySelectorAll('.td-prompt-option').forEach(function (b) {
             b.classList.remove('is-correct', 'is-wrong');
+            const m = b.querySelector('[data-opt-mark]');
+            if (m) m.textContent = '→';
           });
           btn.classList.add(opt.correct ? 'is-correct' : 'is-wrong');
           mark.textContent = opt.correct ? '✓' : '↺';

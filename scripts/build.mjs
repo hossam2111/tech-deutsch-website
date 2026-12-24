@@ -17,6 +17,7 @@ import { renderAboutPage } from '../src/templates/about.js';
 import { renderContactPage } from '../src/templates/contact.js';
 import { renderArticlesIndexPage, renderArticleDetailPage } from '../src/templates/articles.js';
 import { renderTermsPage, renderPrivacyPage } from '../src/templates/legal.js';
+import { renderNotFoundPage } from '../src/templates/not-found.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -128,6 +129,7 @@ const robotsTxt = siteConfig.brand.siteUrl
   ? `User-agent: *\nAllow: /\nSitemap: ${baseUrl}/sitemap.xml\n`
   : `User-agent: *\nAllow: /\n# Update Sitemap URL once a verified domain is owned in src/data/site-config.js\n`;
 fs.writeFileSync(path.join(distDir, 'robots.txt'), robotsTxt, 'utf8');
+fs.writeFileSync(path.join(distDir, '404.html'), renderNotFoundPage(), 'utf8');
 fs.writeFileSync(path.join(distDir, '.nojekyll'), '', 'utf8');
 
-console.log(`Built ${writtenRoutes.length} HTML pages + assets + sitemap.xml + robots.txt into ${distDir}`);
+console.log(`Built ${writtenRoutes.length} HTML pages + 404.html + assets + sitemap.xml + robots.txt into ${distDir}`);
