@@ -1449,8 +1449,24 @@ video {
   max-width: 100%;
 }
 
-.td-container {
+.td-container,
+.td-wide {
   width: min(var(--td-container), calc(100% - 40px));
+  margin-inline: auto;
+}
+
+/* Large Monitors (24"–27"+ QHD / 4K): keep one unified, comfortable rail */
+@media (min-width: 1800px) {
+  :root {
+    --td-container: 1440px;
+  }
+}
+
+.td-partners {
+  text-align: center;
+}
+
+.td-partners__lead {
   margin-inline: auto;
 }
 
