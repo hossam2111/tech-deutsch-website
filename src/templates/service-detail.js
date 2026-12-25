@@ -1,4 +1,4 @@
-import { configuredWhatsapp } from '../data/site-config.js';
+import { siteConfig, configuredWhatsapp } from '../data/site-config.js';
 import { esc, localeHref, renderLayout } from './layout.js';
 import { renderRegisterFormCard } from './components.js';
 
@@ -90,12 +90,38 @@ export function renderServiceDetailPage(service, t) {
     </section>
   `;
 
+  const base = siteConfig.brand.siteUrl ? siteConfig.brand.siteUrl.replace(/\/$/, '') : '';
+  const serviceSchemas = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: s.title,
+      description: s.lead,
+      serviceType: 'Live Online German Language Training Support',
+      provider: {
+        '@type': 'EducationalOrganization',
+        name: lang === 'ar' ? 'Tech Deutsch | تيك دويتش' : 'Tech Deutsch',
+        ...(base ? { url: `${base}/` } : {}),
+      },
+      areaServed: ['DE', 'SA', 'QA', 'AE', 'IQ', 'SY', 'EG', 'DZ'],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Tech Deutsch', ...(base ? { item: `${base}${localeHref(lang, '/')}` } : {}) },
+        { '@type': 'ListItem', position: 2, name: t.nav.services, ...(base ? { item: `${base}${localeHref(lang, '/')}#services` } : {}) },
+        { '@type': 'ListItem', position: 3, name: s.title, ...(base ? { item: `${base}${localeHref(lang, `/services/${service.slug}/`)}` } : {}) },
+      ],
+    },
+  ];
+
   return renderLayout({
     t,
     pageTitle: s.title,
     description: s.lead,
     routePath: `/services/${service.slug}/`,
     bodyHtml,
-    ogImage: `/assets/banners/${service.banner}`,
+    extraJsonLd: serviceSchemas,
   });
 }

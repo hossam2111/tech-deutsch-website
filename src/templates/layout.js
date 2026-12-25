@@ -86,6 +86,22 @@ export function renderLayout({
 
   const primaryNavAria = lang === 'ar' ? 'التنقل الرئيسي' : lang === 'de' ? 'Hauptnavigation' : 'Primary navigation';
   const socialsAria = lang === 'ar' ? 'حسابات تيك دويتش الرسمية' : lang === 'de' ? 'Offizielle Kanäle' : 'Social channels';
+  const fontPreloads =
+    lang === 'ar'
+      ? `<link rel="preload" href="/assets/fonts/thmanyahserifdisplay-Bold.otf" as="font" type="font/otf" crossorigin>\n  <link rel="preload" href="/assets/fonts/thmanyahsans-Regular.otf" as="font" type="font/otf" crossorigin>`
+      : `<link rel="preload" href="/assets/fonts/DMSans_700Bold.ttf" as="font" type="font/ttf" crossorigin>\n  <link rel="preload" href="/assets/fonts/DMSans_400Regular.ttf" as="font" type="font/ttf" crossorigin>`;
+  const waFloatPrefill =
+    lang === 'ar'
+      ? pageTitle
+        ? `مرحبًا تيك دويتش، لدي استفسار بخصوص «${pageTitle}» (${t.deliveryBadge}).`
+        : `مرحبًا تيك دويتش، أريد الاستفسار عن برامج الألمانية (${t.deliveryBadge}).`
+      : lang === 'de'
+        ? pageTitle
+          ? `Hallo Tech Deutsch, ich habe eine Frage zu „${pageTitle}“ (${t.deliveryBadge}).`
+          : `Hallo Tech Deutsch, ich habe eine Frage zu den Deutschkursen (${t.deliveryBadge}).`
+        : pageTitle
+          ? `Hello Tech Deutsch, I have a question about "${pageTitle}" (${t.deliveryBadge}).`
+          : `Hello Tech Deutsch, I would like to inquire about your German programs (${t.deliveryBadge}).`;
 
   const serviceMenuItems = services
     .map((s) => `<a href="${esc(localeHref(lang, `/services/${s.slug}/`))}">${esc(s[lang].title)}</a>`)
@@ -182,6 +198,7 @@ export function renderLayout({
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logos/TD-App-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/logos/TD-App-180.png">
   <link rel="manifest" href="/site.webmanifest">
+  ${fontPreloads}
   <script>try{if(localStorage.getItem('td-theme')==='dark')document.documentElement.classList.add('td-dark')}catch(e){}</script>
   <link rel="stylesheet" href="/assets/css/tokens.css">
   <link rel="stylesheet" href="/assets/css/style.css">
@@ -317,7 +334,7 @@ export function renderLayout({
   </div>
 
   ${configuredWhatsapp()
-    ? `<a class="td-wa-float" href="${esc(siteConfig.links.whatsappBase + configuredWhatsapp())}" target="_blank" rel="noopener noreferrer" aria-label="${esc(lang === 'ar' ? 'تواصل عبر واتساب' : lang === 'de' ? 'Per WhatsApp schreiben' : 'Chat on WhatsApp')}">${icon('messageCircle', { size: 22 })}<span>${esc(lang === 'ar' ? 'واتساب' : 'WhatsApp')}</span></a>`
+    ? `<a class="td-wa-float" href="${esc(`${siteConfig.links.whatsappBase}${configuredWhatsapp()}?text=${encodeURIComponent(waFloatPrefill)}`)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(lang === 'ar' ? 'تواصل عبر واتساب' : lang === 'de' ? 'Per WhatsApp schreiben' : 'Chat on WhatsApp')}">${icon('messageCircle', { size: 22 })}<span>${esc(lang === 'ar' ? 'واتساب' : 'WhatsApp')}</span></a>`
     : ''}
 
   <button type="button" class="td-scroll-top" aria-label="${esc(t.scrollTopAria)}">${icon('arrowUp', { size: 20 })}</button>

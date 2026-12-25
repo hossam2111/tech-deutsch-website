@@ -145,11 +145,20 @@ export function renderAboutPage(t) {
     ${renderRegisterSection(t)}
   `;
 
+  const aboutSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: t.nav.about,
+    description: a.heroSubtitle,
+    inLanguage: lang,
+  };
+
   return renderLayout({
     t,
     pageTitle: t.nav.about,
     description: a.heroSubtitle,
     routePath: '/about/',
     bodyHtml,
+    extraJsonLd: aboutSchema,
   });
 }
