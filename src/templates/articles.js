@@ -1,6 +1,8 @@
 import { siteConfig } from '../data/site-config.js';
+import { courses } from '../data/courses.js';
 import { articles } from '../data/articles.js';
 import { esc, localeHref, renderLayout } from './layout.js';
+import { icon } from './icons.js';
 import { renderRegisterSection } from './components.js';
 
 export function renderArticlesIndexPage(t) {
@@ -90,23 +92,78 @@ export function renderArticleDetailPage(article, t) {
   const a = article[lang];
   const p = t.articlesPage;
   const relatedHeading = lang === 'ar' ? 'أدلة عملية ذات صلة' : lang === 'de' ? 'Weitere Lernhilfen' : 'Related Learning Guides';
+  const relatedCoursesHeading = lang === 'ar' ? 'مسارات أونلاين مرتبطة بهذا الدليل' : lang === 'de' ? 'Passende Live-Online-Kurse' : 'Recommended Live Online Tracks';
+  const faqHeading = lang === 'ar' ? 'أسئلة شائعة' : lang === 'de' ? 'Häufige Fragen' : 'Frequently Asked Questions';
   const updatedLabel = lang === 'ar' ? 'آخر تحديث' : lang === 'de' ? 'Aktualisiert' : 'Updated';
+  const dirArrow = lang === 'ar' ? icon('arrowLeft', { size: 15 }) : icon('arrowRight', { size: 15 });
 
   const sectionsHtml = a.sections
-    .map(
-      (sec) => `<section>
+    .map((sec) => {
+      const tableHtml = sec.table
+        ? `<div class="td-table-scroll"><table class="td-compare-table"><thead><tr>${sec.table.headers
+            .map((h) => `<th scope="col">${esc(h)}</th>`)
+            .join('')}</tr></thead><tbody>${sec.table.rows
+            .map((row) => `<tr>${row.map((cell, ci) => (ci === 0 ? `<th scope="row">${esc(cell)}</th>` : `<td>${esc(cell)}</td>`)).join('')}</tr>`)
+            .join('')}</tbody></table></div>`
+        : '';
+      return `<section>
         <h2>${esc(sec.heading)}</h2>
         <p>${esc(sec.body)}</p>
+        ${tableHtml}
         ${sec.de ? `<div class="td-article-de-block"><span class="td-de-line" lang="de" dir="ltr">${esc(sec.de)}</span></div>` : ''}
-      </section>`
-    )
+      </section>`;
+    })
     .join('');
 
-  const relatedArticles = articles.filter((item) => item.slug !== article.slug).slice(0, 2);
+  const faqItems = Array.isArray(a.faq) ? a.faq : [];
+  const faqHtml = faqItems.length
+    ? `<section class="td-article-faq">
+        <h2>${esc(faqHeading)}</h2>
+        <div class="td-faq-column td-faq-column--single">
+          ${faqItems
+            .map(
+              (item) => `<details>
+                <summary><span>${esc(item.q)}</span><i class="td-faq-chev" aria-hidden="true">${icon('chevronDown', { size: 18 })}</i></summary>
+                <p>${esc(item.a)}</p>
+              </details>`
+            )
+            .join('')}
+        </div>
+      </section>`
+    : '';
+
+  const linkedCourses = (article.relatedCourseSlugs || [])
+    .map((slug) => courses.find((c) => c.slug === slug))
+    .filter(Boolean);
+  const coursesStripHtml = linkedCourses.length
+    ? `<aside class="td-article-courses-strip" aria-label="${esc(relatedCoursesHeading)}">
+        <h2>${esc(relatedCoursesHeading)}</h2>
+        <div class="td-related-tracks-grid">
+          ${linkedCourses
+            .map((c) => {
+              const cc = c[lang];
+              const cUrl = localeHref(lang, `/courses/${c.slug}/`);
+              return `<article class="td-related-track-card">
+                <span class="td-course-code" dir="ltr">${esc(c.code)}</span>
+                <h3><a href="${esc(cUrl)}">${esc(cc.shortTitle)}</a></h3>
+                <p>${esc(cc.summary)}</p>
+                <a class="td-region-card__link" href="${esc(cUrl)}"><span>${esc(t.courses.learnMore)}</span>${dirArrow}</a>
+              </article>`;
+            })
+            .join('')}
+        </div>
+      </aside>`
+    : '';
+
+  const curIdx = articles.findIndex((item) => item.slug === article.slug);
+  const relatedArticles = [];
+  for (let i = 1; i <= 3 && i < articles.length; i += 1) {
+    relatedArticles.push(articles[(curIdx + i) % articles.length]);
+  }
   const relatedHtml = relatedArticles.length
-    ? `<aside class="td-article-related" aria-label="${esc(relatedHeading)}" style="margin-top:40px;padding-top:28px;border-top:1px solid var(--td-border, rgba(19,44,61,0.12))">
-        <h2 style="font-size:1.15rem;margin:0 0 16px">${esc(relatedHeading)}</h2>
-        <div class="td-articles-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+    ? `<aside class="td-article-related" aria-label="${esc(relatedHeading)}">
+        <h2>${esc(relatedHeading)}</h2>
+        <div class="td-articles-grid td-articles-grid--related">
           ${relatedArticles
             .map((rel) => {
               const ra = rel[lang];
@@ -117,8 +174,8 @@ export function renderArticleDetailPage(article, t) {
                     <span class="td-course-code">${esc(rel.tag)}</span>
                     <span class="td-course-online">${esc(ra.readTime)}</span>
                   </div>
-                  <h3 style="font-size:1rem;margin:8px 0"><a href="${esc(rUrl)}">${esc(ra.title)}</a></h3>
-                  <p style="font-size:.92rem">${esc(ra.excerpt)}</p>
+                  <h3><a href="${esc(rUrl)}">${esc(ra.title)}</a></h3>
+                  <p>${esc(ra.excerpt)}</p>
                 </div>
               </article>`;
             })
@@ -153,11 +210,13 @@ export function renderArticleDetailPage(article, t) {
     <section class="td-detail-section">
       <div class="td-container">
         <article class="td-article-body">
-          <p style="font-size:1.08rem;font-weight:700;margin:0 0 28px">${esc(a.excerpt)}</p>
+          <p class="td-article-lead">${esc(a.excerpt)}</p>
           ${sectionsHtml}
+          ${faqHtml}
           <div style="margin-top:32px">
             <a class="td-btn td-btn--outline-ink" href="${esc(localeHref(lang, '/articles/'))}">${esc(p.backToList)}</a>
           </div>
+          ${coursesStripHtml}
           ${relatedHtml}
         </article>
       </div>
@@ -185,6 +244,19 @@ export function renderArticleDetailPage(article, t) {
         ...(base ? { logo: { '@type': 'ImageObject', url: `${base}/assets/logos/TD-App-512.png` } } : {}),
       },
     },
+    ...(faqItems.length
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'FAQPage',
+            mainEntity: faqItems.map((item) => ({
+              '@type': 'Question',
+              name: item.q,
+              acceptedAnswer: { '@type': 'Answer', text: item.a },
+            })),
+          },
+        ]
+      : []),
     {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',

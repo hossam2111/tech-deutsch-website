@@ -4,14 +4,30 @@
 
 ## 1. Identity & Operational Guardrails
 - Brand: Tech Deutsch (تيك دويتش)
-- Format: **Live Online Only** — zero physical branches, zero offline classrooms.
+- Format: **Live Online Only** — zero physical branches, zero physical classrooms.
 - Markets served (timezone-aligned live cohorts): Egypt, Saudi Arabia, Qatar, UAE, Iraq, Syria, Algeria, and Germany/Europe.
 - Pedagogy: Teacher-led live speaking practice; students speak first, receive one focused correction, and retry immediately.
 - AI Boundary: Optional AI review prompts support independent practice between classes; AI never replaces the human teacher and never receives student voice recordings.
 - Pricing Policy: Fees are never guessed or generalized; official written quotes are sent per country of residence, track, and cohort availability before payment.
 - Exam Disclaimer: Exam Prep trains learners on task structure and speaking fluency; Tech Deutsch does not issue official exam certificates or guarantee exam pass outcomes.
 
-## 2. Complete Course Catalog (12 Live Online Programs)
+## 2. Program Comparison Matrix (12 Live Online Tracks)
+| Program | Code | Duration | Live Hours | Group Size | EN URL |
+| --- | --- | --- | --- | --- | --- |
+| Core A1 | TD CORE / A1 | 12 | 72 | 8–10 | https://hossam2111.github.io/tech-deutsch-website/en/courses/core-a1/ |
+| Core A2 | TD CORE / A2 | 12 | 72 | 8–10 | https://hossam2111.github.io/tech-deutsch-website/en/courses/core-a2/ |
+| Core B1 | TD CORE / B1 | 14 | 84 | 8–10 | https://hossam2111.github.io/tech-deutsch-website/en/courses/core-b1/ |
+| Core B2 | TD CORE / B2 | 8 + 8 | 48 + 48 | 8–10 | https://hossam2111.github.io/tech-deutsch-website/en/courses/core-b2/ |
+| Speaking Lab | TD SPEAKING LAB | Monthly | 4 | Small | https://hossam2111.github.io/tech-deutsch-website/en/courses/speaking-lab/ |
+| Private 3 | TD PRIVATE 3 | Flexible | 24 | Max 3 | https://hossam2111.github.io/tech-deutsch-website/en/courses/private-3/ |
+| Exam Prep | TD EXAM PREP | Modular | 12 | Targeted | https://hossam2111.github.io/tech-deutsch-website/en/courses/exam-prep/ |
+| Everyday German | TD ALLTAG | Short Units | Scenario | Small | https://hossam2111.github.io/tech-deutsch-website/en/courses/deutsch-im-alltag/ |
+| Core C1 | TD CORE / C1 | 14 | 84 | 6–8 | https://hossam2111.github.io/tech-deutsch-website/en/courses/core-c1/ |
+| Intensive Diploma A1–B2 | TD DIPLOMA / A1–B2 | 36 | 320 | 8–10 | https://hossam2111.github.io/tech-deutsch-website/en/courses/intensive-diploma/ |
+| Nursing B2 Pflege | TD MEDICAL / B2 PFLEGE | 10 | 60 | 6–8 | https://hossam2111.github.io/tech-deutsch-website/en/courses/nursing-b2/ |
+| Ausbildung & Career | TD CAREER / AUSBILDUNG | 8 | 48 | 6–8 | https://hossam2111.github.io/tech-deutsch-website/en/courses/ausbildung-career/ |
+
+## 3. Complete Course Catalog (12 Live Online Programs)
 
 ### TD Core A1 — Beginner German (TD CORE / A1) — المسار الأساسي A1
 - URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/courses/core-a1/ | AR https://hossam2111.github.io/tech-deutsch-website/courses/core-a1/ | DE https://hossam2111.github.io/tech-deutsch-website/de/courses/core-a1/
@@ -97,7 +113,49 @@
 - Key Specs: Delivery: Live online with interview coaching | Planned duration: 8 weeks | Teaching hours: 48 live hours + 8 mock interview hours | Prerequisite: B1 level or higher | Deliverables: Lebenslauf, Anschreiben & mock Vorstellungsgespräch | Request keyword: “Career”
 - Outcomes: Write a German-standard CV (Lebenslauf) and cover letter (Anschreiben). Practice the top 25 Ausbildung and job interview questions live. Handle professional emails and phone calls with German employers. Present your strengths and motivation naturally without robotic scripts.
 
-## 3. Academy Services (5)
+## 4. Online Learner Regions & Timezones (8 Markets)
+
+### Egypt (EET / EEST (UTC+2 / UTC+3)) — مصر
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/learn/egypt/ | AR https://hossam2111.github.io/tech-deutsch-website/learn/egypt/ | DE https://hossam2111.github.io/tech-deutsch-website/de/learn/egypt/
+- Overview: Tech Deutsch offers 100% live online German classes for learners across Egypt with zero physical branches. Cohorts follow Cairo time (UTC+2 / UTC+3) across CEFR A1–C1, the Intensive A1–B2 Diploma, Nursing B2 Pflege, and Ausbildung Career German. Official fees and schedules are confirmed in writing before payment.
+- Recommended Tracks: core-a1, intensive-diploma, nursing-b2, ausbildung-career
+
+### Saudi Arabia (AST (UTC+3)) — السعودية
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/learn/saudi-arabia/ | AR https://hossam2111.github.io/tech-deutsch-website/learn/saudi-arabia/ | DE https://hossam2111.github.io/tech-deutsch-website/de/learn/saudi-arabia/
+- Overview: Tech Deutsch delivers live online-only German classes for learners in Saudi Arabia with zero physical branches. Sessions are aligned with Riyadh time (UTC+3) across CEFR A1–C1, Private 3 (max 3 learners), Speaking Lab, and Nursing B2 Pflege. Written fee quotes and cohort dates are confirmed before payment.
+- Recommended Tracks: core-a1, private-3, nursing-b2, speaking-lab
+
+### Qatar (AST (UTC+3)) — قطر
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/learn/qatar/ | AR https://hossam2111.github.io/tech-deutsch-website/learn/qatar/ | DE https://hossam2111.github.io/tech-deutsch-website/de/learn/qatar/
+- Overview: Tech Deutsch runs live online-only German programs for learners in Qatar with no physical branches. Cohorts follow stable Doha time (UTC+3) across CEFR A1–C1, Private 3 (max 3 learners), and the weekly Speaking Lab. Fees and exact session slots are confirmed in writing before payment.
+- Recommended Tracks: core-a1, private-3, core-b1, speaking-lab
+
+### UAE & Gulf (GST (UTC+4)) — الإمارات والخليج
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/learn/uae/ | AR https://hossam2111.github.io/tech-deutsch-website/learn/uae/ | DE https://hossam2111.github.io/tech-deutsch-website/de/learn/uae/
+- Overview: Tech Deutsch serves learners across the UAE and Gulf exclusively live online with zero physical branches. Evening and weekend cohorts align with Dubai time (UTC+4) across CEFR A1–C1, Private 3, and Speaking Lab. Written quotes and cohort timetables are always confirmed before any payment.
+- Recommended Tracks: private-3, core-b1, core-b2, speaking-lab
+
+### Iraq (AST (UTC+3)) — العراق
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/learn/iraq/ | AR https://hossam2111.github.io/tech-deutsch-website/learn/iraq/ | DE https://hossam2111.github.io/tech-deutsch-website/de/learn/iraq/
+- Overview: Tech Deutsch offers 100% live online German instruction for learners across Iraq with zero physical branches. Cohorts run on Baghdad time (UTC+3) across CEFR A1–C1, the Intensive A1–B2 Diploma, and Ausbildung Career German, with written fee quotes confirmed before any payment.
+- Recommended Tracks: core-a1, core-a2, intensive-diploma, ausbildung-career
+
+### Syria (AST (UTC+3)) — سوريا
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/learn/syria/ | AR https://hossam2111.github.io/tech-deutsch-website/learn/syria/ | DE https://hossam2111.github.io/tech-deutsch-website/de/learn/syria/
+- Overview: Tech Deutsch offers live online-only German courses for learners in Syria with no physical branches. Sessions align with Damascus time (UTC+3), emphasizing level guidance, teacher-led speaking practice, lightweight study notes, and Exam Prep task training. Written quotes are confirmed before payment.
+- Recommended Tracks: core-a1, core-a2, core-b1, exam-prep
+
+### Algeria (CET (UTC+1)) — الجزائر
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/learn/algeria/ | AR https://hossam2111.github.io/tech-deutsch-website/learn/algeria/ | DE https://hossam2111.github.io/tech-deutsch-website/de/learn/algeria/
+- Overview: Tech Deutsch delivers live online-only German courses for learners across Algeria and the Maghreb with no physical branches. Cohorts run on CET (UTC+1), spanning CEFR A1–C1, Speaking Lab, and Exam Prep task training. Written fee quotes and timetables are always confirmed before payment.
+- Recommended Tracks: core-a1, core-b1, core-b2, exam-prep
+
+### Germany & Europe (CET / CEST (UTC+1 / UTC+2)) — ألمانيا وأوروبا
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/learn/germany-europe/ | AR https://hossam2111.github.io/tech-deutsch-website/learn/germany-europe/ | DE https://hossam2111.github.io/tech-deutsch-website/de/learn/germany-europe/
+- Overview: Tech Deutsch supports Arabic-speaking residents across Germany and Europe with 100% live online teacher-led German classes and zero physical branches. Aligned with CET/CEST, programs cover Deutsch im Alltag, B2/C1 fluency, Speaking Lab, and Exam Prep. Written quotes are confirmed before payment.
+- Recommended Tracks: deutsch-im-alltag, core-b2, core-c1, speaking-lab
+
+## 5. Academy Services (5)
 
 ### Level Check & Track Selection — تحديد المستوى واختيار المسار
 - URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/services/placement/ | AR https://hossam2111.github.io/tech-deutsch-website/services/placement/ | DE https://hossam2111.github.io/tech-deutsch-website/de/services/placement/
@@ -124,7 +182,7 @@
 - Summary: Clear onboarding from picking a program and checking written terms to joining your first online class and documenting attendance.
 - Details: Every enrolled learner receives a practical starting checklist covering timezone alignment, audio setup, and group privacy — plus an optional attendance confirmation based strictly on actual hours attended.
 
-## 4. Frequently Asked Questions (English)
+## 6. Frequently Asked Questions (English)
 
 ### Do you have a physical branch for on-site classes?
 No. Every Tech Deutsch program is live online — including Private 3, Speaking Lab, and Exam Prep. Cities are mentioned solely to align timezones.
@@ -150,7 +208,7 @@ No. Start from scratch in TD Core A1, or tell us what you studied last so we can
 ### Are live classes recorded?
 Recording is off by default to protect learner privacy. Any exception requires documented consent from participants.
 
-## 5. الأسئلة الشائعة (Arabic)
+## 7. الأسئلة الشائعة (Arabic)
 
 ### هل يوجد فرع أو مقر للدراسة الحضورية؟
 لا. جميع كورسات تيك دويتش أونلاين مباشر، بما فيها المجموعات الخاصة ونادي المحادثة والتحضير للامتحانات. تُذكر المدينة لضبط التوقيت فقط.
@@ -176,7 +234,7 @@ Recording is off by default to protect learner privacy. Any exception requires d
 ### ماذا عن التسجيلات وخصوصية المجموعة؟
 الوضع الافتراضي هو إيقاف التسجيل حفاظًا على خصوصية الطلاب، وأي استثناء يتطلب موافقة موثقة. لا نطلب كلمة السر أو رمز التحقق.
 
-## 6. Practical Learning Guides (6)
+## 8. Practical Learning Guides (10)
 
 ### 20 Minutes Inside a Tech Deutsch Online Lesson (METHOD / ONLINE, 2026-12-22)
 - URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/articles/how-an-online-lesson-works/ | AR https://hossam2111.github.io/tech-deutsch-website/articles/how-an-online-lesson-works/ | DE https://hossam2111.github.io/tech-deutsch-website/de/articles/how-an-online-lesson-works/
@@ -219,3 +277,32 @@ Recording is off by default to protect learner privacy. Any exception requires d
 - Open with a clear stance: State your position directly in one clean sentence instead of reciting memorized intros. (DE: "Ich finde, dass man online sehr flexibel lernen kann.")
 - Add one reason or balanced contrast: Support your opinion with one concrete reason or trade-off from real life. (DE: "Einerseits spare ich Zeit, andererseits brauche ich echte Gespräche mit einer Lehrkraft.")
 - Reminder on official exams: Structured practice builds clarity and confidence, while official certificates are issued externally and exam outcomes cannot be guaranteed.
+
+### CEFR German Levels Roadmap (A1 to C1): Choosing Your Track (ROADMAP / CEFR, 2026-12-25)
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/articles/cefr-levels-a1-to-c1-roadmap/ | AR https://hossam2111.github.io/tech-deutsch-website/articles/cefr-levels-a1-to-c1-roadmap/ | DE https://hossam2111.github.io/tech-deutsch-website/de/articles/cefr-levels-a1-to-c1-roadmap/
+- Takeaway: A practical comparison of A1, A2, B1, B2, and C1—what you can say at each stage and which live online track matches your goal.
+- How CEFR measures real speaking ability: The Common European Framework of Reference (CEFR) grades German by what you can actually do in live conversation, listening, reading, and writing—not how many grammar tables you memorized.
+- A1–C1 comparison across Tech Deutsch live online tracks: Use this table to compare core speaking milestones, planned live hours, and typical goals (cohort dates and written fee quotes are confirmed per country before payment):
+- When to pick the Intensive A1–B2 Diploma: If you have a fixed weekly schedule and a clear B2 deadline, the Intensive Diploma (36 weeks / 320 live hours) connects all four CEFR stages with continuous coaching and milestone reviews. (DE: "Mein Ziel ist das Niveau B2, damit ich sicher im Beruf sprechen kann.")
+
+### German for Nursing (B2 Pflege) Guide: Patient Care & Handovers (CAREER / B2 PFLEGE, 2026-12-25)
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/articles/nursing-german-b2-pflege-guide/ | AR https://hossam2111.github.io/tech-deutsch-website/articles/nursing-german-b2-pflege-guide/ | DE https://hossam2111.github.io/tech-deutsch-website/de/articles/nursing-german-b2-pflege-guide/
+- Takeaway: The three clinical communication pillars nurses practice when moving from B1 to B2 Pflege: patient dialogues, Übergabe, and concise documentation.
+- Why general German alone is not enough on a ward: Clinical work switches between three registers in minutes: reassuring patients calmly, delivering accurate shift handovers to colleagues, and writing concise care notes. B2 Pflege trains all three live.
+- 1. Calm, respectful patient explanations: Practice short, polite phrasing before routine checks so patients immediately know what happens next: (DE: "Ich messe jetzt Ihren Blutdruck. Haben Sie heute Schmerzen?")
+- 2. Structured shift handovers (Übergabe): Effective handovers follow a clean order: room and patient name, current status, notable changes, and what the next shift should watch. (DE: "Frau Müller in Zimmer 204 hat heute ruhig geschlafen, die Werte sind stabil.")
+- Prerequisites and training scope: A steady B1 base is recommended before entering B2 Pflege. All sessions run live online as language and roleplay training only—official exams and licensing remain external.
+
+### Ausbildung German Preparation: CV, Anschreiben & Mock Interviews (CAREER / AUSBILDUNG, 2026-12-25)
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/articles/ausbildung-german-requirements-guide/ | AR https://hossam2111.github.io/tech-deutsch-website/articles/ausbildung-german-requirements-guide/ | DE https://hossam2111.github.io/tech-deutsch-website/de/articles/ausbildung-german-requirements-guide/
+- Takeaway: How to prepare linguistically for German vocational training (Ausbildung) applications and live interviews without robotic templates.
+- What CEFR level do Ausbildung programs usually expect?: Many technical and craft tracks look for a dependable B1 foundation to communicate on the team, while healthcare, hospitality, and customer-facing professions commonly prefer B2 for vocational-school coursework.
+- Writing a natural CV and Anschreiben: Generic copy-pasted cover letters stand out quickly to recruiters. Practice explaining why you chose the trade and what practical experience you bring in crisp, honest German: (DE: "Ich möchte eine Ausbildung machen, weil ich praktisch arbeiten und im Team lernen möchte.")
+- Live interview roleplay beats memorized scripts: Inside TD Ausbildung & Career, learners rehearse real interview follow-up questions live online, receive one focused correction, and retry immediately in their own words.
+
+### Goethe vs telc vs TestDaF: Which German Exam Fits Your Goal? (EXAMS / COMPARISON, 2026-12-25)
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/articles/goethe-vs-telc-vs-testdaf-guide/ | AR https://hossam2111.github.io/tech-deutsch-website/articles/goethe-vs-telc-vs-testdaf-guide/ | DE https://hossam2111.github.io/tech-deutsch-website/de/articles/goethe-vs-telc-vs-testdaf-guide/
+- Takeaway: A clear side-by-side comparison of three major German exam formats—levels, focus, typical use cases, and how to practice tasks live online.
+- Confirm the receiving institution requirement first: Before practicing any specific exam format, always verify the exact requirement of your university, employer, or embassy. Confirming the target exam early saves weeks of misdirected preparation.
+- Comparison: Goethe-Zertifikat vs telc Deutsch vs TestDaF: Use this overview to compare typical levels, format emphasis, and common goals:
+- Honest scope of Tech Deutsch Exam Prep: TD Exam Prep runs live online as structured task simulation and speaking feedback only. Tech Deutsch does not administer official exams, issue official certificates, or guarantee pass results. (DE: "Zuerst klären wir das Zielformat, danach trainieren wir jede Sprechaufgabe mit Zeitlimit.")

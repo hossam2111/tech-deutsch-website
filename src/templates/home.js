@@ -1,3 +1,4 @@
+import { siteConfig } from '../data/site-config.js';
 import { courses } from '../data/courses.js';
 import { services } from '../data/services.js';
 import { esc, localeHref, renderLayout } from './layout.js';
@@ -258,15 +259,34 @@ export function renderHomePage(t) {
     ${renderRegisterSection(t)}
   `;
 
-  const faqJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: t.faq.items.map((item) => ({
-      '@type': 'Question',
-      name: item.q,
-      acceptedAnswer: { '@type': 'Answer', text: item.a },
-    })),
-  };
+  const base = siteConfig.brand.siteUrl ? siteConfig.brand.siteUrl.replace(/\/$/, '') : '';
+  const homeSchemas = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      name: lang === 'ar' ? 'Tech Deutsch | تيك دويتش' : 'Tech Deutsch',
+      inLanguage: lang,
+      ...(base ? { url: `${base}${localeHref(lang, '/')}` } : {}),
+      ...(base
+        ? {
+            potentialAction: {
+              '@type': 'SearchAction',
+              target: `${base}${localeHref(lang, '/courses/')}?q={search_term_string}`,
+              'query-input': 'required name=search_term_string',
+            },
+          }
+        : {}),
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: t.faq.items.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    },
+  ];
 
   return renderLayout({
     t,
@@ -274,6 +294,6 @@ export function renderHomePage(t) {
     description: t.metaDescription,
     routePath: '/',
     bodyHtml,
-    extraJsonLd: faqJsonLd,
+    extraJsonLd: homeSchemas,
   });
 }

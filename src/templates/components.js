@@ -120,12 +120,17 @@ export function renderMiniPromptWidget(t) {
   </div>`;
 }
 
-export function renderRegisterFormCard(t, { selectedSlug = '', solo = false } = {}) {
+export function renderRegisterFormCard(t, { selectedSlug = '', selectedCountryId = '', solo = false } = {}) {
   const lang = t.lang;
   const r = t.register;
   const countryList = siteConfig.formCountries || siteConfig.regions;
   const countryOpts = countryList
-    .map((reg) => `<option value="${esc(reg[lang].name)} (${esc(reg.tz)})">${esc(reg[lang].name)} — ${esc(reg.tz)}</option>`)
+    .map(
+      (reg) =>
+        `<option value="${esc(reg[lang].name)} (${esc(reg.tz)})"${
+          reg.id === selectedCountryId ? ' selected' : ''
+        }>${esc(reg[lang].name)} — ${esc(reg.tz)}</option>`
+    )
     .join('');
 
   const courseOpts = courses
@@ -220,11 +225,11 @@ export function renderRegisterFormCard(t, { selectedSlug = '', solo = false } = 
   </div>`;
 }
 
-export function renderRegisterSection(t, selectedSlug = '') {
+export function renderRegisterSection(t, selectedSlug = '', selectedCountryId = '') {
   const r = t.register;
   return `<section class="td-register" id="register">
     <div class="td-container td-register-grid">
-      ${renderRegisterFormCard(t, { selectedSlug })}
+      ${renderRegisterFormCard(t, { selectedSlug, selectedCountryId })}
       <div class="td-register-copy">
         <h2>${esc(r.sideTitle)}</h2>
         <p>${esc(r.sideBody)}</p>

@@ -16,6 +16,50 @@ export function renderCoursesPage(t) {
 
   const courseCards = courses.map((c) => renderCourseCard(c, t)).join('');
 
+  const compareCopy =
+    lang === 'ar'
+      ? {
+          title: 'مقارنة سريعة لجميع البرامج الأونلاين (12 مسارًا)',
+          lead: 'جميع المسارات أونلاين مباشر بقيادة مدرّس. تُؤكّد المواعيد والرسوم كتابيًا حسب بلد الإقامة والدفعة المتاحة قبل أي دفع.',
+          headers: ['البرنامج', 'الرمز', 'المدة', 'الساعات المباشرة', 'حجم المجموعة', 'الفئة', 'التفاصيل'],
+          view: 'عرض',
+        }
+      : lang === 'de'
+        ? {
+            title: 'Alle 12 Live-Online-Programme im Überblick',
+            lead: 'Alle Kurse finden live online mit Lehrkraft statt. Termine und Gebühren werden vor der Zahlung schriftlich je Land bestätigt.',
+            headers: ['Programm', 'Code', 'Dauer', 'Live-Stunden', 'Gruppe', 'Kategorie', 'Details'],
+            view: 'Öffnen',
+          }
+        : {
+            title: 'Quick Comparison of All 12 Live Online Programs',
+            lead: 'Every track runs live online with a teacher. Schedules and written fee quotes are confirmed per country and cohort before payment.',
+            headers: ['Program', 'Code', 'Duration', 'Live Hours', 'Group Size', 'Category', 'Details'],
+            view: 'View',
+          };
+
+  const compareRows = courses
+    .map((c) => {
+      const loc = c[lang];
+      const url = localeHref(lang, `/courses/${c.slug}/`);
+      const hoursVal = c.meta?.liveHours || '—';
+      const durVal = c.meta?.durationWeeks
+        ? /^\d+$/.test(String(c.meta.durationWeeks))
+          ? `${c.meta.durationWeeks} ${lang === 'ar' ? 'أسبوع' : lang === 'de' ? 'Wo.' : 'wks'}`
+          : c.meta.durationWeeks
+        : '—';
+      return `<tr>
+        <th scope="row"><a href="${esc(url)}">${esc(loc.shortTitle)}</a></th>
+        <td><span class="td-mono" dir="ltr">${esc(c.code)}</span></td>
+        <td><bdi dir="ltr">${esc(durVal)}</bdi></td>
+        <td><bdi dir="ltr">${esc(hoursVal)}</bdi></td>
+        <td><bdi dir="ltr">${esc(c.meta?.groupSize || '—')}</bdi></td>
+        <td>${esc(loc.categoryLabel)}</td>
+        <td><a class="td-table-link" href="${esc(url)}">${esc(compareCopy.view)}</a></td>
+      </tr>`;
+    })
+    .join('');
+
   const dirArrow = lang === 'ar' ? icon('arrowLeft', { size: 15 }) : icon('arrowRight', { size: 15 });
   const serviceItems = services
     .map(
@@ -50,6 +94,21 @@ export function renderCoursesPage(t) {
         </div>
         <div class="td-filter-pills" role="group" aria-label="${esc(lang === 'ar' ? 'تصفية البرامج' : lang === 'de' ? 'Programme filtern' : 'Filter programs')}">${filterPills}</div>
         <div class="td-course-grid" data-course-grid>${courseCards}</div>
+      </div>
+    </section>
+
+    <section class="td-detail-section td-compare-section" id="compare">
+      <div class="td-container">
+        <h2>${esc(compareCopy.title)}</h2>
+        <p class="td-compare-lead">${esc(compareCopy.lead)}</p>
+        <div class="td-table-scroll">
+          <table class="td-compare-table">
+            <thead>
+              <tr>${compareCopy.headers.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr>
+            </thead>
+            <tbody>${compareRows}</tbody>
+          </table>
+        </div>
       </div>
     </section>
 

@@ -125,9 +125,11 @@ export function renderLayout({
     .join('');
 
   const footerArticleLinks = articles
-    .slice(0, 5)
+    .slice(0, 6)
     .map((a) => `<li><a href="${esc(localeHref(lang, `/articles/${a.slug}/`))}">${esc(a[lang].title)}</a></li>`)
     .join('');
+  const learnRegionsLabel = lang === 'ar' ? 'مناطق الدراسة أونلاين' : lang === 'de' ? 'Online-Regionen' : 'Online Regions';
+  const learnUrl = localeHref(lang, '/learn/');
 
   const socialLinksHtml = activeSocials.length
     ? `<div class="td-footer-social" role="group" aria-label="${esc(socialsAria)}">
@@ -297,6 +299,7 @@ export function renderLayout({
         <h2>${esc(t.footer.colAbout)}</h2>
         <ul>
           <li><a href="${esc(aboutUrl)}">${esc(t.nav.about)}</a></li>
+          <li><a href="${esc(learnUrl)}">${esc(learnRegionsLabel)}</a></li>
           <li><a href="${esc(contactUrl)}">${esc(t.nav.contact)}</a></li>
           <li><a href="${esc(termsUrl)}">${esc(t.nav.terms)}</a></li>
           <li><a href="${esc(privacyUrl)}">${esc(t.nav.privacy)}</a></li>

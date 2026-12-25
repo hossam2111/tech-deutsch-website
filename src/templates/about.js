@@ -1,6 +1,17 @@
 import { siteConfig } from '../data/site-config.js';
-import { esc, renderLayout } from './layout.js';
+import { marketsHubCopy } from '../data/markets.js';
+import { esc, localeHref, renderLayout } from './layout.js';
+import { icon } from './icons.js';
 import { renderStatsSection, renderWhySection, renderRegisterSection } from './components.js';
+
+const REGION_TO_MARKET_SLUG = {
+  eg: 'egypt',
+  sy: 'syria',
+  iq: 'iraq',
+  dz: 'algeria',
+  ae: 'uae',
+  de: 'germany-europe',
+};
 
 export function renderAboutPage(t) {
   const lang = t.lang;
@@ -22,14 +33,19 @@ export function renderAboutPage(t) {
     )
     .join('');
 
+  const mh = marketsHubCopy[lang];
+  const dirArrow = lang === 'ar' ? icon('arrowLeft', { size: 15 }) : icon('arrowRight', { size: 15 });
   const regionsHtml = siteConfig.regions
-    .map(
-      (reg) => `<article class="td-region-card">
-        <span class="td-region-tz">${esc(reg.tz)}</span>
-        <h3>${esc(reg[lang].name)}</h3>
+    .map((reg) => {
+      const mSlug = REGION_TO_MARKET_SLUG[reg.id];
+      const url = mSlug ? localeHref(lang, `/learn/${mSlug}/`) : localeHref(lang, '/learn/');
+      return `<article class="td-region-card td-region-card--linked">
+        <span class="td-region-tz" dir="ltr">${esc(reg.tz)}</span>
+        <h3><a href="${esc(url)}">${esc(reg[lang].name)}</a></h3>
         <p>${esc(reg[lang].note)}</p>
-      </article>`
-    )
+        <a class="td-region-card__link" href="${esc(url)}"><span>${esc(mh.exploreLabel)}</span>${dirArrow}</a>
+      </article>`;
+    })
     .join('');
 
   const teamHtml = a.teamItems
@@ -130,6 +146,9 @@ export function renderAboutPage(t) {
         <h2 style="margin:0 0 10px;color:var(--td-heading-accent);font-size:clamp(1.7rem,2.6vw,2.3rem)">${esc(a.regionsTitle)}</h2>
         <p style="margin:0 0 28px;color:var(--td-text-muted);max-width:68ch">${esc(a.regionsSubtitle)}</p>
         <div class="td-regions-grid">${regionsHtml}</div>
+        <div style="margin-top:24px">
+          <a class="td-btn td-btn--outline-ink" href="${esc(localeHref(lang, '/learn/'))}">${esc(mh.allRegionsCta)}</a>
+        </div>
       </div>
     </section>
 

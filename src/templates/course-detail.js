@@ -1,11 +1,29 @@
 import { siteConfig, configuredWhatsapp } from '../data/site-config.js';
+import { courses } from '../data/courses.js';
 import { esc, localeHref, renderLayout } from './layout.js';
+import { icon } from './icons.js';
 import { renderRegisterFormCard } from './components.js';
+
+const RELATED_MAP = {
+  'core-a1': ['core-a2', 'speaking-lab', 'intensive-diploma'],
+  'core-a2': ['core-b1', 'deutsch-im-alltag', 'speaking-lab'],
+  'core-b1': ['core-b2', 'exam-prep', 'ausbildung-career'],
+  'core-b2': ['core-c1', 'nursing-b2', 'exam-prep'],
+  'core-c1': ['exam-prep', 'speaking-lab', 'private-3'],
+  'intensive-diploma': ['exam-prep', 'nursing-b2', 'ausbildung-career'],
+  'nursing-b2': ['core-b2', 'exam-prep', 'speaking-lab'],
+  'ausbildung-career': ['core-b1', 'core-b2', 'exam-prep'],
+  'speaking-lab': ['deutsch-im-alltag', 'private-3', 'core-b1'],
+  'private-3': ['speaking-lab', 'exam-prep', 'core-b1'],
+  'exam-prep': ['speaking-lab', 'core-b1', 'core-b2'],
+  'deutsch-im-alltag': ['core-a2', 'speaking-lab', 'core-b1'],
+};
 
 export function renderCourseDetailPage(course, t) {
   const lang = t.lang;
   const c = course[lang];
   const d = t.courseDetail;
+  const dirArrow = lang === 'ar' ? icon('arrowLeft', { size: 15 }) : icon('arrowRight', { size: 15 });
 
   const specRows = c.details
     .map((row) => `<tr><th scope="row">${esc(row.label)}</th><td>${esc(row.value)}</td></tr>`)
@@ -13,6 +31,92 @@ export function renderCourseDetailPage(course, t) {
 
   const learnList = c.learn.map((item) => `<li>${esc(item)}</li>`).join('');
   const whyList = d.whyItems.map((item) => `<li>${esc(item)}</li>`).join('');
+
+  const liveHoursText = course.meta?.liveHours
+    ? /^\d+$/.test(String(course.meta.liveHours))
+      ? `${course.meta.liveHours} ${lang === 'ar' ? 'ساعة مباشرة' : lang === 'de' ? 'Live-Stunden' : 'live hours'}`
+      : course.meta.liveHours
+    : '';
+  const groupText = course.meta?.groupSize || '';
+  const summaryFact =
+    lang === 'ar'
+      ? `ملخص سريع: برنامج «${c.title}» (${course.code}) يُقدّم أونلاين مباشر فقط مع مدرّس دون فروع حضورية${liveHoursText ? `، بإطار ${liveHoursText}` : ''}${groupText ? ` ومجموعة (${groupText})` : ''}. تُرسل المواعيد والرسوم كتابيًا حسب بلد الإقامة والدفعة قبل أي دفع.`
+      : lang === 'de'
+        ? `Kurzüberblick: „${c.title}“ (${course.code}) findet ausschließlich live online mit Lehrkraft ohne Präsenzstandorte statt${liveHoursText ? ` (${liveHoursText}` : ''}${groupText ? `, Gruppe: ${groupText})` : liveHoursText ? ')' : ''}. Termine und Gebühren werden vor der Zahlung schriftlich je Land bestätigt.`
+        : `At a glance: ${c.title} (${course.code}) is delivered live online only with a teacher and zero physical branches${liveHoursText ? ` (${liveHoursText}` : ''}${groupText ? `, group size: ${groupText})` : liveHoursText ? ')' : ''}. Schedules and written fee quotes are confirmed per country before payment.`;
+
+  const courseFaqHeading = lang === 'ar' ? 'أسئلة شائعة عن هذا البرنامج' : lang === 'de' ? 'Häufige Fragen zu diesem Kurs' : 'Program FAQ';
+  const courseFaqItems =
+    lang === 'ar'
+      ? [
+          {
+            q: `هل يُقدّم برنامج «${c.shortTitle}» أونلاين أم في فروع حضورية؟`,
+            a: 'البرنامج أونلاين مباشر فقط بقيادة مدرّس عبر الإنترنت. لا توجد فروع حضورية، مما يتيح لك الانضمام من بلدك حسب التوقيت المتاح.',
+          },
+          {
+            q: `كم تبلغ رسوم برنامج «${c.shortTitle}» ومتى تبدأ الدفعة؟`,
+            a: 'تُؤكّد الرسوم وتاريخ البدء كتابيًا حسب بلد الإقامة وحجم المجموعة قبل أي دفع، عبر واتساب أو نموذج الاستفسار أدناه.',
+          },
+          {
+            q: `هل يشمل «${c.shortTitle}» إصدار شهادة امتحان رسمية؟`,
+            a: 'تركّز تيك دويتش على التدريب المباشر والتصحيح العملي. تُجرى الامتحانات الرسمية وتصدر الشهادات المعتمدة من مراكز الامتحان الخارجية فقط.',
+          },
+        ]
+      : lang === 'de'
+        ? [
+            {
+              q: `Findet „${c.shortTitle}“ online oder vor Ort statt?`,
+              a: 'Der Kurs findet ausschließlich live online mit Lehrkraft statt — ohne Präsenzfilialen, sodass du bequem aus deiner Zeitzone teilnimmst.',
+            },
+            {
+              q: `Wie hoch sind die Gebühren für „${c.shortTitle}“ und wann startet die nächste Gruppe?`,
+              a: 'Gebühren und Starttermine werden vor jeder Zahlung schriftlich je Wohnland und Gruppengröße bestätigt.',
+            },
+            {
+              q: `Beinhaltet „${c.shortTitle}“ ein offizielles Prüfungszertifikat?`,
+              a: 'Nein. Tech Deutsch bietet Live-Sprachtraining und gezieltes Feedback; offizielle Zertifikate vergeben ausschließlich anerkannte Prüfungszentren.',
+            },
+          ]
+        : [
+            {
+              q: `Is ${c.shortTitle} held live online or in physical classrooms?`,
+              a: 'It is strictly live online with a teacher and zero physical branches, so you can join from your local timezone.',
+            },
+            {
+              q: `How are fees and start dates confirmed for ${c.shortTitle}?`,
+              a: 'Official fee quotes and cohort start dates are confirmed in writing based on your country of residence before any payment.',
+            },
+            {
+              q: `Does ${c.shortTitle} include an official exam certificate?`,
+              a: 'Tech Deutsch focuses on live speaking instruction and feedback. Official exam certificates are issued externally by accredited exam centers.',
+            },
+          ];
+
+  const courseFaqHtml = courseFaqItems
+    .map(
+      (item) => `<details>
+        <summary><span>${esc(item.q)}</span><i class="td-faq-chev" aria-hidden="true">${icon('chevronDown', { size: 18 })}</i></summary>
+        <p>${esc(item.a)}</p>
+      </details>`
+    )
+    .join('');
+
+  const relatedTitle = lang === 'ar' ? 'مسارات مكمّلة أو خطوتك التالية' : lang === 'de' ? 'Passende nächste Schritte' : 'Complementary & Next-Step Tracks';
+  const relatedSlugs = RELATED_MAP[course.slug] || ['core-a1', 'speaking-lab', 'exam-prep'];
+  const relatedTracksHtml = relatedSlugs
+    .map((slug) => courses.find((item) => item.slug === slug))
+    .filter(Boolean)
+    .map((item) => {
+      const rl = item[lang];
+      const url = localeHref(lang, `/courses/${item.slug}/`);
+      return `<article class="td-related-track-card">
+        <span class="td-course-code" dir="ltr">${esc(item.code)}</span>
+        <h3><a href="${esc(url)}">${esc(rl.shortTitle)}</a></h3>
+        <p>${esc(rl.summary)}</p>
+        <a class="td-region-card__link" href="${esc(url)}"><span>${esc(t.courses.learnMore)}</span>${dirArrow}</a>
+      </article>`;
+    })
+    .join('');
 
   const waNum = configuredWhatsapp();
   const waPrefill =
@@ -59,6 +163,9 @@ export function renderCourseDetailPage(course, t) {
             <span class="td-de-line" lang="de" dir="ltr">${esc(course.sampleDe)}</span>
             <p>${esc(c.sampleExplain)}</p>
           </div>
+          <div class="td-geo-summary td-geo-summary--compact">
+            <p>${esc(summaryFact)}</p>
+          </div>
           <div class="td-course-contact-buttons">
             <a class="td-btn td-btn--signal" href="#register">${esc(d.ctaPrimary)}</a>
             ${waBtnHtml}
@@ -102,6 +209,22 @@ export function renderCourseDetailPage(course, t) {
       </div>
     </section>
 
+    <!-- Section 5.5: Next-Step Tracks & Course FAQ -->
+    <section class="td-detail-section td-detail-section--alt">
+      <div class="td-container">
+        <h2 style="margin:0 0 20px;color:var(--td-heading-accent);font-size:clamp(1.4rem,2.2vw,1.9rem)">${esc(relatedTitle)}</h2>
+        <div class="td-related-tracks-grid">${relatedTracksHtml}</div>
+      </div>
+    </section>
+
+    <section class="td-faq td-course-faq">
+      <div class="td-container">
+        <h2>${esc(courseFaqHeading)}</h2>
+        <div class="td-title-divider" aria-hidden="true"><span></span></div>
+        <div class="td-faq-column td-faq-column--single">${courseFaqHtml}</div>
+      </div>
+    </section>
+
     <!-- Section 6: Centered Registration Card -->
     <section class="td-register" id="register">
       <div class="td-container">
@@ -120,11 +243,25 @@ export function renderCourseDetailPage(course, t) {
       courseCode: course.code,
       courseMode: 'online',
       inLanguage: ['de', lang],
+      hasCourseInstance: {
+        '@type': 'CourseInstance',
+        courseMode: 'online',
+        ...(course.meta?.schedule ? { courseWorkload: course.meta.schedule } : {}),
+      },
       provider: {
         '@type': 'EducationalOrganization',
         name: lang === 'ar' ? 'Tech Deutsch | تيك دويتش' : 'Tech Deutsch',
         ...(base ? { url: `${base}/` } : {}),
       },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: courseFaqItems.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
     },
     {
       '@context': 'https://schema.org',

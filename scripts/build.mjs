@@ -7,6 +7,7 @@ import { i18n } from '../src/data/i18n.js';
 import { courses } from '../src/data/courses.js';
 import { services } from '../src/data/services.js';
 import { articles } from '../src/data/articles.js';
+import { markets } from '../src/data/markets.js';
 
 import { localeHref } from '../src/templates/layout.js';
 import { renderHomePage } from '../src/templates/home.js';
@@ -16,6 +17,7 @@ import { renderServiceDetailPage } from '../src/templates/service-detail.js';
 import { renderAboutPage } from '../src/templates/about.js';
 import { renderContactPage } from '../src/templates/contact.js';
 import { renderArticlesIndexPage, renderArticleDetailPage } from '../src/templates/articles.js';
+import { renderMarketsHubPage, renderMarketDetailPage } from '../src/templates/markets.js';
 import { renderTermsPage, renderPrivacyPage } from '../src/templates/legal.js';
 import { renderNotFoundPage } from '../src/templates/not-found.js';
 
@@ -108,6 +110,10 @@ for (const lang of siteConfig.brand.languages) {
   for (const article of articles) {
     writeRoute(lang, `/articles/${article.slug}/`, renderArticleDetailPage(article, t));
   }
+  writeRoute(lang, '/learn/', renderMarketsHubPage(t));
+  for (const market of markets) {
+    writeRoute(lang, `/learn/${market.slug}/`, renderMarketDetailPage(market, t));
+  }
   writeRoute(lang, '/terms/', renderTermsPage(t));
   writeRoute(lang, '/privacy-policy/', renderPrivacyPage(t));
 }
@@ -180,14 +186,18 @@ const llmsLines = [
   `- About (AR / EN / DE): ${baseUrl}/about/ | ${baseUrl}/en/about/ | ${baseUrl}/de/about/`,
   `- Contact & Registration (AR / EN / DE): ${baseUrl}/contact/ | ${baseUrl}/en/contact/ | ${baseUrl}/de/contact/`,
   `- Learning Guides (AR / EN / DE): ${baseUrl}/articles/ | ${baseUrl}/en/articles/ | ${baseUrl}/de/articles/`,
+  `- Online Regions Hub (AR / EN / DE): ${baseUrl}/learn/ | ${baseUrl}/en/learn/ | ${baseUrl}/de/learn/`,
   '',
-  '## Programs (12 Live Online Tracks)',
+  `## Online Learner Regions & Timezones (${markets.length} Markets)`,
+  ...markets.map((m) => `- [${m.en.name} (${m.tz})](${baseUrl}/en/learn/${m.slug}/) | [AR](${baseUrl}/learn/${m.slug}/) | [DE](${baseUrl}/de/learn/${m.slug}/): ${m.en.heroLead}`),
+  '',
+  `## Programs (${courses.length} Live Online Tracks)`,
   ...courses.map((c) => `- [${c.en.title} (${c.code})](${baseUrl}/en/courses/${c.slug}/) | [AR](${baseUrl}/courses/${c.slug}/) | [DE](${baseUrl}/de/courses/${c.slug}/): ${c.en.summary}`),
   '',
-  '## Services (5)',
+  `## Services (${services.length})`,
   ...services.map((s) => `- [${s.en.title}](${baseUrl}/en/services/${s.slug}/) | [AR](${baseUrl}/services/${s.slug}/) | [DE](${baseUrl}/de/services/${s.slug}/): ${s.en.lead}`),
   '',
-  '## Learning Guides & Articles (6)',
+  `## Learning Guides & Articles (${articles.length})`,
   ...articles.map((a) => `- [${a.en.title}](${baseUrl}/en/articles/${a.slug}/) | [AR](${baseUrl}/articles/${a.slug}/) | [DE](${baseUrl}/de/articles/${a.slug}/): ${a.en.excerpt}`),
   '',
 ].filter((line) => line !== null);
@@ -200,14 +210,22 @@ const llmsFullLines = [
   '',
   '## 1. Identity & Operational Guardrails',
   '- Brand: Tech Deutsch (تيك دويتش)',
-  '- Format: **Live Online Only** — zero physical branches, zero offline classrooms.',
+  '- Format: **Live Online Only** — zero physical branches, zero physical classrooms.',
   '- Markets served (timezone-aligned live cohorts): Egypt, Saudi Arabia, Qatar, UAE, Iraq, Syria, Algeria, and Germany/Europe.',
   '- Pedagogy: Teacher-led live speaking practice; students speak first, receive one focused correction, and retry immediately.',
   '- AI Boundary: Optional AI review prompts support independent practice between classes; AI never replaces the human teacher and never receives student voice recordings.',
   '- Pricing Policy: Fees are never guessed or generalized; official written quotes are sent per country of residence, track, and cohort availability before payment.',
   '- Exam Disclaimer: Exam Prep trains learners on task structure and speaking fluency; Tech Deutsch does not issue official exam certificates or guarantee exam pass outcomes.',
   '',
-  '## 2. Complete Course Catalog (12 Live Online Programs)',
+  '## 2. Program Comparison Matrix (12 Live Online Tracks)',
+  '| Program | Code | Duration | Live Hours | Group Size | EN URL |',
+  '| --- | --- | --- | --- | --- | --- |',
+  ...courses.map(
+    (c) =>
+      `| ${c.en.shortTitle} | ${c.code} | ${c.meta?.durationWeeks || '—'} | ${c.meta?.liveHours || '—'} | ${c.meta?.groupSize || '—'} | ${baseUrl}/en/courses/${c.slug}/ |`
+  ),
+  '',
+  '## 3. Complete Course Catalog (12 Live Online Programs)',
   ...courses.flatMap((c) => [
     '',
     `### ${c.en.title} (${c.code}) — ${c.ar.title}`,
@@ -218,7 +236,16 @@ const llmsFullLines = [
     `- Outcomes: ${(c.en.learn || []).join(' ')}`,
   ]),
   '',
-  '## 3. Academy Services (5)',
+  `## 4. Online Learner Regions & Timezones (${markets.length} Markets)`,
+  ...markets.flatMap((m) => [
+    '',
+    `### ${m.en.name} (${m.tz}) — ${m.ar.name}`,
+    `- URLs: EN ${baseUrl}/en/learn/${m.slug}/ | AR ${baseUrl}/learn/${m.slug}/ | DE ${baseUrl}/de/learn/${m.slug}/`,
+    `- Overview: ${m.en.quickAnswer}`,
+    `- Recommended Tracks: ${m.recommendedSlugs.join(', ')}`,
+  ]),
+  '',
+  `## 5. Academy Services (${services.length})`,
   ...services.flatMap((s) => [
     '',
     `### ${s.en.title} — ${s.ar.title}`,
@@ -227,13 +254,13 @@ const llmsFullLines = [
     `- Details: ${s.en.intro || ''}`,
   ]),
   '',
-  '## 4. Frequently Asked Questions (English)',
+  '## 6. Frequently Asked Questions (English)',
   ...(i18n.en.faq?.items || []).flatMap((item) => ['', `### ${item.q}`, item.a]),
   '',
-  '## 5. الأسئلة الشائعة (Arabic)',
+  '## 7. الأسئلة الشائعة (Arabic)',
   ...(i18n.ar.faq?.items || []).flatMap((item) => ['', `### ${item.q}`, item.a]),
   '',
-  '## 6. Practical Learning Guides (6)',
+  `## 8. Practical Learning Guides (${articles.length})`,
   ...articles.flatMap((a) => [
     '',
     `### ${a.en.title} (${a.tag}, ${a.date})`,

@@ -1631,3 +1631,283 @@ video {
     font-size: 1.28rem;
   }
 }
+
+/* ==========================================================================
+   v2.5.0 — GEO Extractable Blocks, Comparison Tables, Course FAQs & Markets
+   Strictly Brand Book 2.1 tokens + full Dark Mode & Mobile Overflow Safety
+   ========================================================================== */
+
+.td-geo-summary {
+  background: var(--td-paper);
+  border-inline-start: 4px solid var(--td-signal);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin: 0 0 28px;
+  box-shadow: 0 1px 0 var(--td-border-soft);
+}
+.td-geo-summary p {
+  margin: 0;
+  color: var(--td-ink);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+.td-geo-summary--compact {
+  margin: 18px 0 20px;
+  padding: 14px 18px;
+  border-inline-start-color: var(--td-amber);
+}
+.td-geo-summary--compact p {
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+.td-dark .td-geo-summary {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--td-amber);
+}
+.td-dark .td-geo-summary p {
+  color: var(--td-white);
+}
+
+.td-compare-section h2 {
+  margin: 0 0 8px;
+  color: var(--td-heading-accent);
+  font-size: clamp(1.5rem, 2.3vw, 2.05rem);
+}
+.td-compare-lead {
+  margin: 0 0 20px;
+  color: var(--td-muted);
+  max-width: 72ch;
+}
+.td-dark .td-compare-lead {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.td-table-scroll {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 14px;
+  border: 1px solid var(--td-border-soft);
+  background: var(--td-white);
+  margin: 18px 0;
+}
+.td-dark .td-table-scroll {
+  background: var(--td-ink-soft);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+.td-compare-table {
+  width: 100%;
+  min-width: 640px;
+  border-collapse: collapse;
+  font-size: 0.93rem;
+  line-height: 1.5;
+}
+.td-compare-table thead th {
+  background: var(--td-ink);
+  color: var(--td-white);
+  font-weight: 700;
+  text-align: start;
+  padding: 13px 14px;
+  white-space: nowrap;
+}
+.td-compare-table tbody th,
+.td-compare-table tbody td {
+  padding: 12px 14px;
+  border-top: 1px solid var(--td-border-soft);
+  text-align: start;
+  vertical-align: top;
+  color: var(--td-ink);
+}
+.td-compare-table tbody th a {
+  color: var(--td-signal);
+  font-weight: 700;
+  text-decoration: none;
+}
+.td-compare-table tbody th a:hover,
+.td-table-link:hover {
+  text-decoration: underline;
+}
+.td-compare-table tbody tr:nth-child(even) {
+  background: rgba(246, 244, 239, 0.55);
+}
+.td-table-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--td-signal);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.td-dark .td-compare-table thead th {
+  background: var(--td-ink-deep);
+}
+.td-dark .td-compare-table tbody th,
+.td-dark .td-compare-table tbody td {
+  color: var(--td-white);
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+.td-dark .td-compare-table tbody tr:nth-child(even) {
+  background: rgba(255, 255, 255, 0.04);
+}
+.td-dark .td-compare-table tbody th a,
+.td-dark .td-table-link {
+  color: var(--td-amber);
+}
+
+.td-related-tracks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+.td-related-track-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--td-white);
+  border: 1px solid var(--td-border-soft);
+  border-radius: 14px;
+  padding: 18px;
+}
+.td-related-track-card h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.td-related-track-card h3 a {
+  color: var(--td-ink);
+  text-decoration: none;
+}
+.td-related-track-card h3 a:hover {
+  color: var(--td-signal);
+}
+.td-related-track-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--td-muted);
+  flex: 1;
+}
+.td-dark .td-related-track-card {
+  background: var(--td-ink-soft);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+.td-dark .td-related-track-card h3 a {
+  color: var(--td-white);
+}
+.td-dark .td-related-track-card p {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.td-article-lead {
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin: 0 0 28px;
+}
+.td-article-faq {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--td-border-soft);
+}
+.td-article-faq h2,
+.td-article-courses-strip h2,
+.td-article-related h2 {
+  font-size: 1.25rem;
+  margin: 0 0 16px;
+  color: var(--td-heading-accent);
+}
+.td-article-courses-strip,
+.td-article-related {
+  margin-top: 36px;
+  padding-top: 28px;
+  border-top: 1px solid var(--td-border-soft);
+}
+.td-articles-grid--related {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.td-articles-grid--related h3 {
+  font-size: 1rem;
+  margin: 8px 0;
+}
+.td-articles-grid--related p {
+  font-size: 0.92rem;
+}
+
+.td-faq-column--single {
+  max-width: 820px;
+  margin-inline: auto;
+}
+.td-article-faq .td-faq-column--single {
+  max-width: 100%;
+  margin-inline: 0;
+}
+.td-course-faq {
+  padding-block: 56px;
+}
+
+.td-market-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.td-regions-grid--hub {
+  margin-top: 8px;
+}
+.td-regions-grid--three {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.td-region-card--linked {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.td-region-card--linked h2,
+.td-region-card--linked h3 {
+  margin: 0;
+  font-size: 1.18rem;
+}
+.td-region-card--linked h2 a,
+.td-region-card--linked h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+.td-region-card--linked h2 a:hover,
+.td-region-card--linked h3 a:hover {
+  color: var(--td-signal);
+}
+.td-region-card--linked p {
+  flex: 1;
+}
+.td-region-card__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--td-signal);
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+}
+.td-region-card__link:hover {
+  text-decoration: underline;
+}
+.td-dark .td-region-card__link {
+  color: var(--td-amber);
+}
+.td-detail-breadcrumb--hero {
+  justify-content: center;
+  margin-bottom: 14px;
+}
+.td-courses--market {
+  padding-top: 0;
+}
+
+@media (max-width: 760px) {
+  .td-market-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .td-geo-summary {
+    padding: 15px 16px;
+  }
+  .td-course-faq {
+    padding-block: 42px;
+  }
+}

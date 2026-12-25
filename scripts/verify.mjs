@@ -2,6 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { siteConfig, configuredUrl, configuredChannelHref } from '../src/data/site-config.js';
+import { courses } from '../src/data/courses.js';
+import { services } from '../src/data/services.js';
+import { articles } from '../src/data/articles.js';
+import { markets } from '../src/data/markets.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const distDir = path.resolve(__dirname, '..', 'dist');
@@ -19,8 +23,10 @@ function walkHtml(dir) {
 const allHtmlFiles = walkHtml(distDir);
 const notFoundFile = path.join(distDir, '404.html');
 const files = allHtmlFiles.filter((f) => path.resolve(f) !== path.resolve(notFoundFile));
-if (files.length !== 90) {
-  console.error(`Expected 90 route HTML pages, found ${files.length}`);
+// 8 fixed routes per lang: /, /courses/, /about/, /contact/, /articles/, /learn/, /terms/, /privacy-policy/
+const expectedPages = (8 + courses.length + services.length + articles.length + markets.length) * siteConfig.brand.languages.length;
+if (files.length !== expectedPages) {
+  console.error(`Expected ${expectedPages} route HTML pages, found ${files.length}`);
   process.exit(1);
 }
 if (!fs.existsSync(notFoundFile)) {
@@ -324,11 +330,19 @@ for (const metaFile of ['sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt'
     if (content.trim().length < 20) {
       assetErrors.push(`${metaFile}: unexpectedly empty`);
     }
-    if (/techdeutsch\.com/i.test(content) || /dkw-akademie/i.test(content)) {
-      policyViolations.push(`${metaFile}: matched forbidden domain`);
+    for (const rx of forbidden) {
+      if (rx.test(content)) {
+        policyViolations.push(`${metaFile}: matched forbidden pattern ${rx}`);
+      }
     }
-    if (metaFile === 'sitemap.xml' && !content.includes('xhtml:link')) {
-      assetErrors.push('sitemap.xml: missing multilingual xhtml:link hreflang alternates');
+    if (metaFile === 'sitemap.xml') {
+      if (!content.includes('xhtml:link')) {
+        assetErrors.push('sitemap.xml: missing multilingual xhtml:link hreflang alternates');
+      }
+      const locCount = (content.match(/<loc>/g) || []).length;
+      if (locCount !== expectedPages) {
+        assetErrors.push(`sitemap.xml: expected ${expectedPages} <loc> entries, found ${locCount}`);
+      }
     }
     if (metaFile === 'llms-full.txt' && !content.includes('Complete Course Catalog')) {
       assetErrors.push('llms-full.txt: missing course catalog section');
