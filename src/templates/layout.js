@@ -27,6 +27,7 @@ export function renderLayout({
   routePath = '/',
   bodyHtml,
   ogImage = '/assets/graphics/Conversation-01.jpg',
+  ogType = 'website',
   hasRegister = true,
   extraJsonLd = null,
 }) {
@@ -54,6 +55,10 @@ export function renderLayout({
   const safeOgImage = ogImage && !ogImage.endsWith('.svg') ? ogImage : '/assets/graphics/Conversation-01.jpg';
   const ogImageUrl = base + safeOgImage;
   const ogLocale = lang === 'ar' ? 'ar_AR' : lang === 'de' ? 'de_DE' : 'en_US';
+  const ogAlternateLocales = ['ar_AR', 'en_US', 'de_DE']
+    .filter((loc) => loc !== ogLocale)
+    .map((loc) => `<meta property="og:locale:alternate" content="${loc}">`)
+    .join('\n  ');
   const altLinks = ['ar', 'en', 'de']
     .map((code) => `<link rel="alternate" hreflang="${code}" href="${esc(base + localeHref(code, routePath))}">`)
     .join('\n  ');
@@ -184,9 +189,10 @@ export function renderLayout({
   ${canonicalUrl ? `<link rel="canonical" href="${esc(canonicalUrl)}">` : ''}
   <meta property="og:site_name" content="Tech Deutsch">
   <meta property="og:locale" content="${ogLocale}">
+  ${ogAlternateLocales}
   <meta property="og:title" content="${esc(fullTitle)}">
   <meta property="og:description" content="${esc(desc)}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${esc(ogType)}">
   ${canonicalUrl ? `<meta property="og:url" content="${esc(canonicalUrl)}">` : ''}
   <meta property="og:image" content="${esc(ogImageUrl)}">
   <meta name="twitter:card" content="summary_large_image">
@@ -195,6 +201,7 @@ export function renderLayout({
   <meta name="twitter:image" content="${esc(ogImageUrl)}">
   ${altLinks}
   <link rel="alternate" hreflang="x-default" href="${esc(base + localeHref('ar', routePath))}">
+  ${base ? `<link rel="alternate" type="text/plain" title="LLMs.txt" href="${esc(base)}/llms.txt">` : ''}
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/logos/TD-App-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/logos/TD-App-180.png">
   <link rel="manifest" href="/site.webmanifest">

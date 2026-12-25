@@ -1,0 +1,221 @@
+# Tech Deutsch | تيك دويتش — Full AI Reference (llms-full.txt)
+
+> Last updated: 2026-12-25. Official machine-readable reference for Tech Deutsch, a live online-only German language academy serving Arabic-speaking learners worldwide since 2020.
+
+## 1. Identity & Operational Guardrails
+- Brand: Tech Deutsch (تيك دويتش)
+- Format: **Live Online Only** — zero physical branches, zero offline classrooms.
+- Markets served (timezone-aligned live cohorts): Egypt, Saudi Arabia, Qatar, UAE, Iraq, Syria, Algeria, and Germany/Europe.
+- Pedagogy: Teacher-led live speaking practice; students speak first, receive one focused correction, and retry immediately.
+- AI Boundary: Optional AI review prompts support independent practice between classes; AI never replaces the human teacher and never receives student voice recordings.
+- Pricing Policy: Fees are never guessed or generalized; official written quotes are sent per country of residence, track, and cohort availability before payment.
+- Exam Disclaimer: Exam Prep trains learners on task structure and speaking fluency; Tech Deutsch does not issue official exam certificates or guarantee exam pass outcomes.
+
+## 2. Complete Course Catalog (12 Live Online Programs)
+
+### TD Core A1 — Beginner German (TD CORE / A1) — المسار الأساسي A1
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/courses/core-a1/ | AR https://hossam2111.github.io/tech-deutsch-website/courses/core-a1/ | DE https://hossam2111.github.io/tech-deutsch-website/de/courses/core-a1/
+- Summary: Start German from zero through real situations: introductions, daily questions, and speaking out loud with live teacher feedback.
+- Overview: Level A1 is built for true beginners or learners returning after a break. Every session is live online, led by a teacher who listens to your attempt, explains one clear point, and invites you to retry.
+- Key Specs: Delivery: Live online with teacher | Planned duration: 12 weeks | Teaching hours: 72 hours (3 × 2h/week, 60-min hour) | Integrated practice: 9 hours (45 min/week extra) | Suggested group size: 8–10 learners (confirmed per cohort) | Request keyword: “Start”
+- Outcomes: Introduce yourself and ask about name, city, and work politely. Handle numbers, times, and simple everyday sentences clearly. Move from reading a prompt on screen to replying out loud. Build a sound foundation in pronunciation and word order without rote memorization.
+
+### TD Core A2 — Everyday Communication (TD CORE / A2) — المسار الأساسي A2
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/courses/core-a2/ | AR https://hossam2111.github.io/tech-deutsch-website/courses/core-a2/ | DE https://hossam2111.github.io/tech-deutsch-website/de/courses/core-a2/
+- Summary: Manage appointments, short phone calls, polite declines, alternative times, and brief confirmation messages.
+- Overview: At level A2 we connect listening and reading directly to speaking and writing tasks from everyday life. All classes are live online so you practice responding smoothly when plans shift.
+- Key Specs: Delivery: Live online with teacher | Planned duration: 12 weeks | Teaching hours: 72 hours (3 × 2h/week) | Integrated practice: 9 hours (45 min/week extra) | Suggested group size: 8–10 learners | Request keyword: “Start”
+- Outcomes: Catch the day and time of an invitation or scheduling request. Decline politely, propose an alternative, and confirm in writing. Switch comfortably between formal (Sie) and informal (du) phrasing. Talk about your day and past events naturally using Perfekt.
+
+### TD Core B1 — Intermediate German (TD CORE / B1) — المسار الأساسي B1
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/courses/core-b1/ | AR https://hossam2111.github.io/tech-deutsch-website/courses/core-b1/ | DE https://hossam2111.github.io/tech-deutsch-website/de/courses/core-b1/
+- Summary: Express opinions, give clear reasons, and navigate study and workplace conversations without memorizing scripted answers.
+- Overview: Level B1 runs over 14 weeks, live online. You learn to link viewpoints with reasons and handle follow-up questions in real conversations.
+- Key Specs: Delivery: Live online with teacher | Planned duration: 14 weeks | Teaching hours: 84 live teaching hours | Integrated practice: 10.5 hours extra practice | Suggested group size: 8–10 learners | Request keyword: “Level”
+- Outcomes: State a clear opinion and back it up with a reason and example. Follow key points in discussions and texts about work and study. Write structured formal and semi-formal messages. Respond to follow-up questions naturally without scripted paragraphs.
+
+### TD Core B2 — Upper-Intermediate (B2.1 / B2.2) (TD CORE / B2) — المسار الأساسي B2 (وحدتان: B2.1 / B2.2)
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/courses/core-b2/ | AR https://hossam2111.github.io/tech-deutsch-website/courses/core-b2/ | DE https://hossam2111.github.io/tech-deutsch-website/de/courses/core-b2/
+- Summary: Compare viewpoints, argue clearly, and participate in meetings across two independent units with a progress review in between.
+- Overview: Level B2 is divided into two focused units (B2.1 and B2.2), live online. Each unit lasts 8 weeks with a clear progress checkpoint before moving on.
+- Key Specs: Delivery: Live online (2 independent units) | Unit duration: 8 weeks per unit | Teaching hours: 48 live hours per unit | Integrated practice: 6 hours practice per unit | Checkpoint: Progress review between B2.1 & B2.2 | Request keyword: “Level”
+- Outcomes: Weigh pros and cons cleanly with advanced connectors. Contribute confidently to workplace meetings and debates. Draft precise, well-argued written and spoken responses. Spot recurring slips and rephrase ideas more naturally.
+
+### TD Speaking Lab — Conversation Club (TD SPEAKING LAB) — نادي المحادثة المستقل (Speaking Lab)
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/courses/speaking-lab/ | AR https://hossam2111.github.io/tech-deutsch-website/courses/speaking-lab/ | DE https://hossam2111.github.io/tech-deutsch-website/de/courses/speaking-lab/
+- Summary: Guided dialogue with a teacher, a second attempt after instant feedback, and one carryover expression you reuse next session.
+- Overview: Speaking Lab is a standalone live online unit (4 sessions/month × 60 min), separate from the integrated practice inside TD Core. Built for learners who understand prompts on screen but hesitate to answer out loud.
+- Key Specs: Delivery: Live online (standalone unit) | Frequency: 4 sessions / month × 60 minutes | Session loop: Prompt → Attempt → 1 Fix → Retry | Evaluation: Human teacher feedback (never automated only) | Important note: Separate from TD Core integrated practice | Request keyword: “Speaking”
+- Outcomes: Respond live during appointment changes and everyday calls. Ask politely for clarification or a slower pace. Carry over one active expression into the next session. Turn hesitation into confident second attempts.
+
+### TD Private 3 — Small Group Unit (TD PRIVATE 3) — المجموعة الخاصة (TD Private 3)
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/courses/private-3/ | AR https://hossam2111.github.io/tech-deutsch-website/courses/private-3/ | DE https://hossam2111.github.io/tech-deutsch-website/de/courses/private-3/
+- Summary: Maximum 3 learners per group. The teacher rotates roles so every learner speaks, listens, and gives an example each round.
+- Overview: This live online unit suits learners with a shared goal who want more speaking time. Learner 1 requests an appointment, Learner 2 responds, Learner 3 confirms the day and time — then roles rotate.
+- Key Specs: Delivery: Live online with teacher | Max capacity: 3 learners max (fewer learners quoted separately) | Unit size: 24 training hours | Round format: Rotating roles: ask, propose, confirm | Scheduling: Aligned after reviewing goals & cities | Request keyword: “Private”
+- Outcomes: More individual speaking time and tailored corrections. Practice each dialogue from three perspectives in one round. Targeted feedback on pronunciation and phrasing. Scenarios adapted to your group’s shared real-life needs.
+
+### TD Exam Prep — Task Simulation (TD EXAM PREP) — التحضير للامتحان (TD Exam Prep)
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/courses/exam-prep/ | AR https://hossam2111.github.io/tech-deutsch-website/courses/exam-prep/ | DE https://hossam2111.github.io/tech-deutsch-website/de/courses/exam-prep/
+- Summary: We confirm exam name, level, and target skill, then practice task format and review your attempts. Official exams are outside the program.
+- Overview: A live online skill module scheduled after placement review (12-hour reference module; 16 hours quoted separately). We train task structure and independent answers — without claiming accreditation or guaranteeing exam scores.
+- Key Specs: Delivery: Live online (after placement check) | Reference unit: 12 hours (16h quoted separately) | Formats practiced: Goethe / Telc / ÖSD task formats | Official exam & certificate: Outside this program; paid to exam center | Guarantee policy: Training only; no guaranteed exam outcome | Request keyword: “Exam”
+- Outcomes: Practice authentic speaking and writing task structures. Justify an opinion clearly instead of memorizing full essays. Manage task timing and catch recurring grammar slips. Receive concrete human feedback on what to review next.
+
+### TD Deutsch im Alltag — Real-Life German (TD ALLTAG) — الألمانية في الحياة اليومية (Deutsch im Alltag)
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/courses/deutsch-im-alltag/ | AR https://hossam2111.github.io/tech-deutsch-website/courses/deutsch-im-alltag/ | DE https://hossam2111.github.io/tech-deutsch-website/de/courses/deutsch-im-alltag/
+- Summary: Short scenario units covering transit, housing, clinics, phone calls, and work. Every lesson starts with a real need and ends with a reply or message.
+- Overview: Practical live online modules focused on one concrete situation at a time: apartment inquiries, clinic calls, rescheduling, or quick workplace messages.
+- Key Specs: Delivery: Live online (focused modules) | Topics: Calls, transit, housing, clinic, and workplace | Lesson outcome: A spoken reply or practical short message | Scope & fees: Confirmed once duration and module are approved | Request keywords: “Booking” or “Housing”
+- Outcomes: Ask about an available apartment and request a viewing slot. Reschedule or cancel clinic and office appointments by phone. Catch everyday timing and transit phrases accurately. Send concise, polite written messages for recurring tasks.
+
+### TD Core C1 — Advanced Professional German (TD CORE / C1) — المستوى الاحترافي C1
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/courses/core-c1/ | AR https://hossam2111.github.io/tech-deutsch-website/courses/core-c1/ | DE https://hossam2111.github.io/tech-deutsch-website/de/courses/core-c1/
+- Summary: High-level academic and workplace fluency for German universities and careers: complex text analysis, presentations, and nuanced debate.
+- Overview: Level C1 is built for B2 graduates aiming for effortless academic and professional communication in Germany through live online seminars and targeted feedback.
+- Key Specs: Delivery: Live online with senior instructor | Planned duration: 14 weeks | Teaching hours: 84 live hours + 12 practice hours | Group size: 6–8 learners for maximum speaking time | Focus: University study (TestDaF / C1 Hochschule) & senior roles | Request keyword: “C1”
+- Outcomes: Follow academic lectures and complex workplace reports with ease. Deliver structured presentations and handle tough follow-up questions. Write cohesive formal essays and executive summaries. Use advanced structures and idiomatic phrasing naturally.
+
+### TD Intensive Diploma (A1 to B2) (TD DIPLOMA / A1–B2) — دبلومة الألمانية الشاملة (A1 حتى B2)
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/courses/intensive-diploma/ | AR https://hossam2111.github.io/tech-deutsch-website/courses/intensive-diploma/ | DE https://hossam2111.github.io/tech-deutsch-website/de/courses/intensive-diploma/
+- Summary: A structured 9-month pathway taking you from zero to solid B2 fluency with continuous weekly coaching and milestone assessments.
+- Overview: Our Intensive Diploma connects A1 through B2 into one seamless live online roadmap — no gaps between levels, with built-in speaking practice and progress reviews.
+- Key Specs: Delivery: Live online (intensive roadmap) | Total duration: 9 months (36 weeks) | Total hours: 320 live hours + 40 practice hours | Levels covered: A1 → A2 → B1 → B2.1 → B2.2 | Weekly schedule: 3 × 3h/week + coaching check-in | Request keyword: “Diploma”
+- Outcomes: Complete CEFR progression from absolute beginner A1 to fluent B2. Milestone assessments at every stage across all four skills. Intensive speaking practice for everyday and workplace communication. Full readiness to enter Goethe or telc exam preparation.
+
+### TD German for Nursing & Healthcare (B2 Pflege) (TD MEDICAL / B2 PFLEGE) — الألمانية للتمريض والقطاع الطبي (B2 Pflege)
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/courses/nursing-b2/ | AR https://hossam2111.github.io/tech-deutsch-website/courses/nursing-b2/ | DE https://hossam2111.github.io/tech-deutsch-website/de/courses/nursing-b2/
+- Summary: Practical clinical German for nurses and healthcare staff: patient dialogues, shift handovers (Übergabe), nursing documentation, and B2 Pflege prep.
+- Overview: Built for nurses and healthcare professionals preparing for hospitals and clinics in Germany, featuring live online clinical roleplays and documentation coaching.
+- Key Specs: Delivery: Live online with specialist coach | Planned duration: 10 weeks | Teaching hours: 60 live hours + 10 simulation hours | Prerequisite: Completed B1 level | Core modules: Anamnese, Übergabe, Pflegedokumentation & team calls | Request keyword: “Nursing”
+- Outcomes: Conduct patient intake (Anamnese) with empathy and precision. Deliver clear shift handovers (Dienstübergabe) to doctors and colleagues. Write accurate nursing reports (Pflegedokumentation). Simulate real tasks from the telc Deutsch B1·B2 Pflege exam.
+
+### TD Ausbildung & Career German (TD CAREER / AUSBILDUNG) — التأهيل اللغوي لـ Ausbildung والعمل في ألمانيا
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/courses/ausbildung-career/ | AR https://hossam2111.github.io/tech-deutsch-website/courses/ausbildung-career/ | DE https://hossam2111.github.io/tech-deutsch-website/de/courses/ausbildung-career/
+- Summary: Prepare linguistically for German vocational training (Ausbildung) and jobs: CV, cover letter (Anschreiben), and live mock interviews.
+- Overview: An action-oriented live online program connecting your German directly to German employers: craft a standout Bewerbung and practice real interview questions.
+- Key Specs: Delivery: Live online with interview coaching | Planned duration: 8 weeks | Teaching hours: 48 live hours + 8 mock interview hours | Prerequisite: B1 level or higher | Deliverables: Lebenslauf, Anschreiben & mock Vorstellungsgespräch | Request keyword: “Career”
+- Outcomes: Write a German-standard CV (Lebenslauf) and cover letter (Anschreiben). Practice the top 25 Ausbildung and job interview questions live. Handle professional emails and phone calls with German employers. Present your strengths and motivation naturally without robotic scripts.
+
+## 3. Academy Services (5)
+
+### Level Check & Track Selection — تحديد المستوى واختيار المسار
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/services/placement/ | AR https://hossam2111.github.io/tech-deutsch-website/services/placement/ | DE https://hossam2111.github.io/tech-deutsch-website/de/services/placement/
+- Summary: Share your goal and the last time you tried speaking German so we can suggest the closest starting point.
+- Details: Before enrolling, we help you choose between TD Core (A1–B2), the standalone Speaking Lab, Private 3, or Exam Prep — all live online.
+
+### Weekly Speaking Lab — نادي المحادثة الأسبوعي
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/services/speaking-club/ | AR https://hossam2111.github.io/tech-deutsch-website/services/speaking-club/ | DE https://hossam2111.github.io/tech-deutsch-website/de/services/speaking-club/
+- Summary: Live online sessions focused on speaking first, hearing one clear fix, and trying the sentence again.
+- Details: Instead of passive listening, we start from a real scenario like rescheduling an appointment. You reply, get targeted teacher feedback, and retry immediately.
+
+### Exam Task Training — التدريب على مهام الامتحانات
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/services/exam-training/ | AR https://hossam2111.github.io/tech-deutsch-website/services/exam-training/ | DE https://hossam2111.github.io/tech-deutsch-website/de/services/exam-training/
+- Summary: Targeted live online coaching on recognized exam task formats — focused on your own voice, not memorized scripts.
+- Details: We confirm the exact exam name, level, and skill (speaking or writing), then run realistic task simulations with human teacher feedback.
+
+### Optional AI Review Prompts — أدوات المراجعة الاختيارية بالذكاء الاصطناعي
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/services/ai-practice/ | AR https://hossam2111.github.io/tech-deutsch-website/services/ai-practice/ | DE https://hossam2111.github.io/tech-deutsch-website/de/services/ai-practice/
+- Summary: The teacher leads the lesson and evaluates progress; AI tools are strictly optional for extra practice between classes.
+- Details: We share ready-made text roleplay prompts for learners who want additional reps between live sessions — always privacy-first and fully optional.
+
+### Student Guide & Attendance Note — دليل الطالب وإفادة الحضور
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/services/student-guide/ | AR https://hossam2111.github.io/tech-deutsch-website/services/student-guide/ | DE https://hossam2111.github.io/tech-deutsch-website/de/services/student-guide/
+- Summary: Clear onboarding from picking a program and checking written terms to joining your first online class and documenting attendance.
+- Details: Every enrolled learner receives a practical starting checklist covering timezone alignment, audio setup, and group privacy — plus an optional attendance confirmation based strictly on actual hours attended.
+
+## 4. Frequently Asked Questions (English)
+
+### Do you have a physical branch for on-site classes?
+No. Every Tech Deutsch program is live online — including Private 3, Speaking Lab, and Exam Prep. Cities are mentioned solely to align timezones.
+
+### How much does a course cost?
+Approved fees depend on the program, country of residence, and open cohort. We share the total amount, currency, and written terms before any payment.
+
+### Is the private track 1-on-1 or a small group?
+TD Private 3 holds up to 3 learners max. Actual headcount and final fee are confirmed in writing prior to enrollment.
+
+### Is AI replacing the teacher?
+No. A human teacher explains, listens, and assesses your progress. AI prompts are strictly optional between sessions.
+
+### Do you guarantee exam scores or visas?
+No. We train concrete language tasks and review your progress. Official exams are outside our program and pass results cannot be guaranteed.
+
+### Should I use the old website link?
+No, the legacy site is retired. Do not submit personal details or payments there — follow only admin-verified official channels.
+
+### Do I need German before starting?
+No. Start from scratch in TD Core A1, or tell us what you studied last so we can suggest your closest entry level.
+
+### Are live classes recorded?
+Recording is off by default to protect learner privacy. Any exception requires documented consent from participants.
+
+## 5. الأسئلة الشائعة (Arabic)
+
+### هل يوجد فرع أو مقر للدراسة الحضورية؟
+لا. جميع كورسات تيك دويتش أونلاين مباشر، بما فيها المجموعات الخاصة ونادي المحادثة والتحضير للامتحانات. تُذكر المدينة لضبط التوقيت فقط.
+
+### كم السعر وطريقة الدفع؟
+تعتمد التكلفة على المسار المطلوب وبلد الإقامة والدفعة المفتوحة فعليًا. نشارك معك الإجمالي والعملة والشروط المكتوبة قبل أي سداد.
+
+### هل المسار الخاص فردي أم مجموعة؟
+المجموعة الخاصة المقترحة (TD Private 3) تصل إلى ثلاثة طلاب بحد أقصى، ونؤكّد العدد الفعلي والسعر المكتوب قبل التسجيل.
+
+### هل الذكاء الاصطناعي هو المدرّس؟
+لا. المدرّس البشري يشرح ويراجع محاولتك ويقيّم تقدّمك. أدوات الذكاء الاصطناعي اختيارية للمراجعة بين الحصص ويمكنك التدرّب من دونها.
+
+### هل تضمنون نجاحي في الامتحان أو الحصول على تأشيرة؟
+لا. نحدّد مهمات عملية ونراجع تقدّمك فيها، ولا نضمن نتيجة امتحان رسمي أو قبول عمل أو تأشيرة. الامتحان الرسمي خارج البرنامج.
+
+### هل أستخدم رابط الموقع السابق؟
+لا، توقّفنا عن استخدام الموقع السابق فورًا. لا ترسل بياناتك أو تدفع عبره، واعتمد فقط القنوات الرسمية التي تعلنها الإدارة.
+
+### هل أحتاج إلى معرفة الألمانية قبل البدء؟
+لا، يمكنك البدء من الصفر عبر المسار الأساسي A1، أو إخبارنا بآخر مستوى درسته لاقتراح نقطة البداية الأنسب.
+
+### ماذا عن التسجيلات وخصوصية المجموعة؟
+الوضع الافتراضي هو إيقاف التسجيل حفاظًا على خصوصية الطلاب، وأي استثناء يتطلب موافقة موثقة. لا نطلب كلمة السر أو رمز التحقق.
+
+## 6. Practical Learning Guides (6)
+
+### 20 Minutes Inside a Tech Deutsch Online Lesson (METHOD / ONLINE, 2026-12-22)
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/articles/how-an-online-lesson-works/ | AR https://hossam2111.github.io/tech-deutsch-website/articles/how-an-online-lesson-works/ | DE https://hossam2111.github.io/tech-deutsch-website/de/articles/how-an-online-lesson-works/
+- Takeaway: How a learner moves from reading a prompt on screen to answering out loud, receiving one clear fix, and trying again.
+- Minutes 1–5: Listen first without translation: We open with a realistic prompt such as rescheduling a call. You listen first, catch the day and time, and note what you heard. (DE: "Passt es Ihnen am Freitag?")
+- Minutes 6–14: One clear note, immediate retry: You politely decline and suggest an alternative. The teacher highlights one focused improvement and invites you to say the sentence again right away. (DE: "Da kann ich leider nicht. Geht es am Montag?")
+- Minutes 15–20: Shift the scenario, speak without a script: The day and addressee change. You answer without reading notes, then send a short confirmation message and receive quick feedback. (DE: "Vielen Dank! Dann bis Montag um zehn Uhr.")
+
+### Changing an Appointment in German in 4 Simple Steps (CAROUSEL / A2, 2026-12-20)
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/articles/changing-an-appointment-in-german/ | AR https://hossam2111.github.io/tech-deutsch-website/articles/changing-an-appointment-in-german/ | DE https://hossam2111.github.io/tech-deutsch-website/de/articles/changing-an-appointment-in-german/
+- Takeaway: A four-card sequence: catch the proposal, decline politely, suggest a new slot, and adapt when Monday is busy too.
+- 1. Catch the proposed slot: Confirm both day and hour before replying. (DE: "Freitag um zehn Uhr?")
+- 2. Decline politely: Use a calm, concise phrase to let the other person know that time does not work. (DE: "Da kann ich leider nicht.")
+- 3. Propose an alternative: Keep the conversation moving by offering a specific new day. (DE: "Geht es am Montag?")
+- 4. Try again when plans shift: If Monday is taken too, invent a new day and time from memory without peeking. (DE: "Wie wäre es am Dienstag um zehn Uhr?")
+
+### Before Your First Online Class: Quick Checklist (STUDENT GUIDE / 04, 2026-12-18)
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/articles/online-german-timezone-checklist/ | AR https://hossam2111.github.io/tech-deutsch-website/articles/online-german-timezone-checklist/ | DE https://hossam2111.github.io/tech-deutsch-website/de/articles/online-german-timezone-checklist/
+- Takeaway: Confirm your city timezone, test your headset and microphone, and prepare one German sentence to try out loud.
+- Lock in your city timezone: Save the schedule in your local city time. Because every class is strictly online only, cities are used purely to align timezones and daylight-saving shifts.
+- Test audio and device early: Charge your device, check your internet, headset, and mic permissions before class starts, and join using the name confirmed in your booking note.
+- Protect your link and privacy: Keep your session link private, never post it in public comments, and never share passwords or verification codes with anyone.
+
+### Where AI Fits in Learning German (And Where It Doesn’t) (LEARNING / AI, 2026-12-16)
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/articles/ai-practice-boundaries/ | AR https://hossam2111.github.io/tech-deutsch-website/articles/ai-practice-boundaries/ | DE https://hossam2111.github.io/tech-deutsch-website/de/articles/ai-practice-boundaries/
+- Takeaway: Why a human teacher always leads and evaluates your speaking, and how to use optional AI prompts safely between classes.
+- The human teacher leads and evaluates: Your teacher selects the task and target level. If automated speech-to-text mishears a phrase, we never use that score to judge pronunciation — we revisit the sentence live with your teacher.
+- Privacy comes first: Use fictional names and dates in optional prompts, and never upload learner recordings or personal documents to external tools.
+- Safe optional A2 prompt: Feel free to try this prompt between classes, or skip AI entirely and practice with a plain notebook or partner: (DE: "Du koordinierst Termine im Büro. Stelle eine kurze Frage auf A2-Niveau, warte auf meine Antwort und schlage am Ende eine kleine Verbesserung vor.")
+
+### Half Past in German: Why “halb drei” Means 2:30 (QUICK TIP / A1, 2026-12-12)
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/articles/telling-time-in-german-halb/ | AR https://hossam2111.github.io/tech-deutsch-website/articles/telling-time-in-german-halb/ | DE https://hossam2111.github.io/tech-deutsch-website/de/articles/telling-time-in-german-halb/
+- Takeaway: One of the most common scheduling slips for beginners — one simple mental rule fixes it for good.
+- Point toward the upcoming hour: In German, halb looks forward to the next full hour. So halb drei literally means halfway to three — 2:30, not 3:30. (DE: "Wir treffen uns um halb drei (14:30 Uhr).")
+- Quick speaking drill: Say these three times out loud using halb plus the hour that follows: 4:30, 7:30, and 9:30. (DE: "halb fünf (4:30) · halb acht (7:30) · halb zehn (9:30)")
+
+### Before a Speaking Exam: Justifying Your Opinion Without Scripts (EXAM PREP / B1–B2, 2026-12-10)
+- URLs: EN https://hossam2111.github.io/tech-deutsch-website/en/articles/preparing-for-speaking-exams/ | AR https://hossam2111.github.io/tech-deutsch-website/articles/preparing-for-speaking-exams/ | DE https://hossam2111.github.io/tech-deutsch-website/de/articles/preparing-for-speaking-exams/
+- Takeaway: A calm three-step frame for answering opinion and comparison prompts naturally.
+- Open with a clear stance: State your position directly in one clean sentence instead of reciting memorized intros. (DE: "Ich finde, dass man online sehr flexibel lernen kann.")
+- Add one reason or balanced contrast: Support your opinion with one concrete reason or trade-off from real life. (DE: "Einerseits spare ich Zeit, andererseits brauche ich echte Gespräche mit einer Lehrkraft.")
+- Reminder on official exams: Structured practice builds clarity and confidence, while official certificates are issued externally and exam outcomes cannot be guaranteed.

@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
 
+# AI Search & GEO Discovery
+# llms.txt: https://hossam2111.github.io/tech-deutsch-website/llms.txt
+# llms-full.txt: https://hossam2111.github.io/tech-deutsch-website/llms-full.txt
+
 Sitemap: https://hossam2111.github.io/tech-deutsch-website/sitemap.xml

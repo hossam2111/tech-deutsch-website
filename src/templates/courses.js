@@ -1,3 +1,4 @@
+import { siteConfig } from '../data/site-config.js';
 import { courses } from '../data/courses.js';
 import { services } from '../data/services.js';
 import { esc, localeHref, renderLayout } from './layout.js';
@@ -63,11 +64,41 @@ export function renderCoursesPage(t) {
     ${renderRegisterSection(t)}
   `;
 
+  const base = siteConfig.brand.siteUrl ? siteConfig.brand.siteUrl.replace(/\/$/, '') : '';
+  const coursesSchemas = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: t.coursesPage.heroTitle,
+      description: t.coursesPage.heroSubtitle,
+      inLanguage: lang,
+      ...(base ? { url: `${base}${localeHref(lang, '/courses/')}` } : {}),
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: courses.map((c, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: c[lang].title,
+          ...(base ? { url: `${base}${localeHref(lang, `/courses/${c.slug}/`)}` } : {}),
+        })),
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Tech Deutsch', ...(base ? { item: `${base}${localeHref(lang, '/')}` } : {}) },
+        { '@type': 'ListItem', position: 2, name: t.nav.programs, ...(base ? { item: `${base}${localeHref(lang, '/courses/')}` } : {}) },
+      ],
+    },
+  ];
+
   return renderLayout({
     t,
     pageTitle: t.nav.programs,
     description: t.coursesPage.heroSubtitle,
     routePath: '/courses/',
     bodyHtml,
+    extraJsonLd: coursesSchemas,
   });
 }

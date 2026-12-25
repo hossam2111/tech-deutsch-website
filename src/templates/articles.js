@@ -46,12 +46,42 @@ export function renderArticlesIndexPage(t) {
     ${renderRegisterSection(t)}
   `;
 
+  const base = siteConfig.brand.siteUrl ? siteConfig.brand.siteUrl.replace(/\/$/, '') : '';
+  const collectionSchema = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: p.heroTitle,
+      description: p.heroSubtitle,
+      inLanguage: lang,
+      ...(base ? { url: `${base}${localeHref(lang, '/articles/')}` } : {}),
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: articles.map((art, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: art[lang].title,
+          ...(base ? { url: `${base}${localeHref(lang, `/articles/${art.slug}/`)}` } : {}),
+        })),
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Tech Deutsch', ...(base ? { item: `${base}${localeHref(lang, '/')}` } : {}) },
+        { '@type': 'ListItem', position: 2, name: t.nav.articles, ...(base ? { item: `${base}${localeHref(lang, '/articles/')}` } : {}) },
+      ],
+    },
+  ];
+
   return renderLayout({
     t,
     pageTitle: t.nav.articles,
     description: p.heroSubtitle,
     routePath: '/articles/',
     bodyHtml,
+    extraJsonLd: collectionSchema,
   });
 }
 
@@ -59,6 +89,8 @@ export function renderArticleDetailPage(article, t) {
   const lang = t.lang;
   const a = article[lang];
   const p = t.articlesPage;
+  const relatedHeading = lang === 'ar' ? 'أدلة عملية ذات صلة' : lang === 'de' ? 'Weitere Lernhilfen' : 'Related Learning Guides';
+  const updatedLabel = lang === 'ar' ? 'آخر تحديث' : lang === 'de' ? 'Aktualisiert' : 'Updated';
 
   const sectionsHtml = a.sections
     .map(
@@ -69,6 +101,31 @@ export function renderArticleDetailPage(article, t) {
       </section>`
     )
     .join('');
+
+  const relatedArticles = articles.filter((item) => item.slug !== article.slug).slice(0, 2);
+  const relatedHtml = relatedArticles.length
+    ? `<aside class="td-article-related" aria-label="${esc(relatedHeading)}" style="margin-top:40px;padding-top:28px;border-top:1px solid var(--td-border, rgba(19,44,61,0.12))">
+        <h2 style="font-size:1.15rem;margin:0 0 16px">${esc(relatedHeading)}</h2>
+        <div class="td-articles-grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+          ${relatedArticles
+            .map((rel) => {
+              const ra = rel[lang];
+              const rUrl = localeHref(lang, `/articles/${rel.slug}/`);
+              return `<article class="td-article-card">
+                <div class="td-article-card__body">
+                  <div class="td-course-meta">
+                    <span class="td-course-code">${esc(rel.tag)}</span>
+                    <span class="td-course-online">${esc(ra.readTime)}</span>
+                  </div>
+                  <h3 style="font-size:1rem;margin:8px 0"><a href="${esc(rUrl)}">${esc(ra.title)}</a></h3>
+                  <p style="font-size:.92rem">${esc(ra.excerpt)}</p>
+                </div>
+              </article>`;
+            })
+            .join('')}
+        </div>
+      </aside>`
+    : '';
 
   const bodyHtml = `
     <section class="td-detail-cover">
@@ -87,6 +144,7 @@ export function renderArticleDetailPage(article, t) {
           <span class="td-mono">${esc(article.tag)}</span>
           <span aria-hidden="true">·</span>
           <span>${esc(a.readTime)}</span>
+          ${article.date ? `<span aria-hidden="true">·</span><span>${esc(updatedLabel)}: <time datetime="${esc(article.date)}">${esc(article.date)}</time></span>` : ''}
         </div>
         <h1 class="td-detail-pill-title">${esc(a.title)}</h1>
       </div>
@@ -100,6 +158,7 @@ export function renderArticleDetailPage(article, t) {
           <div style="margin-top:32px">
             <a class="td-btn td-btn--outline-ink" href="${esc(localeHref(lang, '/articles/'))}">${esc(p.backToList)}</a>
           </div>
+          ${relatedHtml}
         </article>
       </div>
     </section>
@@ -108,6 +167,7 @@ export function renderArticleDetailPage(article, t) {
   `;
 
   const base = siteConfig.brand.siteUrl ? siteConfig.brand.siteUrl.replace(/\/$/, '') : '';
+  const articleUrl = base ? `${base}${localeHref(lang, `/articles/${article.slug}/`)}` : '';
   const articleSchemas = [
     {
       '@context': 'https://schema.org',
@@ -115,8 +175,15 @@ export function renderArticleDetailPage(article, t) {
       headline: a.title,
       description: a.excerpt,
       inLanguage: lang,
-      author: { '@type': 'Organization', name: 'Tech Deutsch' },
-      publisher: { '@type': 'Organization', name: 'Tech Deutsch' },
+      ...(article.date ? { datePublished: article.date, dateModified: article.date } : {}),
+      ...(articleUrl ? { mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl } } : {}),
+      ...(base ? { image: `${base}/assets/graphics/Conversation-01.jpg` } : {}),
+      author: { '@type': 'Organization', name: 'Tech Deutsch', ...(base ? { url: `${base}/` } : {}) },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Tech Deutsch',
+        ...(base ? { logo: { '@type': 'ImageObject', url: `${base}/assets/logos/TD-App-512.png` } } : {}),
+      },
     },
     {
       '@context': 'https://schema.org',
@@ -124,7 +191,7 @@ export function renderArticleDetailPage(article, t) {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Tech Deutsch', ...(base ? { item: `${base}${localeHref(lang, '/')}` } : {}) },
         { '@type': 'ListItem', position: 2, name: p.backToList, ...(base ? { item: `${base}${localeHref(lang, '/articles/')}` } : {}) },
-        { '@type': 'ListItem', position: 3, name: a.title, ...(base ? { item: `${base}${localeHref(lang, `/articles/${article.slug}/`)}` } : {}) },
+        { '@type': 'ListItem', position: 3, name: a.title, ...(articleUrl ? { item: articleUrl } : {}) },
       ],
     },
   ];
@@ -134,6 +201,7 @@ export function renderArticleDetailPage(article, t) {
     pageTitle: a.title,
     description: a.excerpt,
     routePath: `/articles/${article.slug}/`,
+    ogType: 'article',
     bodyHtml,
     extraJsonLd: articleSchemas,
   });

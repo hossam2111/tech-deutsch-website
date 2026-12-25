@@ -217,9 +217,15 @@ for (const file of files) {
     }
   }
 
-  // 6b) SEO & social card hygiene (canonical, og:url, twitter:card, raster og:image)
+  // 6b) SEO & social card hygiene (canonical, hreflang x-default, og:locale:alternate, twitter:card, raster og:image)
   if (siteConfig.brand.siteUrl && !html.includes('<link rel="canonical"')) {
     assetErrors.push(`${rel}: missing canonical link`);
+  }
+  if (!html.includes('hreflang="x-default"')) {
+    assetErrors.push(`${rel}: missing hreflang="x-default"`);
+  }
+  if (!html.includes('property="og:locale:alternate"')) {
+    assetErrors.push(`${rel}: missing og:locale:alternate meta`);
   }
   if (!html.includes('name="twitter:card"')) {
     assetErrors.push(`${rel}: missing twitter:card meta`);
@@ -309,17 +315,23 @@ function verifySvg(dir, fileName, kind) {
 for (const name of expectedBanners) verifySvg(bannersDir, name, 'banners');
 for (const name of expectedVisuals) verifySvg(graphicsDir, name, 'graphics');
 
-// 9) Ensure sitemap.xml, robots.txt, llms.txt & site.webmanifest exist and are clean
-for (const metaFile of ['sitemap.xml', 'robots.txt', 'llms.txt', 'site.webmanifest']) {
+// 9) Ensure sitemap.xml, robots.txt, llms.txt, llms-full.txt & site.webmanifest exist and are clean
+for (const metaFile of ['sitemap.xml', 'robots.txt', 'llms.txt', 'llms-full.txt', 'site.webmanifest']) {
   const full = path.join(distDir, metaFile);
   if (!fs.existsSync(full)) assetErrors.push(`Missing ${metaFile}`);
   else {
     const content = fs.readFileSync(full, 'utf8');
+    if (content.trim().length < 20) {
+      assetErrors.push(`${metaFile}: unexpectedly empty`);
+    }
     if (/techdeutsch\.com/i.test(content) || /dkw-akademie/i.test(content)) {
       policyViolations.push(`${metaFile}: matched forbidden domain`);
     }
     if (metaFile === 'sitemap.xml' && !content.includes('xhtml:link')) {
       assetErrors.push('sitemap.xml: missing multilingual xhtml:link hreflang alternates');
+    }
+    if (metaFile === 'llms-full.txt' && !content.includes('Complete Course Catalog')) {
+      assetErrors.push('llms-full.txt: missing course catalog section');
     }
     if (metaFile === 'site.webmanifest') {
       try {
