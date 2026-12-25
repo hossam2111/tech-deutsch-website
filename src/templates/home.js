@@ -103,7 +103,7 @@ export function renderHomePage(t) {
         <div class="td-hero__copy">
           <div class="td-hero__eyebrow-row">
             <span class="td-delivery-pill td-delivery-pill--icon">${icon('radio', { size: 14 })} ${esc(t.deliveryBadge)}</span>
-            <span class="td-hero__eyebrow">${esc(lang === 'ar' ? 'منذ 2020 — طلاب من 6+ دول' : lang === 'de' ? 'Seit 2020 — Lernende aus 6+ Ländern' : 'Since 2020 — Learners from 6+ Countries')}</span>
+            <span class="td-hero__eyebrow">${esc(lang === 'ar' ? 'منذ 2020 — طلاب من 15+ دولة' : lang === 'de' ? 'Seit 2020 — Lernende aus 15+ Ländern' : 'Since 2020 — Learners from 15+ Countries')}</span>
           </div>
           <h1>${esc(t.hero.title)}</h1>
           <p class="td-hero__subtitle">${esc(t.hero.subtitle)}</p>
